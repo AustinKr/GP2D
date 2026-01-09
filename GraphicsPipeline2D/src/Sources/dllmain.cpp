@@ -1,4 +1,5 @@
-#include <WinBase.h>
+#define WIN32_LEAN_AND_MEAN
+#include <Windows.h>
 
 BOOL WINAPI DllMain(
     HINSTANCE hinstDLL,  // handle to DLL module
