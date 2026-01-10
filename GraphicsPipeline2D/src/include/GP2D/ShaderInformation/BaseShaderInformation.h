@@ -1,6 +1,6 @@
 #pragma once
-#include "Graphics/Framework.h"
-#include "Graphics/IGraphicsPipeline.h"
+#include "GP2D/Framework.h"
+#include "GP2D/IPipeline.h"
 
 namespace GraphicsPipeline2D::ShaderInformation
 {
@@ -17,6 +17,6 @@ namespace GraphicsPipeline2D::ShaderInformation
 
 		virtual void Release() = 0;
 		// Used after the program is linked
-		virtual int UpdateUniformVariables(IGraphicsPipeline* pPipeline) = 0;
+		virtual int UpdateUniformVariables(IPipeline* pPipeline) = 0;
 	};
 }

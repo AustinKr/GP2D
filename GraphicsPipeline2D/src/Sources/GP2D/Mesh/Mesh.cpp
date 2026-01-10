@@ -1,13 +1,13 @@
-#include "Graphics/Mesh/Mesh.h"
-#include "Graphics/ShaderType/GeometryShader.h"
-#include "Graphics/ShaderInformation/ShaderInformation.h"
-#include "Graphics/GraphicsPipeline2D.h"
+#include "GP2D/Mesh/Mesh.h"
+#include "GP2D/ShaderType/GeometryShader.h"
+#include "GP2D/ShaderInformation/ShaderInformation.h"
+#include "GP2D/GenericPipeline.h"
 
 namespace GraphicsPipeline2D::Mesh
 {
-	void Mesh::TransformVertexCoordinates(IGraphicsPipeline* pPipeline, Math::Vertex2D buffer[3])
+	void Mesh::TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3])
 	{
-		GraphicsPipeline2D* pPipeline2D = (GraphicsPipeline2D*)pPipeline;
+		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
 
 		if (UseWorldCoordinates)
 		{
@@ -26,13 +26,13 @@ namespace GraphicsPipeline2D::Mesh
 		/*nothing*/
 	}
 
-	void Mesh::Render(IGraphicsPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray)
+	void Mesh::Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray)
 	{
 		// TODO: Error handling for the vertices, triangles, and shaders
 		if (!IsActive)
 			return;
 
-		GraphicsPipeline2D* pPipeline2D = (GraphicsPipeline2D*)pPipeline;
+		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
 		Math::Vertex2D vertexBuffer[3] = { {}, {}, {} };
 
 		for (int s = 0; s < Shaders.size() / 3; s++) // mesh.Shaders should be a multiple of 3

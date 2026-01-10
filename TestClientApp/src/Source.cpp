@@ -1,11 +1,11 @@
-#include "Graphics/Window.h"
-#include "Graphics/GraphicsPipeline2D.h"
-#include "Graphics/Mesh/Mesh.h"
+#include "GP2D/Window.h"
+#include "GP2D/GenericPipeline.h"
+#include "GP2D/Mesh/Mesh.h"
 
 #include <exception>
 
 GraphicsPipeline2D::Window g_Window;
-GraphicsPipeline2D::GraphicsPipeline2D g_Pipeline;
+GraphicsPipeline2D::GenericPipeline g_Pipeline;
 
 int main()
 {
@@ -41,7 +41,7 @@ int main()
 		0, 1, 2
 	};
 	pMesh->Shaders = {
-		0, 1, GraphicsPipeline2D::GraphicsPipeline2D::GP2D_BASE_SHADER
+		0, 1, GraphicsPipeline2D::GenericPipeline::GP2D_BASE_SHADER
 	};
 	g_Pipeline.GetLayer(0).RegisterMesh(pMesh);
 

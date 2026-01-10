@@ -1,6 +1,6 @@
 #pragma once
-#include "Graphics/Framework.h"
-#include "Graphics/IGraphicsPipeline.h"
+#include "GP2D/Framework.h"
+#include "GP2D/IPipeline.h"
 
 namespace GraphicsPipeline2D::Mesh
 {
@@ -8,7 +8,7 @@ namespace GraphicsPipeline2D::Mesh
 	class IMesh
 	{
 	public:
-		virtual void Render(IGraphicsPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) = 0;
+		virtual void Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) = 0;
 		// Calls delete(this) and releases any buffer or other data
 		virtual void Release() = 0;
 	};

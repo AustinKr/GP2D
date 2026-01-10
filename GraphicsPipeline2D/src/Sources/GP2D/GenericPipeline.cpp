@@ -1,26 +1,26 @@
-#include "Graphics/GraphicsPipeline2D.h"
-#include "Graphics/Window.h"
-#include "Graphics/ShaderType/GeometryShader.h"
-#include "Graphics/ShaderInformation/ShaderInformation.h"
-//#include "Graphics/Shaders/TextureShaderInformation.h"
-//#include "Graphics/Shaders/TilemapShaderInformation.h"
+#include "GP2D/GenericPipeline.h"
+#include "GP2D/Window.h"
+#include "GP2D/ShaderType/GeometryShader.h"
+#include "GP2D/ShaderInformation/ShaderInformation.h"
+//#include "GP2D/Shaders/TextureShaderInformation.h"
+//#include "GP2D/Shaders/TilemapShaderInformation.h"
 #include <fstream>
 
 namespace GraphicsPipeline2D
 {
-	const int GraphicsPipeline2D::MAX_GL_ERRORS = 10;
+	const int GenericPipeline::MAX_GL_ERRORS = 10;
 
-	GraphicsPipeline2D::GraphicsPipeline2D() : m_VertexBufferName(0), mp_VertexArray(0), m_Layers{}, /*ActiveCamera{},*/ m_AllShaderObjects{}, m_UniformVariableLocations{}
+	GenericPipeline::GenericPipeline() : m_VertexBufferName(0), mp_VertexArray(0), m_Layers{}, /*ActiveCamera{},*/ m_AllShaderObjects{}, m_UniformVariableLocations{}
 	{
 		/*nothing*/
 	}
 
-	int GraphicsPipeline2D::CompileShaders()
+	int GenericPipeline::CompileShaders()
 	{
-		int failedCount = IGraphicsPipeline::GP_SUCCESS;
+		int failedCount = IPipeline::GP_SUCCESS;
 		for (ShaderType::IShaderType* pShaderObject : m_AllShaderObjects)
 		{
-			if (pShaderObject->Compile(this) == IGraphicsPipeline::GP_SUCCESS)
+			if (pShaderObject->Compile(this) == IPipeline::GP_SUCCESS)
 				continue;
 			fprintf(stderr, ("Shader object failed to compile: " + pShaderObject->GetName() + "\n reason: ").c_str());
 			Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
@@ -29,24 +29,24 @@ namespace GraphicsPipeline2D
 		return failedCount;
 	}
 
-	void GraphicsPipeline2D::InsertLayer(int index, RenderLayer& rLayer)
+	void GenericPipeline::InsertLayer(int index, RenderLayer& rLayer)
 	{
 		m_Layers.insert(m_Layers.begin() + index, rLayer);
 	}
-	void GraphicsPipeline2D::InsertLayer(int index, RenderLayer&& rLayer)
+	void GenericPipeline::InsertLayer(int index, RenderLayer&& rLayer)
 	{
 		m_Layers.insert(m_Layers.begin() + index, rLayer);
 	}
-	RenderLayer& GraphicsPipeline2D::GetLayer(int index)
+	RenderLayer& GenericPipeline::GetLayer(int index)
 	{
 		return m_Layers.at(index);
 	}
-	int GraphicsPipeline2D::GetLayersCount()
+	int GenericPipeline::GetLayersCount()
 	{
 		return m_Layers.size();
 	}
 
-	std::string GraphicsPipeline2D::LoadShaderCodeFromFile(const char* fullFilePath)
+	std::string GenericPipeline::LoadShaderCodeFromFile(const char* fullFilePath)
 	{
 		std::ifstream inputStream(fullFilePath, std::ios::binary);
 		if (!inputStream.is_open())
@@ -70,11 +70,11 @@ namespace GraphicsPipeline2D
 		return dataString;
 	}
 
-	void GraphicsPipeline2D::RegisterShader(ShaderType::IShaderType* pShader)
+	void GenericPipeline::RegisterShader(ShaderType::IShaderType* pShader)
 	{
 		m_AllShaderObjects.push_back(pShader);
 	}
-	int GraphicsPipeline2D::CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode)
+	int GenericPipeline::CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode)
 	{
 		// TODO: Have this return the error message
 
@@ -89,7 +89,7 @@ namespace GraphicsPipeline2D
 		GLint compileStatus = 0;
 		glGetShaderiv(*ppShader, GL_COMPILE_STATUS, &compileStatus);
 		if (compileStatus != GL_FALSE)
-			return IGraphicsPipeline::GP_SUCCESS;
+			return IPipeline::GP_SUCCESS;
 
 		// Get the length of the message
 		GLint infoLogLength = 0;
@@ -110,7 +110,7 @@ namespace GraphicsPipeline2D
 		return -1;
 	}
 
-	GLint GraphicsPipeline2D::TryEnableVertexAttribute(GLuint program, const char* const pName, GLint size, GLenum type, GLsizei stride, const void* pAttribute)
+	GLint GenericPipeline::TryEnableVertexAttribute(GLuint program, const char* const pName, GLint size, GLenum type, GLsizei stride, const void* pAttribute)
 	{
 		GLint location = glGetAttribLocation(program, pName);
 
@@ -123,7 +123,7 @@ namespace GraphicsPipeline2D
 		glVertexAttribPointer(location, size, type, GL_FALSE, stride, pAttribute);
 		return location;
 	}
-	int GraphicsPipeline2D::UpdateUniformLocation(int program, std::string name)
+	int GenericPipeline::UpdateUniformLocation(int program, std::string name)
 	{
 		GLint loc = glGetUniformLocation(program, name.c_str());
 		if (m_UniformVariableLocations.contains(name))
@@ -139,14 +139,14 @@ namespace GraphicsPipeline2D
 		Window::TryPrintGlError();
 		return 1;
 	}
-	GLint GraphicsPipeline2D::GetUniformLocation(std::string name)
+	GLint GenericPipeline::GetUniformLocation(std::string name)
 	{
 		if (m_UniformVariableLocations.contains(name))
 			return m_UniformVariableLocations.at(name);
 		return -1;
 	}
 
-	void GraphicsPipeline2D::Initialize()
+	void GenericPipeline::Initialize()
 	{
 		// Create the vertex buffer that will be used for the shaders
 		glGenBuffers(1, &m_VertexBufferName); // use bufferName = glGet(GL_ARRAY_BUFFER) to get the buffer name
@@ -164,14 +164,14 @@ namespace GraphicsPipeline2D
 
 		// - Compile -
 		int shadersErrorCode = CompileShaders();
-		if (shadersErrorCode != IGraphicsPipeline::GP_SUCCESS)
+		if (shadersErrorCode != IPipeline::GP_SUCCESS)
 		{
-			fprintf(stderr, std::string("GraphicsPipline::CompileShaders failed!  Returned code: ").append(std::to_string(shadersErrorCode)).append("\n").c_str());
+			fprintf(stderr, std::string("GenericPipeline::CompileShaders failed!  Returned code: ").append(std::to_string(shadersErrorCode)).append("\n").c_str());
 			throw std::exception("Failed to compile shaders!");
 		}
 	}
 
-	void GraphicsPipeline2D::RenderScene() // TODO: Print errors when information is missing!
+	void GenericPipeline::RenderScene() // TODO: Print errors when information is missing!
 	{
 		for (auto& layer : m_Layers)
 		{
@@ -185,7 +185,7 @@ namespace GraphicsPipeline2D
 		}
 	}
 
-	void GraphicsPipeline2D::Release()
+	void GenericPipeline::Release()
 	{
 		// Release all mesh data
 		for (RenderLayer& layer : m_Layers)

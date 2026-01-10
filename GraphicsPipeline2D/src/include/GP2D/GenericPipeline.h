@@ -1,12 +1,12 @@
 #pragma once
 // TODO: Maybe rename Graphics directory to Graphics2D or GP2D or GraphicsPipeline2D
 
-#include "Graphics/Framework.h"
+#include "GP2D/Framework.h"
 
-#include "Graphics/IGraphicsPipeline.h"
-#include "Graphics/ShaderType/IShaderType.h"
-#include "Graphics/RenderLayer.h"
-#include "Graphics/Camera.h"
+#include "GP2D/IPipeline.h"
+#include "GP2D/ShaderType/IShaderType.h"
+#include "GP2D/RenderLayer.h"
+#include "GP2D/Camera.h"
 
 #include <unordered_map>
 #include <vector>
@@ -20,7 +20,7 @@ namespace GraphicsPipeline2D
 	// A generic pipeline that allows the easy creation and dynamic use of shaders
 	// Stores all meshes and shaders.
 	// Uses the GLFW3 and GLEW libraries.
-	class GraphicsPipeline2D : public IGraphicsPipeline
+	class GenericPipeline : public IPipeline
 	{
 	private:
 		typedef unsigned int UINT;
@@ -50,7 +50,7 @@ namespace GraphicsPipeline2D
 
 		Camera ActiveCamera;
 
-		GRAPHICSPIPELINE2D_API GraphicsPipeline2D();
+		GRAPHICSPIPELINE2D_API GenericPipeline();
 
 		// Note: add shaders before calling this function because they are only compiled after this point
 		GRAPHICSPIPELINE2D_API virtual void Initialize() override;

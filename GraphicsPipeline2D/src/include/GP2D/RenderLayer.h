@@ -1,5 +1,5 @@
 #pragma once
-#include "Graphics/Mesh/IMesh.h"
+#include "GP2D/Mesh/IMesh.h"
 #include <string>
 #include <map>
 

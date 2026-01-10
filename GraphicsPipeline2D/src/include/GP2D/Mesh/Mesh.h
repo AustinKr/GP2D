@@ -1,7 +1,7 @@
 #pragma once
 #include "Math/math.h"
-#include "Graphics/Mesh/IMesh.h"
-#include "Graphics/Texture.h"
+#include "GP2D/Mesh/IMesh.h"
+#include "GP2D/Texture.h"
 #include <vector>
 
 namespace GraphicsPipeline2D::Mesh
@@ -9,7 +9,7 @@ namespace GraphicsPipeline2D::Mesh
 	class Mesh : public IMesh
 	{
 	private:
-		void TransformVertexCoordinates(IGraphicsPipeline* pPipeline, Math::Vertex2D buffer[3]);
+		void TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3]);
 
 	public:
 
@@ -40,7 +40,7 @@ namespace GraphicsPipeline2D::Mesh
 
 		GRAPHICSPIPELINE2D_API Mesh(bool useWorldCoordinates = true);
 		
-		GRAPHICSPIPELINE2D_API virtual void Render(IGraphicsPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) override;
+		GRAPHICSPIPELINE2D_API virtual void Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) override;
 		GRAPHICSPIPELINE2D_API virtual void Release() override;
 	};
 }

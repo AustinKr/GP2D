@@ -1,5 +1,5 @@
-#include "Graphics/ShaderType/GeometryShader.h"
-#include "Graphics/GraphicsPipeline2D.h"
+#include "GP2D/ShaderType/GeometryShader.h"
+#include "GP2D/GenericPipeline.h"
 
 namespace GraphicsPipeline2D::ShaderType
 {
@@ -25,7 +25,7 @@ namespace GraphicsPipeline2D::ShaderType
 	{
 		// TODO: Change path for loading shaders
 		// Load shaders' code
-		std::string shaderCode = GraphicsPipeline2D::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/SandWorldAdventure/SandWorldAdventure/SandWorldAdventure/").append(filepath).c_str());
+		std::string shaderCode = GenericPipeline::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/SandWorldAdventure/SandWorldAdventure/SandWorldAdventure/").append(filepath).c_str());
 		
 		if (!ParseCode(shaderCode, &m_VertexShaderCode, &m_FragmentShaderCode))
 		{
@@ -36,16 +36,16 @@ namespace GraphicsPipeline2D::ShaderType
 		}
 	}
 
-	int GeometryShader::Compile(IGraphicsPipeline* pPipeline)
+	int GeometryShader::Compile(IPipeline* pPipeline)
 	{
-		int returnCodeA = IGraphicsPipeline::GP_SUCCESS;
-		int returnCodeB = IGraphicsPipeline::GP_SUCCESS;
+		int returnCodeA = IPipeline::GP_SUCCESS;
+		int returnCodeB = IPipeline::GP_SUCCESS;
 		// Shader code
 		const char* vertexShaderCodeChar = m_VertexShaderCode.c_str();
 		const char* fragmentShaderCodeChar = m_FragmentShaderCode.c_str();
 		// Compile
-		returnCodeA = ((GraphicsPipeline2D*)pPipeline)->CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
-		returnCodeB = ((GraphicsPipeline2D*)pPipeline)->CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
+		returnCodeA = ((GenericPipeline*)pPipeline)->CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
+		returnCodeB = ((GenericPipeline*)pPipeline)->CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
 
 		// Create the program
 		p_ShaderInformation->p_Program = glCreateProgram();

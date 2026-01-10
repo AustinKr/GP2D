@@ -1,6 +1,6 @@
 #pragma once
-#include "Graphics/ShaderType/IShaderType.h"
-#include "Graphics/ShaderInformation/BaseShaderInformation.h" 
+#include "GP2D/ShaderType/IShaderType.h"
+#include "GP2D/ShaderInformation/BaseShaderInformation.h" 
 #include <string>
 
 namespace GraphicsPipeline2D::ShaderType
@@ -27,7 +27,7 @@ namespace GraphicsPipeline2D::ShaderType
 		/// <param name="filepath"></param>
 		GRAPHICSPIPELINE2D_API GeometryShader(std::string name, std::string filepath, ShaderInformation::BaseShaderInformation* pShaderInformation);
 
-		GRAPHICSPIPELINE2D_API virtual int Compile(IGraphicsPipeline* pPipeline) override;
+		GRAPHICSPIPELINE2D_API virtual int Compile(IPipeline* pPipeline) override;
 		
 		GRAPHICSPIPELINE2D_API virtual void Release() override;
 

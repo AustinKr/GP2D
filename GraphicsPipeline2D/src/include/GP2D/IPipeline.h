@@ -4,7 +4,7 @@ namespace GraphicsPipeline2D
 {
 	// TODO: Maybe rename to IPipline
 	// Provides the simple layout for very basic functions needed by the application to use shaders
-	class IGraphicsPipeline
+	class IPipeline
 	{
 	private:
 		// Create and compile shader code at runtime and create a program for each shader.
@@ -13,6 +13,7 @@ namespace GraphicsPipeline2D
 
 	public:
 		static const int GP_SUCCESS = 0;
+		static const int GP_FAILURE = -1;
 
 		// Generates buffers and calls all necessary functions
 		virtual void Initialize() = 0;

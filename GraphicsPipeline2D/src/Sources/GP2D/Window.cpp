@@ -1,4 +1,4 @@
-#include "Graphics/Window.h"
+#include "GP2D/Window.h"
 
 namespace GraphicsPipeline2D
 {

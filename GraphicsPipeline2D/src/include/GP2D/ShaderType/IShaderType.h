@@ -1,6 +1,6 @@
 #pragma once
-#include "Graphics/Framework.h"
-#include "Graphics/IGraphicsPipeline.h"
+#include "GP2D/Framework.h"
+#include "GP2D/IPipeline.h"
 #include <string>
 
 namespace GraphicsPipeline2D::ShaderType
@@ -10,7 +10,7 @@ namespace GraphicsPipeline2D::ShaderType
 	public:
 
 		// Creates and compiles shaders from shader code. Also creates a program and attaches shader to it.
-		virtual int Compile(IGraphicsPipeline* pPipeline) = 0;
+		virtual int Compile(IPipeline* pPipeline) = 0;
 		
 		// Deletes this object (and any other associated that should also be deleted). Also deattach from the program.
 		virtual void Release() = 0;

@@ -1,9 +1,12 @@
-#include "Graphics/Texture.h"
-#include "FileUtility.h"
+#include "GP2D/Texture.h"
+#include "GP2D/IPipeline.h"
 #include <string>
 
 namespace GraphicsPipeline2D
 {
+	bool Texture::ms_IsInitialized = false;
+	std::ifstream Texture::s_InputStream;
+
 	void Texture::Release()
 	{
 		if (p_Colors == nullptr || ColorsSize == 0)
@@ -26,8 +29,7 @@ namespace GraphicsPipeline2D
 		};
 
 		char* pData; long dataSize = 0;
-		FileUtility::LoadFile(&pData, &dataSize, fullFilePath);
-		if (pData == nullptr)
+		if (LoadFile(&pData, &dataSize, fullFilePath) == IPipeline::GP_SUCCESS)
 			return texture;
 
 		// Read bmp file header
@@ -90,4 +92,43 @@ namespace GraphicsPipeline2D
 		delete[](pData);
 		return texture;
 	}
+
+	int Texture::LoadFile(char** ppOut, long* pSizeOut, const char* fullFilePath,
+		bool print, long printOff, long printEnd)
+	{
+		// Initialize
+		if (!ms_IsInitialized)
+		{
+			s_InputStream = {};
+			ms_IsInitialized = true;
+		}
+		// Open
+		s_InputStream.open(fullFilePath, std::ios::binary);
+		if (!s_InputStream.is_open())
+		{
+			fprintf(stderr, std::string("Failed to open file path: ").append(fullFilePath).c_str());
+			*ppOut = nullptr;
+			return IPipeline::GP_FAILURE;
+		}
+		// Get begin, end, and size
+		std::streampos begin, end;
+		begin = s_InputStream.tellg();;
+		end = s_InputStream.seekg(0, std::ios::end).tellg();
+		*pSizeOut = end - begin + 1;
+		s_InputStream.seekg(0, std::ios::beg);
+		// Read
+		*ppOut = new char[*pSizeOut];
+		s_InputStream.read(*ppOut, *pSizeOut);
+		// Close
+		s_InputStream.close();
+
+#ifdef _DEBUG
+		if (print)
+			for (long i = printOff; i < (printEnd == 0 ? *pSizeOut : min(printEnd, *pSizeOut)) - printOff; i++)
+			{
+				fprintf(stdout, std::string("| ").append(std::to_string((*ppOut)[i])).c_str());
+			}
+#endif
+		return IPipeline::GP_SUCCESS;
+	};
 }

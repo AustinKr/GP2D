@@ -1,9 +1,13 @@
 #pragma once
-#include "Graphics/Framework.h"
+#include "GP2D/Framework.h"
 #include "Math/math.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
+
+#include <fstream>
+#include <string>
+#include <minwindef.h>
 
 namespace GraphicsPipeline2D
 {
@@ -28,6 +32,10 @@ namespace GraphicsPipeline2D
 		};
 #pragma pack(pop)
 
+	private:
+		static bool ms_IsInitialized;
+	public:
+		static std::ifstream s_InputStream;
 
 		Math::Vector2Int Size;
 		// Each 4 or 3 bytes is one full color (rgba or rgb but use color mask)
@@ -53,5 +61,14 @@ namespace GraphicsPipeline2D
 
 		// only reads 24 or 32 bpp rgb or rgba bitmaps
 		static GRAPHICSPIPELINE2D_API Texture LoadBMPTextureFromFile(const char* fullFilePath);
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		/// <param name="ppOut">pointer to placeholder for array(not sized or initialized)</param>
+		/// <param name="pSizeOut"></param>
+		/// <param name="fullFilePath"></param>
+		/// <returns>IPipeline::GP_SUCCESS if it successfully loaded the file, IPipeline::GP_FAILURE if it failed</returns>
+		static int LoadFile(char** ppOut, long* pSizeOut, const char* fullFilePath, bool print = false, long printOff = 0, long printEnd = 0);
 	};
 }
