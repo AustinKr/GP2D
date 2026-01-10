@@ -17,7 +17,7 @@ namespace GraphicsPipeline2D
 		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 	}
 
-	bool Window::CreateWindow()
+	bool Window::CreateGLFWWindow()
 	{
 		// Get monitor
 		GLFWmonitor* pMonitor = nullptr;
@@ -95,12 +95,13 @@ namespace GraphicsPipeline2D
 		MouseButtonEventHandler.InvokeEvents(pWindow);
 	}
 
-	void Window::TryPrintGlError()
+	void Window::TryPrintGlError(const char *pPretext)
 	{
 		int err = glGetError();
 		if (err == GL_NO_ERROR)
 			return;
-
+		if (pPretext != nullptr)
+			fprintf(stderr, pPretext);
 		switch (err)
 		{
 		case GL_INVALID_ENUM:
@@ -139,7 +140,7 @@ namespace GraphicsPipeline2D
 		
 		// Try create window(which also sets the context needed for glew)
 		SetWindowHints();
-		if (!CreateWindow())
+		if (!CreateGLFWWindow())
 		{
 			fprintf(stderr, "failed to create window: ");
 			TryPrintGlError();

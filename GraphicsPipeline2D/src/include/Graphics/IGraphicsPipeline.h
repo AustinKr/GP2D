@@ -2,6 +2,7 @@
 
 namespace GraphicsPipeline2D
 {
+	// TODO: Maybe rename to IPipline
 	// Provides the simple layout for very basic functions needed by the application to use shaders
 	class IGraphicsPipeline
 	{

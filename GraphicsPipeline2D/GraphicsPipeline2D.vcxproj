@@ -141,15 +141,29 @@
   <ItemGroup>
     <ClCompile Include="src\Sources\dllmain.cpp" />
     <ClCompile Include="src\Sources\Graphics\GraphicsPipeline2D.cpp" />
+    <ClCompile Include="src\Sources\Graphics\Mesh\Mesh.cpp" />
+    <ClCompile Include="src\Sources\Graphics\ShaderInformation\ShaderInformation.cpp" />
+    <ClCompile Include="src\Sources\Graphics\ShaderType\GeometryShader.cpp" />
+    <ClCompile Include="src\Sources\Graphics\Texture.cpp" />
     <ClCompile Include="src\Sources\Graphics\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\include\Event\DelegateTypes\BaseEventDelegate.h" />
     <ClInclude Include="src\include\Event\EventHandler.h" />
+    <ClInclude Include="src\include\FileUtility.h" />
+    <ClInclude Include="src\include\Graphics\Camera.h" />
     <ClInclude Include="src\include\Graphics\dllClause.h" />
     <ClInclude Include="src\include\Graphics\Framework.h" />
     <ClInclude Include="src\include\Graphics\GraphicsPipeline2D.h" />
     <ClInclude Include="src\include\Graphics\IGraphicsPipeline.h" />
+    <ClInclude Include="src\include\Graphics\Mesh\IMesh.h" />
+    <ClInclude Include="src\include\Graphics\Mesh\Mesh.h" />
+    <ClInclude Include="src\include\Graphics\RenderLayer.h" />
+    <ClInclude Include="src\include\Graphics\ShaderInformation\BaseShaderInformation.h" />
+    <ClInclude Include="src\include\Graphics\ShaderInformation\ShaderInformation.h" />
+    <ClInclude Include="src\include\Graphics\ShaderType\IShaderType.h" />
+    <ClInclude Include="src\include\Graphics\ShaderType\GeometryShader.h" />
+    <ClInclude Include="src\include\Graphics\Texture.h" />
     <ClInclude Include="src\include\Graphics\Window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

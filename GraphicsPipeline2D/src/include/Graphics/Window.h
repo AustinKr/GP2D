@@ -13,6 +13,7 @@
 namespace GraphicsPipeline2D
 {
 	// A window that uses the glfw3 and glew libraries
+	// note: there should only ever be one window instance
 	class Window
 	{
 	private:
@@ -20,7 +21,7 @@ namespace GraphicsPipeline2D
 		GLFWwindow* mp_Window;
 
 		GRAPHICSPIPELINE2D_API void SetWindowHints();
-		GRAPHICSPIPELINE2D_API bool CreateWindow();
+		GRAPHICSPIPELINE2D_API bool CreateGLFWWindow();
 		GRAPHICSPIPELINE2D_API void SetCallbacks();
 
 		// Callbacks
@@ -30,7 +31,7 @@ namespace GraphicsPipeline2D
 		static GRAPHICSPIPELINE2D_API void Character_Callback(GLFWwindow* pWindow, unsigned int codepoint);
 		static GRAPHICSPIPELINE2D_API void MouseButton_Callback(GLFWwindow* pWindow, int button, int action, int mods);
 	public:
-		static GRAPHICSPIPELINE2D_API void TryPrintGlError();
+		static GRAPHICSPIPELINE2D_API void TryPrintGlError(const char *pPretext = nullptr);
 
 		// Takes the error, and description
 		static Event::EventHandler<std::tuple<int, char*>> ErrorEventHandler;
