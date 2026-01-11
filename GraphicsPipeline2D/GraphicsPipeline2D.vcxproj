@@ -143,7 +143,6 @@
     <ClCompile Include="src\Sources\dllmain.cpp" />
     <ClCompile Include="src\Sources\GP2D\GenericPipeline.cpp" />
     <ClCompile Include="src\Sources\GP2D\Mesh\Mesh.cpp" />
-    <ClCompile Include="src\Sources\GP2D\ShaderInformation\ShaderInformation.cpp" />
     <ClCompile Include="src\Sources\GP2D\ShadersContainer.cpp" />
     <ClCompile Include="src\Sources\GP2D\ShaderType\GeometryShader.cpp" />
     <ClCompile Include="src\Sources\GP2D\Texture.cpp" />
@@ -161,11 +160,11 @@
     <ClInclude Include="src\include\GP2D\Mesh\IMesh.h" />
     <ClInclude Include="src\include\GP2D\Mesh\Mesh.h" />
     <ClInclude Include="src\include\GP2D\RenderLayer.h" />
-    <ClInclude Include="src\include\GP2D\ShaderInformation\BaseShaderInformation.h" />
-    <ClInclude Include="src\include\GP2D\ShaderInformation\ShaderInformation.h" />
     <ClInclude Include="src\include\GP2D\ShadersContainer.h" />
-    <ClInclude Include="src\include\GP2D\ShaderType\IShaderType.h" />
+    <ClInclude Include="src\include\GP2D\ShaderType\GL2D_UNIFORM_TYPE.h" />
+    <ClInclude Include="src\include\GP2D\ShaderType\BaseShaderType.h" />
     <ClInclude Include="src\include\GP2D\ShaderType\GeometryShader.h" />
+    <ClInclude Include="src\include\GP2D\ShaderType\ShaderProperties.h" />
     <ClInclude Include="src\include\GP2D\Texture.h" />
     <ClInclude Include="src\include\GP2D\Window.h" />
   </ItemGroup>

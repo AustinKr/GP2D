@@ -1,7 +1,6 @@
 #include "GP2D/GenericPipeline.h"
 #include "GP2D/Window.h"
 #include "GP2D/ShaderType/GeometryShader.h"
-#include "GP2D/ShaderInformation/ShaderInformation.h"
 //#include "GP2D/Shaders/TextureShaderInformation.h"
 //#include "GP2D/Shaders/TilemapShaderInformation.h"
 #include <fstream>
@@ -39,7 +38,11 @@ namespace GraphicsPipeline2D
 
 		// TODO: Make it so that the user of the library may register shaders externally
 		// - Add shaders(order dependent) -
-		Shaders.RegisterShader(new ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader", new ShaderInformation::ShaderInformation())); // GP2D_BASE_SHADER
+		auto pShader = new ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader");
+		//pShader->Properties.RegisterProperty("color", );
+		Shaders.RegisterShader(pShader);
+
+		//Shaders.RegisterShader(new ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader", new ShaderInformation::ShaderInformation())); // GP2D_BASE_SHADER
 		//RegisterShader(new ShaderTypes::ShaderType("TilemapShader", "Shaders/TilemapShader.shader", new Shaders::TilemapShaderInformation())); // GP2D_TILEMAP_SHADER
 		//RegisterShader(new ShaderTypes::ShaderType("PlayerShader", "Shaders/PlayerShader.shader", new Shaders::ShaderInformation())); // GP2D_PLAYER_SHADER
 		//// TODO: Actually send texture to shader

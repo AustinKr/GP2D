@@ -1,6 +1,5 @@
 #include "GP2D/Mesh/Mesh.h"
 #include "GP2D/ShaderType/GeometryShader.h"
-#include "GP2D/ShaderInformation/ShaderInformation.h"
 #include "GP2D/GenericPipeline.h"
 
 namespace GraphicsPipeline2D::Mesh
@@ -51,7 +50,7 @@ namespace GraphicsPipeline2D::Mesh
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
 
 				ShaderType::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<ShaderType::GeometryShader>(Shaders[s * 3 + 2]); // Get the shader
-				((ShaderInformation::ShaderInformation*)pShader->p_ShaderInformation)->UpdateVertexData(pPipeline2D, this, vertexBufferName, pVertexArray, vertexBuffer, 3);
+				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3);
 				
 				glUseProgram(pShader->GetProgram()); // Set the program
 

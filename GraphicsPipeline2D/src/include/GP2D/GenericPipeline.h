@@ -1,6 +1,4 @@
 #pragma once
-// TODO: Maybe rename Graphics directory to Graphics2D or GP2D or GraphicsPipeline2D
-
 #include "GP2D/Framework.h"
 #include "GP2D/IPipeline.h"
 #include "GP2D/RenderHierarchy.h"
@@ -17,8 +15,6 @@ namespace GraphicsPipeline2D
 	class GenericPipeline : public IPipeline
 	{
 	private:
-
-
 		GLuint m_VertexBufferName;
 		// The vertex array that contains vertices to draw with glDrawArrays()
 		GLuint mp_VertexArray;

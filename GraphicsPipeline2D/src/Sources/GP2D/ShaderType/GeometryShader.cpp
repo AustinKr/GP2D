@@ -1,5 +1,6 @@
 #include "GP2D/ShaderType/GeometryShader.h"
 #include "GP2D/GenericPipeline.h"
+#include "GP2D/Window.h"
 
 namespace GraphicsPipeline2D::ShaderType
 {
@@ -21,11 +22,11 @@ namespace GraphicsPipeline2D::ShaderType
 		return true;
 	}
 
-	GeometryShader::GeometryShader(std::string name, std::string filepath, ShaderInformation::BaseShaderInformation* pShaderInformation) : m_Name(name), mp_VertexShader(0), mp_FragmentShader(0), p_ShaderInformation(pShaderInformation)
+	GeometryShader::GeometryShader(std::string name, std::string filepath) : m_Name(name), mp_VertexShader(0), mp_FragmentShader(0)
 	{
-		// TODO: Change path for loading shaders
 		// Load shaders' code
-		std::string shaderCode = ShadersContainer::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/SandWorldAdventure/SandWorldAdventure/SandWorldAdventure/").append(filepath).c_str());
+		
+		std::string shaderCode = ShadersContainer::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/Tools/GraphicsPipeline2D/GraphicsPipeline2D/src/").append(filepath).c_str());
 		
 		if (!ParseCode(shaderCode, &m_VertexShaderCode, &m_FragmentShaderCode))
 		{
@@ -34,6 +35,26 @@ namespace GraphicsPipeline2D::ShaderType
 			throw new std::exception("Failed to parse shader code!");
 #endif
 		}
+	}
+
+	void GeometryShader::UpdateVertexData(
+		IPipeline* pPipeline,
+		GLuint vertexBufferName,
+		GLuint pVertexArray,
+		const Math::Vertex2D* pVertexBuffer,
+		int count)
+	{
+		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
+
+		// Set gl buffer data
+		glBindBuffer(GL_ARRAY_BUFFER, vertexBufferName);
+		glBufferData(GL_ARRAY_BUFFER, count * sizeof(Math::Vertex2D), pVertexBuffer, GL_STATIC_DRAW);
+		Window::TryPrintGlError();
+
+		// Get the variables we know are contained in the now-linked program
+		glBindVertexArray(pVertexArray);
+		mp_Position = ShadersContainer::TryEnableVertexAttribute(mp_Program, "vPos", 2, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, pos));
+		mp_UVPosition = ShadersContainer::TryEnableVertexAttribute(mp_Program, "vUvCoord", 3, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, uvCoord));
 	}
 
 	int GeometryShader::Compile(IPipeline* pPipeline)
@@ -48,22 +69,21 @@ namespace GraphicsPipeline2D::ShaderType
 		returnCodeB = ((GenericPipeline*)pPipeline)->Shaders.CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
 
 		// Create the program
-		p_ShaderInformation->p_Program = glCreateProgram();
+		mp_Program = glCreateProgram();
 		// Link the shaders
-		glAttachShader(p_ShaderInformation->p_Program, mp_VertexShader);
-		glAttachShader(p_ShaderInformation->p_Program, mp_FragmentShader);
-		glLinkProgram(p_ShaderInformation->p_Program);
-		p_ShaderInformation->UpdateUniformVariables(pPipeline);
+		glAttachShader(mp_Program, mp_VertexShader);
+		glAttachShader(mp_Program, mp_FragmentShader);
+		glLinkProgram(mp_Program);
 
 		// Release shaders
-		glDetachShader(p_ShaderInformation->p_Program, mp_FragmentShader);
-		glDetachShader(p_ShaderInformation->p_Program, mp_VertexShader);
+		glDetachShader(mp_Program, mp_FragmentShader);
+		glDetachShader(mp_Program, mp_VertexShader);
 		glDeleteShader(mp_FragmentShader);
 		glDeleteShader(mp_VertexShader);
 
 		// Check for link error
 		GLint param;
-		glGetProgramiv(p_ShaderInformation->p_Program, GL_LINK_STATUS, &param);
+		glGetProgramiv(mp_Program, GL_LINK_STATUS, &param);
 		if (param == false)
 		{
 			fprintf(stderr, ("shader program failed to link: " + GetName() + "\n").c_str());
@@ -73,17 +93,15 @@ namespace GraphicsPipeline2D::ShaderType
 	}
 	void GeometryShader::Release()
 	{
-		glDeleteProgram(p_ShaderInformation->p_Program);
-		p_ShaderInformation->p_Program = 0;
+		glDeleteProgram(mp_Program);
+		mp_Program = 0;
 
-		delete(p_ShaderInformation);
-		delete(this);
+		delete(this); // TODO: Shaders probably dont need to be created on the heap
 	}
 	
-
 	GLuint GeometryShader::GetProgram()
 	{
-		return p_ShaderInformation->p_Program;
+		return mp_Program;
 	}
 
 	std::string GeometryShader::GetName()

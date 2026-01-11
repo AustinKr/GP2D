@@ -4,11 +4,11 @@
 
 namespace GraphicsPipeline2D
 {
-	ShadersContainer::ShadersContainer() : m_ShaderObjects{}, m_UniformVariableLocations{} {/*nothing*/ }
+	ShadersContainer::ShadersContainer() : m_ShaderObjects{} {/*nothing*/ }
 	void ShadersContainer::Release()
 	{
 		// Release shaders
-		for (ShaderType::IShaderType* pShaderObject : m_ShaderObjects) // Loops through all shader objects
+		for (ShaderType::BaseShaderType* pShaderObject : m_ShaderObjects) // Loops through all shader objects
 		{
 			pShaderObject->Release(); // Delete memory and Detach from program
 		}
@@ -24,7 +24,7 @@ namespace GraphicsPipeline2D
 		return m_ShaderObjects.end();
 	}
 
-	void ShadersContainer::RegisterShader(ShaderType::IShaderType* pShader)
+	void ShadersContainer::RegisterShader(ShaderType::BaseShaderType* pShader)
 	{
 		m_ShaderObjects.push_back(pShader);
 	}
@@ -62,29 +62,6 @@ namespace GraphicsPipeline2D
 		Window::TryPrintGlError();
 
 		return -1;
-	}
-
-	int ShadersContainer::UpdateUniformLocation(int program, std::string name)
-	{
-		GLint loc = glGetUniformLocation(program, name.c_str());
-		if (m_UniformVariableLocations.contains(name))
-			m_UniformVariableLocations.at(name) = loc;
-		else
-			m_UniformVariableLocations.insert(std::make_pair(name, loc));
-
-		if (loc == -1)
-		{
-			Window::TryPrintGlError(std::string("failed to find location of uniform shader variable: ").append(name).append("\n").c_str());
-			return IPipeline::GP_FAILURE;
-		}
-		Window::TryPrintGlError();
-		return 1;
-	}
-	GLint ShadersContainer::GetUniformLocation(std::string name)
-	{
-		if (m_UniformVariableLocations.contains(name))
-			return m_UniformVariableLocations.at(name);
-		return IPipeline::GP_FAILURE;
 	}
 
 	GLint ShadersContainer::TryEnableVertexAttribute(GLuint program, const char* const pName, GLint size, GLenum type, GLsizei stride, const void* pAttribute)

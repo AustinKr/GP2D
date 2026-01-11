@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/Framework.h"
-#include "GP2D/ShaderType/IShaderType.h"
+#include "GP2D/ShaderType/BaseShaderType.h"
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -10,8 +10,7 @@ namespace GraphicsPipeline2D
 	class ShadersContainer
 	{
 	public:
-		typedef std::vector<ShaderType::IShaderType*> SHADERS_CONTAINER;
-		typedef std::unordered_map<std::string, GLint> ULOCATIONS_CONTAINER;
+		typedef std::vector<ShaderType::BaseShaderType*> SHADERS_CONTAINER;
 
 		ShadersContainer();
 		void Release();
@@ -20,7 +19,7 @@ namespace GraphicsPipeline2D
 		GRAPHICSPIPELINE2D_API SHADERS_CONTAINER::iterator GetEnd();
 
 		// Use this to add shaders that need to be compiled
-		GRAPHICSPIPELINE2D_API void RegisterShader(ShaderType::IShaderType* pShader);
+		GRAPHICSPIPELINE2D_API void RegisterShader(ShaderType::BaseShaderType* pShader);
 		// TODO: Examine use of CompileShader and IShaderType::Compile()
 		// Used to compile shaders
 		GRAPHICSPIPELINE2D_API int CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode);
@@ -30,13 +29,9 @@ namespace GraphicsPipeline2D
 		{
 			if (id >= m_ShaderObjects.size())
 				return nullptr;
-			ShaderType::IShaderType* pShader = m_ShaderObjects[id];
+			ShaderType::BaseShaderType* pShader = m_ShaderObjects[id];
 			return (TYPE*)pShader;
 		}
-
-		
-		GRAPHICSPIPELINE2D_API int UpdateUniformLocation(int program, std::string name);
-		GRAPHICSPIPELINE2D_API GLint GetUniformLocation(std::string name);
 
 		/// <returns>The location of the attribute</returns>
 		static GRAPHICSPIPELINE2D_API GLint TryEnableVertexAttribute(GLuint program,
@@ -57,8 +52,6 @@ namespace GraphicsPipeline2D
 		}
 
 	private:
-		// TODO: Should probably try to make meshes and shaders not initialized on the heap
 		SHADERS_CONTAINER m_ShaderObjects;
-		ULOCATIONS_CONTAINER m_UniformVariableLocations;
 	};
 }

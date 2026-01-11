@@ -1,14 +1,15 @@
 #pragma once
-#include "GP2D/ShaderType/IShaderType.h"
-#include "GP2D/ShaderInformation/BaseShaderInformation.h" 
+#include "GP2D/ShaderType/BaseShaderType.h"
 #include <string>
 
 namespace GraphicsPipeline2D::ShaderType
 {
 	// The default shader used for most objects that provides fragment and vertex shader capabilities
-	struct GeometryShader : IShaderType
+	struct GeometryShader : BaseShaderType
 	{
 	private:
+		GLuint mp_Program;
+
 		GLuint mp_VertexShader;
 		GLuint mp_FragmentShader;
 
@@ -16,16 +17,25 @@ namespace GraphicsPipeline2D::ShaderType
 		std::string m_VertexShaderCode;
 		std::string m_FragmentShaderCode;
 
+		// position  member of Vertex
+		GLint mp_Position;
+		// uvCoord  member of Vertex
+		GLint mp_UVPosition;
+
 		GRAPHICSPIPELINE2D_API bool ParseCode(std::string code, std::string *pVertCode, std::string *pFragCode);
 	public:
-		// TODO: Rethink how shaders are created, used, and properties are passed
-		ShaderInformation::BaseShaderInformation* const p_ShaderInformation;
 
 		/// <summary>
 		/// The filepath relative to this project. e.g. "Shaders/DefaultShader.shader"
 		/// </summary>
 		/// <param name="filepath"></param>
-		GRAPHICSPIPELINE2D_API GeometryShader(std::string name, std::string filepath, ShaderInformation::BaseShaderInformation* pShaderInformation);
+		GRAPHICSPIPELINE2D_API GeometryShader(std::string name, std::string filepath);
+		GRAPHICSPIPELINE2D_API virtual void UpdateVertexData(
+			IPipeline* pPipeline,
+			GLuint vertexBufferName,
+			GLuint pVertexArray,
+			const Math::Vertex2D* pVertexBuffer,
+			int count) override;
 
 		GRAPHICSPIPELINE2D_API virtual int Compile(IPipeline* pPipeline) override;
 		
