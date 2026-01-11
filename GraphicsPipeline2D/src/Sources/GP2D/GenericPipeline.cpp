@@ -9,8 +9,8 @@
 namespace GraphicsPipeline2D
 {
 	const int GenericPipeline::MAX_GL_ERRORS = 10;
-
-	GenericPipeline::GenericPipeline() : m_VertexBufferName(0), mp_VertexArray(0), m_Layers{}, /*ActiveCamera{},*/ m_AllShaderObjects{}, m_UniformVariableLocations{}
+	
+	GenericPipeline::GenericPipeline() : m_VertexBufferName(0), mp_VertexArray(0) /*ActiveCamera{},*/
 	{
 		/*nothing*/
 	}
@@ -18,132 +18,15 @@ namespace GraphicsPipeline2D
 	int GenericPipeline::CompileShaders()
 	{
 		int failedCount = IPipeline::GP_SUCCESS;
-		for (ShaderType::IShaderType* pShaderObject : m_AllShaderObjects)
+		for (auto iter = Shaders.GetBegin(); iter != Shaders.GetEnd(); iter++)
 		{
-			if (pShaderObject->Compile(this) == IPipeline::GP_SUCCESS)
+			if ((*iter)->Compile(this) == IPipeline::GP_SUCCESS)
 				continue;
-			fprintf(stderr, ("Shader object failed to compile: " + pShaderObject->GetName() + "\n reason: ").c_str());
+			fprintf(stderr, ("Shader object failed to compile: " + (*iter)->GetName() + "\n reason: ").c_str());
 			Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
 			failedCount++;
 		}
 		return failedCount;
-	}
-
-	void GenericPipeline::InsertLayer(int index, RenderLayer& rLayer)
-	{
-		m_Layers.insert(m_Layers.begin() + index, rLayer);
-	}
-	void GenericPipeline::InsertLayer(int index, RenderLayer&& rLayer)
-	{
-		m_Layers.insert(m_Layers.begin() + index, rLayer);
-	}
-	RenderLayer& GenericPipeline::GetLayer(int index)
-	{
-		return m_Layers.at(index);
-	}
-	int GenericPipeline::GetLayersCount()
-	{
-		return m_Layers.size();
-	}
-
-	std::string GenericPipeline::LoadShaderCodeFromFile(const char* fullFilePath)
-	{
-		std::ifstream inputStream(fullFilePath, std::ios::binary);
-		if (!inputStream.is_open())
-			throw std::invalid_argument("Invalid file path!");
-		// Input stream is open- in other words, a file was found
-
-		// Compute the filesize
-		std::streampos fileSize = inputStream.tellg(); // Start position
-		inputStream.seekg(0, std::ios::end); // Seek to the end
-		fileSize = inputStream.tellg() - fileSize;
-		inputStream.seekg(0);
-		if (fileSize <= 0)
-			throw std::exception("File size was less than 1!");
-
-		// Finally, read the file data
-		std::string dataString(fileSize, '\0');
-		inputStream.read(&(dataString[0]), sizeof(char) * fileSize);
-		//	throw std::exception(("Could not read file! " + std::to_string(inputStream.gcount())).c_str());
-		inputStream.close();
-
-		return dataString;
-	}
-
-	void GenericPipeline::RegisterShader(ShaderType::IShaderType* pShader)
-	{
-		m_AllShaderObjects.push_back(pShader);
-	}
-	int GenericPipeline::CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode)
-	{
-		// TODO: Have this return the error message
-
-		// Create the shader
-		*ppShader = glCreateShader(shaderType);
-		if (*ppShader == 0)
-			return -1;
-		glShaderSource(*ppShader, 1, &pShaderCode, NULL);
-		glCompileShader(*ppShader);
-
-		// Check for compile errors
-		GLint compileStatus = 0;
-		glGetShaderiv(*ppShader, GL_COMPILE_STATUS, &compileStatus);
-		if (compileStatus != GL_FALSE)
-			return IPipeline::GP_SUCCESS;
-
-		// Get the length of the message
-		GLint infoLogLength = 0;
-		glGetShaderiv(*ppShader, GL_INFO_LOG_LENGTH, &infoLogLength);
-
-		// Get the string and print to console
-		GLchar* pInfoLog = NULL;
-		if (infoLogLength != 0)
-		{
-			pInfoLog = (GLchar*)malloc(infoLogLength * sizeof(GLchar));
-			glGetShaderInfoLog(*ppShader, infoLogLength, NULL, pInfoLog);
-			if (pInfoLog != NULL)
-				fprintf(stderr, pInfoLog);
-			fprintf(stderr, "\n");
-		}
-		Window::TryPrintGlError();
-
-		return -1;
-	}
-
-	GLint GenericPipeline::TryEnableVertexAttribute(GLuint program, const char* const pName, GLint size, GLenum type, GLsizei stride, const void* pAttribute)
-	{
-		GLint location = glGetAttribLocation(program, pName);
-
-		if (location == -1)
-		{
-			Window::TryPrintGlError(std::string("failed to find location of shader attribute: ").append(pName).append("\n").c_str());
-			return -1;
-		}
-		glEnableVertexAttribArray(location); // Enable the attribute to be accessed and used for rendering
-		glVertexAttribPointer(location, size, type, GL_FALSE, stride, pAttribute);
-		return location;
-	}
-	int GenericPipeline::UpdateUniformLocation(int program, std::string name)
-	{
-		GLint loc = glGetUniformLocation(program, name.c_str());
-		if (m_UniformVariableLocations.contains(name))
-			m_UniformVariableLocations.at(name) = loc;
-		else
-			m_UniformVariableLocations.insert(std::make_pair(name, loc));
-
-		if (loc == -1)
-		{
-			Window::TryPrintGlError(std::string("failed to find location of uniform shader variable: ").append(name).append("\n").c_str());
-			return -1;
-		}
-		Window::TryPrintGlError();
-		return 1;
-	}
-	GLint GenericPipeline::GetUniformLocation(std::string name)
-	{
-		if (m_UniformVariableLocations.contains(name))
-			return m_UniformVariableLocations.at(name);
-		return -1;
 	}
 
 	void GenericPipeline::Initialize()
@@ -156,7 +39,7 @@ namespace GraphicsPipeline2D
 
 		// TODO: Make it so that the user of the library may register shaders externally
 		// - Add shaders(order dependent) -
-		RegisterShader(new ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader", new ShaderInformation::ShaderInformation())); // GP2D_BASE_SHADER
+		Shaders.RegisterShader(new ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader", new ShaderInformation::ShaderInformation())); // GP2D_BASE_SHADER
 		//RegisterShader(new ShaderTypes::ShaderType("TilemapShader", "Shaders/TilemapShader.shader", new Shaders::TilemapShaderInformation())); // GP2D_TILEMAP_SHADER
 		//RegisterShader(new ShaderTypes::ShaderType("PlayerShader", "Shaders/PlayerShader.shader", new Shaders::ShaderInformation())); // GP2D_PLAYER_SHADER
 		//// TODO: Actually send texture to shader
@@ -173,11 +56,11 @@ namespace GraphicsPipeline2D
 
 	void GenericPipeline::RenderScene() // TODO: Print errors when information is missing!
 	{
-		for (auto& layer : m_Layers)
+		for (auto iter = Hierarchy.GetBegin(); iter != Hierarchy.GetEnd(); iter++)
 		{
 			//TODO: Cameras will sort meshes based on distance
 
-			for (auto meshIter = layer.begin(); meshIter != layer.end(); meshIter++)
+			for (auto meshIter = iter->begin(); meshIter != iter->end(); meshIter++)
 			{
 				meshIter->second->Render(this, m_VertexBufferName, mp_VertexArray);
 				Window::TryPrintGlError("Failed to render mesh\n");
@@ -187,22 +70,8 @@ namespace GraphicsPipeline2D
 
 	void GenericPipeline::Release()
 	{
-		// Release all mesh data
-		for (RenderLayer& layer : m_Layers)
-		{
-			for (auto meshIter = layer.begin(); meshIter != layer.end(); meshIter++)
-			{
-				meshIter->second->Release();
-			}
-		}
-		m_Layers.clear();
-
-		// Release shaders
-		for (ShaderType::IShaderType* pShaderObject : m_AllShaderObjects) // Loops through all shader objects
-		{
-			pShaderObject->Release(); // Delete memory and Detach from program
-		}
-		m_AllShaderObjects.clear();
+		Hierarchy.Release();
+		Shaders.Release();
 
 		glDeleteBuffers(1, &m_VertexBufferName); // Not really needed
 

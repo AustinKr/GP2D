@@ -24,19 +24,19 @@ namespace GraphicsPipeline2D::ShaderInformation
 		// Get the variables we know are contained in the now-linked program
 
 		glBindVertexArray(pVertexArray);
-		p_Position = ((GenericPipeline*)pPipeline2D)->TryEnableVertexAttribute(p_Program, "vPos", 2, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, pos));
-		p_UVPosition = ((GenericPipeline*)pPipeline2D)->TryEnableVertexAttribute(p_Program, "vUvCoord", 3, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, uvCoord));
+		p_Position = ShadersContainer::TryEnableVertexAttribute(p_Program, "vPos", 2, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, pos));
+		p_UVPosition = ShadersContainer::TryEnableVertexAttribute(p_Program, "vUvCoord", 3, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, uvCoord));
 		UpdateUniformVariables(pPipeline2D);
 		
 		// Set color
-		glUniform4f(((GenericPipeline*)pPipeline2D)->GetUniformLocation(ShadeColorName), pMesh->color.X, pMesh->color.Y, pMesh->color.Z, pMesh->color.W);
+		glUniform4f(((GenericPipeline*)pPipeline2D)->Shaders.GetUniformLocation(ShadeColorName), pMesh->color.X, pMesh->color.Y, pMesh->color.Z, pMesh->color.W);
 
 		return returnCode;
 	}
 
 	int ShaderInformation::UpdateUniformVariables(IPipeline* pPipeline)
 	{
-		((GenericPipeline*)pPipeline)->UpdateUniformLocation(p_Program, ShadeColorName);
+		((GenericPipeline*)pPipeline)->Shaders.UpdateUniformLocation(p_Program, ShadeColorName);
 		return IPipeline::GP_SUCCESS;
 	}
 }

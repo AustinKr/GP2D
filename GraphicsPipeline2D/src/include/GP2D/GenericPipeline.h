@@ -2,32 +2,22 @@
 // TODO: Maybe rename Graphics directory to Graphics2D or GP2D or GraphicsPipeline2D
 
 #include "GP2D/Framework.h"
-
 #include "GP2D/IPipeline.h"
-#include "GP2D/ShaderType/IShaderType.h"
-#include "GP2D/RenderLayer.h"
+#include "GP2D/RenderHierarchy.h"
+#include "GP2D/ShadersContainer.h"
 #include "GP2D/Camera.h"
-
-#include <unordered_map>
-#include <vector>
-//#include <string>
 
 namespace GraphicsPipeline2D
 {
-#define GRAPHICS_PIPELINE2D_H
-
-	// TODO: Maybe rename to GenericPipeline or Pipeline
+#define GENERIC_PIPELINE_H
+	// TODO: consider making GenericPipeline static
 	// A generic pipeline that allows the easy creation and dynamic use of shaders
 	// Stores all meshes and shaders.
 	// Uses the GLFW3 and GLEW libraries.
 	class GenericPipeline : public IPipeline
 	{
 	private:
-		typedef unsigned int UINT;
 
-		std::vector<ShaderType::IShaderType*> m_AllShaderObjects;
-		std::vector<RenderLayer> m_Layers;
-		std::unordered_map<std::string, GLint> m_UniformVariableLocations;
 
 		GLuint m_VertexBufferName;
 		// The vertex array that contains vertices to draw with glDrawArrays()
@@ -48,6 +38,8 @@ namespace GraphicsPipeline2D
 			GP2D_TEXTURE_SHADER = 3
 		};
 
+		RenderHierarchy Hierarchy;
+		ShadersContainer Shaders;
 		Camera ActiveCamera;
 
 		GRAPHICSPIPELINE2D_API GenericPipeline();
@@ -61,52 +53,5 @@ namespace GraphicsPipeline2D
 
 		// Releases all mesh and shader data
 		GRAPHICSPIPELINE2D_API virtual void Release() override;
-
-
-		// TODO: Separate all render layer related stuff into a class Hierarchy that contains it
-		GRAPHICSPIPELINE2D_API void InsertLayer(int index, RenderLayer& rLayer);
-		GRAPHICSPIPELINE2D_API void InsertLayer(int index, RenderLayer&& rLayer);
-		GRAPHICSPIPELINE2D_API RenderLayer& GetLayer(int index);
-		GRAPHICSPIPELINE2D_API int GetLayersCount();
-
-		// TODO: Possibly separated all shader related stuff into a class ShaderRegistry/ShadersContainer
-
-		// Loads the data in a file and iterprets it as text
-		static GRAPHICSPIPELINE2D_API std::string LoadShaderCodeFromFile(const char* fullFilePath);
-
-		// Use this to add shaders that need to be compiled
-		GRAPHICSPIPELINE2D_API void RegisterShader(ShaderType::IShaderType* pShader);
-		// TODO: Examine use of CompileShader and IShaderType::Compile()
-		// Used to compile shaders
-		GRAPHICSPIPELINE2D_API int CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode);
-
-		template<typename TYPE>
-		inline TYPE* TryGetShader(int id)
-		{
-			if (id >= m_AllShaderObjects.size())
-				return nullptr;
-			ShaderType::IShaderType* pShader = m_AllShaderObjects[id];
-			return (TYPE*)pShader;
-		}
-
-		/// <summary>
-		/// 
-		/// </summary>
-		/// <returns>The location of the attribute</returns>
-		GRAPHICSPIPELINE2D_API GLint TryEnableVertexAttribute(GLuint program,
-			const char* const pName,
-			GLint size,
-			GLenum type,
-			GLsizei stride,
-			const void* pAttribute);
-		GRAPHICSPIPELINE2D_API int UpdateUniformLocation(int program, std::string name);
-		GRAPHICSPIPELINE2D_API GLint GetUniformLocation(std::string name);
-
-		static inline UINT RGBA_To_UINT(int r, int g, int b, int a)
-		{
-			// Each channel is 8 bits.
-			return ((r & 0xff) << 24) + ((g & 0xff) << 16) + ((b & 0xff) << 8)
-				+ (a & 0xff);
-		}
 	};
 }

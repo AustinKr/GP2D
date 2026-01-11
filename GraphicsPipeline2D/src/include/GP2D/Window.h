@@ -12,6 +12,7 @@
 
 namespace GraphicsPipeline2D
 {
+	// TODO: Consider making Window static
 	// A window that uses the glfw3 and glew libraries
 	// note: there should only ever be one window instance
 	class Window

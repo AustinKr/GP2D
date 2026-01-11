@@ -28,7 +28,7 @@ int main()
 
 	// Create the pipeline
 	g_Pipeline.Initialize();
-	g_Pipeline.InsertLayer(0, { "Background" });
+	g_Pipeline.Hierarchy.InsertLayer(0, { "Background" });
 
 	// Create a mesh
 	GraphicsPipeline2D::Mesh::Mesh *pMesh = new GraphicsPipeline2D::Mesh::Mesh();
@@ -43,7 +43,7 @@ int main()
 	pMesh->Shaders = {
 		0, 1, GraphicsPipeline2D::GenericPipeline::GP2D_BASE_SHADER
 	};
-	g_Pipeline.GetLayer(0).RegisterMesh(pMesh);
+	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
 
 	// Game loop
 	while (!glfwWindowShouldClose(pWindow))

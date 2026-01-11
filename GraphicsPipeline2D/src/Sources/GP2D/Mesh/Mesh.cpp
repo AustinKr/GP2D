@@ -50,7 +50,7 @@ namespace GraphicsPipeline2D::Mesh
 				vertexBuffer[2] = Vertices[Triangles[triangle + 2]];
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
 
-				ShaderType::GeometryShader* pShader = pPipeline2D->TryGetShader<ShaderType::GeometryShader>(Shaders[s * 3 + 2]); // Get the shader
+				ShaderType::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<ShaderType::GeometryShader>(Shaders[s * 3 + 2]); // Get the shader
 				((ShaderInformation::ShaderInformation*)pShader->p_ShaderInformation)->UpdateVertexData(pPipeline2D, this, vertexBufferName, pVertexArray, vertexBuffer, 3);
 				
 				glUseProgram(pShader->GetProgram()); // Set the program

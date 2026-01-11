@@ -25,7 +25,7 @@ namespace GraphicsPipeline2D::ShaderType
 	{
 		// TODO: Change path for loading shaders
 		// Load shaders' code
-		std::string shaderCode = GenericPipeline::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/SandWorldAdventure/SandWorldAdventure/SandWorldAdventure/").append(filepath).c_str());
+		std::string shaderCode = ShadersContainer::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/SandWorldAdventure/SandWorldAdventure/SandWorldAdventure/").append(filepath).c_str());
 		
 		if (!ParseCode(shaderCode, &m_VertexShaderCode, &m_FragmentShaderCode))
 		{
@@ -44,8 +44,8 @@ namespace GraphicsPipeline2D::ShaderType
 		const char* vertexShaderCodeChar = m_VertexShaderCode.c_str();
 		const char* fragmentShaderCodeChar = m_FragmentShaderCode.c_str();
 		// Compile
-		returnCodeA = ((GenericPipeline*)pPipeline)->CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
-		returnCodeB = ((GenericPipeline*)pPipeline)->CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
+		returnCodeA = ((GenericPipeline*)pPipeline)->Shaders.CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
+		returnCodeB = ((GenericPipeline*)pPipeline)->Shaders.CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
 
 		// Create the program
 		p_ShaderInformation->p_Program = glCreateProgram();
