@@ -1,5 +1,7 @@
 #pragma once
 #include "Math/math.h"
+#include "GP2D/Vertex2D.h"
+
 #include "GP2D/Mesh/IMesh.h"
 #include "GP2D/Texture.h"
 #include <vector>
@@ -9,7 +11,7 @@ namespace GraphicsPipeline2D::Mesh
 	class Mesh : public IMesh
 	{
 	private:
-		void TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3]);
+		void TransformVertexCoordinates(IPipeline* pPipeline, Vertex2D buffer[3]);
 
 	public:
 
@@ -22,7 +24,7 @@ namespace GraphicsPipeline2D::Mesh
 		Math::float2 Scale;
 
 		// The vertices in the mesh
-		std::vector<Math::Vertex2D> Vertices;
+		std::vector<Vertex2D> Vertices;
 		// Every 3 are the indices of each vertex(in Vertices) of a triangle
 		std::vector<int> Triangles;
 		// Note: all shaders here are expected to inherit  Shader

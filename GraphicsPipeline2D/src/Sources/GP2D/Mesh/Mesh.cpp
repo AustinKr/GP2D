@@ -4,7 +4,7 @@
 
 namespace GraphicsPipeline2D::Mesh
 {
-	void Mesh::TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3])
+	void Mesh::TransformVertexCoordinates(IPipeline* pPipeline, Vertex2D buffer[3])
 	{
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
 
@@ -32,7 +32,7 @@ namespace GraphicsPipeline2D::Mesh
 			return;
 
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
-		Math::Vertex2D vertexBuffer[3] = { {}, {}, {} };
+		Vertex2D vertexBuffer[3] = { {}, {}, {} };
 
 		for (int s = 0; s < Shaders.size() / 3; s++) // mesh.Shaders should be a multiple of 3
 		{
@@ -50,9 +50,9 @@ namespace GraphicsPipeline2D::Mesh
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
 
 				ShaderType::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<ShaderType::GeometryShader>(Shaders[s * 3 + 2]); // Get the shader
-				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3);
-				
+				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3); // Update vertex data
 				glUseProgram(pShader->GetProgram()); // Set the program
+				pShader->UpdateUniformPropertiesCallback(pShader); // Set shader uniform properties
 
 				// Draw triangles
 				glDrawArrays(GL_TRIANGLES, 0, 3);

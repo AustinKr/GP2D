@@ -161,11 +161,10 @@
     <ClInclude Include="src\include\GP2D\Mesh\Mesh.h" />
     <ClInclude Include="src\include\GP2D\RenderLayer.h" />
     <ClInclude Include="src\include\GP2D\ShadersContainer.h" />
-    <ClInclude Include="src\include\GP2D\ShaderType\GL2D_UNIFORM_TYPE.h" />
     <ClInclude Include="src\include\GP2D\ShaderType\BaseShaderType.h" />
     <ClInclude Include="src\include\GP2D\ShaderType\GeometryShader.h" />
-    <ClInclude Include="src\include\GP2D\ShaderType\ShaderProperties.h" />
     <ClInclude Include="src\include\GP2D\Texture.h" />
+    <ClInclude Include="src\include\GP2D\Vertex2D.h" />
     <ClInclude Include="src\include\GP2D\Window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

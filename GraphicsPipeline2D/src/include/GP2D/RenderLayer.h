@@ -5,7 +5,6 @@
 
 namespace GraphicsPipeline2D
 {
-	// TODO: Should probably try to make meshes and shaders not initialized on the heap
 	// A container for mesh data
 	class RenderLayer
 	{

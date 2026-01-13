@@ -89,10 +89,7 @@
     <ClInclude Include="src\include\GP2D\ShadersContainer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\include\GP2D\ShaderType\GL2D_UNIFORM_TYPE.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\include\GP2D\ShaderType\ShaderProperties.h">
+    <ClInclude Include="src\include\GP2D\Vertex2D.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

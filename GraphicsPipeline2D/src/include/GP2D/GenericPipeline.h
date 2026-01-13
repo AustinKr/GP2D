@@ -26,14 +26,6 @@ namespace GraphicsPipeline2D
 
 		static const int MAX_GL_ERRORS;
 
-		enum
-		{
-			GP2D_BASE_SHADER = 0,
-			GP2D_TILEMAP_SHADER = 1,
-			GP2D_PLAYER_SHADER = 2,
-			GP2D_TEXTURE_SHADER = 3
-		};
-
 		RenderHierarchy Hierarchy;
 		ShadersContainer Shaders;
 		Camera ActiveCamera;

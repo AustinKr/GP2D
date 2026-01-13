@@ -1,9 +1,9 @@
 #pragma once
 #include "GP2D/Framework.h"
-#include "Math/math.h"
+#include "GP2D/Vertex2D.h"
 #include "GP2D/IPipeline.h"
-#include "GP2D/ShaderType/ShaderProperties.h"
 #include <string>
+#include <functional>
 
 namespace GraphicsPipeline2D::ShaderType
 {
@@ -13,14 +13,15 @@ namespace GraphicsPipeline2D::ShaderType
 	// and create a program linked to these objects
 	struct BaseShaderType
 	{
-		ShaderProperties Properties;
+		//ShaderProperties Properties;
+		std::function<void(BaseShaderType*)> UpdateUniformPropertiesCallback;
 
 		// If the derived shader uses the Position and UV coordinate attributes provided by the pipeline, this is where they should be enabled
 		virtual void UpdateVertexData(
 			IPipeline* pPipeline,
 			GLuint vertexBufferName,
 			GLuint pVertexArray,
-			const Math::Vertex2D* pVertexBuffer, // TODO: Don't need to store gl types in Math library
+			const Vertex2D* pVertexBuffer,
 			int count) = 0;
 
 		// Creates and compiles shaders from shader code. Also creates a program and attaches shader to it.

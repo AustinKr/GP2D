@@ -1,11 +1,41 @@
 #include "GP2D/Window.h"
 #include "GP2D/GenericPipeline.h"
+#include "GP2D/ShaderType/GeometryShader.h"
 #include "GP2D/Mesh/Mesh.h"
 
 #include <exception>
 
+
+enum
+{
+	TESTPROJECT_BASE_SHADER = 0,
+	//TESTPROJECT_TILEMAP_SHADER = 1,
+	//TESTPROJECT_PLAYER_SHADER = 2,
+	//TESTPROJECT_TEXTURE_SHADER = 3
+};
+
 GraphicsPipeline2D::Window g_Window;
 GraphicsPipeline2D::GenericPipeline g_Pipeline;
+
+void RegisterShaders()
+{
+	// - Add shaders(order dependent) -
+	auto pShader = new GraphicsPipeline2D::ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader"); // Create the shader TESTPROJECT_BASE_SHADER
+	pShader->UpdateUniformPropertiesCallback = [](GraphicsPipeline2D::ShaderType::BaseShaderType* shader) // Set the callback
+	{
+		GLint loc = glGetUniformLocation(shader->GetProgram(), "ShadeColor");
+		if (loc != -1)
+			glUniform4f(loc, 1, 0, 0, 1);
+
+		GraphicsPipeline2D::Window::TryPrintGlError(shader->GetName().append("failed to read shader uniform location; ").c_str());
+	};
+	g_Pipeline.Shaders.RegisterShader(pShader); // Register it
+
+	//RegisterShader(new ShaderTypes::ShaderType("TilemapShader", "Shaders/TilemapShader.shader", new Shaders::TilemapShaderInformation())); // GP2D_TILEMAP_SHADER
+	//RegisterShader(new ShaderTypes::ShaderType("PlayerShader", "Shaders/PlayerShader.shader", new Shaders::ShaderInformation())); // GP2D_PLAYER_SHADER
+	//// TODO: Actually send texture to shader
+	//RegisterShader(new ShaderTypes::ShaderType("TextureShader", "Shaders/TextureShader.shader", new Shaders::TextureShaderInformation())); // GP2D_TEXTURE_SHADER
+}
 
 int main()
 {
@@ -26,6 +56,8 @@ int main()
 		throw std::exception();
 	}
 
+	RegisterShaders();
+	
 	// Create the pipeline
 	g_Pipeline.Initialize();
 	g_Pipeline.Hierarchy.InsertLayer(0, { "Background" });
@@ -41,7 +73,7 @@ int main()
 		0, 1, 2
 	};
 	pMesh->Shaders = {
-		0, 1, GraphicsPipeline2D::GenericPipeline::GP2D_BASE_SHADER
+		0, 1, TESTPROJECT_BASE_SHADER
 	};
 	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
 

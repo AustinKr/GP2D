@@ -34,7 +34,7 @@ namespace GraphicsPipeline2D::ShaderType
 			IPipeline* pPipeline,
 			GLuint vertexBufferName,
 			GLuint pVertexArray,
-			const Math::Vertex2D* pVertexBuffer,
+			const Vertex2D* pVertexBuffer,
 			int count) override;
 
 		GRAPHICSPIPELINE2D_API virtual int Compile(IPipeline* pPipeline) override;
