@@ -64,23 +64,9 @@ namespace GraphicsPipeline2D
 		return -1;
 	}
 
-	GLint ShadersContainer::TryEnableVertexAttribute(GLuint program, const char* const pName, GLint size, GLenum type, GLsizei stride, const void* pAttribute)
+	void ShadersContainer::LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode)
 	{
-		GLint location = glGetAttribLocation(program, pName);
-
-		if (location == -1)
-		{
-			Window::TryPrintGlError(std::string("failed to find location of shader attribute: ").append(pName).append("\n").c_str());
-			return IPipeline::GP_FAILURE;
-		}
-		glEnableVertexAttribArray(location); // Enable the attribute to be accessed and used for rendering
-		glVertexAttribPointer(location, size, type, GL_FALSE, stride, pAttribute);
-		return location;
-	}
-	
-	std::string ShadersContainer::LoadShaderCodeFromFile(const char* fullFilePath)
-	{
-		std::ifstream inputStream(fullFilePath, std::ios::binary);
+		std::ifstream inputStream(pFullFilePath, std::ios::binary);
 		if (!inputStream.is_open())
 			throw std::invalid_argument("Invalid file path!");
 		// Input stream is open- in other words, a file was found
@@ -94,11 +80,34 @@ namespace GraphicsPipeline2D
 			throw std::exception("File size was less than 1!");
 
 		// Finally, read the file data
-		std::string dataString(fileSize, '\0');
-		inputStream.read(&(dataString[0]), sizeof(char) * fileSize);
+		*ppOutShaderCode = new char[fileSize];
+		inputStream.read((char*)*ppOutShaderCode, sizeof(char) * fileSize);
 		//	throw std::exception(("Could not read file! " + std::to_string(inputStream.gcount())).c_str());
 		inputStream.close();
+	}
 
-		return dataString;
+	void ShadersContainer::TryUpdateBuiltinUniformProperties(GLuint program)
+	{
+		double time = glfwGetTime();
+
+		GLint loc = glGetUniformLocation(program, "Time");
+		if (loc != -1)
+			glUniform2f(loc, time, 0); // TODO: second value for shader time should be delta time
+
+		glGetError(); // Clear any errors
+	}
+
+	GLint ShadersContainer::TryEnableVertexAttribute(GLuint program, const char* const pName, GLint size, GLenum type, GLsizei stride, const void* pAttribute)
+	{
+		GLint location = glGetAttribLocation(program, pName);
+
+		if (location == -1)
+		{
+			Window::TryPrintGlError(std::string("failed to find location of shader attribute: ").append(pName).append("\n").c_str());
+			return IPipeline::GP_FAILURE;
+		}
+		glEnableVertexAttribArray(location); // Enable the attribute to be accessed and used for rendering
+		glVertexAttribPointer(location, size, type, GL_FALSE, stride, pAttribute);
+		return location;
 	}
 }

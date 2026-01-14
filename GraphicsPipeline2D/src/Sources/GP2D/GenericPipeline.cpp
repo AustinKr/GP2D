@@ -21,8 +21,7 @@ namespace GraphicsPipeline2D
 		{
 			if ((*iter)->Compile(this) == IPipeline::GP_SUCCESS)
 				continue;
-			fprintf(stderr, ("Shader object failed to compile: " + (*iter)->GetName() + "\n reason: ").c_str());
-			Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
+			fprintf(stderr, ("-error failed to compile shader object: " + (*iter)->GetName() + "\n").c_str());
 			failedCount++;
 		}
 		return failedCount;
@@ -40,12 +39,12 @@ namespace GraphicsPipeline2D
 		int shadersErrorCode = CompileShaders();
 		if (shadersErrorCode != IPipeline::GP_SUCCESS)
 		{
-			fprintf(stderr, std::string("GenericPipeline::CompileShaders failed!  Returned code: ").append(std::to_string(shadersErrorCode)).append("\n").c_str());
+			fprintf(stderr, std::string("-error GenericPipeline::CompileShaders failed -returned code ").append(std::to_string(shadersErrorCode)).append("\n").c_str());
 			throw std::exception("Failed to compile shaders!");
 		}
 	}
 
-	void GenericPipeline::RenderScene() // TODO: Print errors when information is missing!
+	void GenericPipeline::RenderScene()
 	{
 		for (auto iter = Hierarchy.GetBegin(); iter != Hierarchy.GetEnd(); iter++)
 		{
@@ -53,8 +52,10 @@ namespace GraphicsPipeline2D
 
 			for (auto meshIter = iter->begin(); meshIter != iter->end(); meshIter++)
 			{
-				meshIter->second->Render(this, m_VertexBufferName, mp_VertexArray);
-				Window::TryPrintGlError("Failed to render mesh\n");
+				if (meshIter->second->Render(this, m_VertexBufferName, mp_VertexArray))
+					continue;
+				fprintf(stderr, "-error failed to render mesh\n");
+				meshIter->second->IsActive = false;
 			}
 		}
 	}

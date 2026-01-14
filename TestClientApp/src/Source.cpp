@@ -25,7 +25,7 @@ void RegisterShaders()
 	{
 		GLint loc = glGetUniformLocation(shader->GetProgram(), "ShadeColor");
 		if (loc != -1)
-			glUniform4f(loc, 1, 0, 0, 1);
+			glUniform4f(loc, 1, 1, 1, 1);
 
 		GraphicsPipeline2D::Window::TryPrintGlError(shader->GetName().append("failed to read shader uniform location; ").c_str());
 	};
@@ -73,7 +73,7 @@ int main()
 		0, 1, 2
 	};
 	pMesh->Shaders = {
-		0, 1, TESTPROJECT_BASE_SHADER
+		0, 3, TESTPROJECT_BASE_SHADER
 	};
 	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
 

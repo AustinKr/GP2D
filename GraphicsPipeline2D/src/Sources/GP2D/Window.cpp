@@ -105,25 +105,25 @@ namespace GraphicsPipeline2D
 		switch (err)
 		{
 		case GL_INVALID_ENUM:
-			fprintf(stderr, "error: invalid enum\n");
+			fprintf(stderr, "-gl error: invalid enum\n");
 			break;
 		case GL_INVALID_VALUE:
-			fprintf(stderr, "error: invalid value\n");
+			fprintf(stderr, "-gl error: invalid value\n");
 			break;
 		case GL_INVALID_OPERATION:
-			fprintf(stderr, "error: invalid operation\n");
+			fprintf(stderr, "-gl error: invalid operation\n");
 			break;
 		case GL_INVALID_FRAMEBUFFER_OPERATION:
-			fprintf(stderr, "error: invalid framebuffer operation\n");
+			fprintf(stderr, "-gl error: invalid framebuffer operation\n");
 			break;
 		case GL_OUT_OF_MEMORY:
-			fprintf(stderr, "error: out of memory\n");
+			fprintf(stderr, "-gl error: out of memory\n");
 			break;
 		case GL_STACK_UNDERFLOW:
-			fprintf(stderr, "error: stack underflow\n");
+			fprintf(stderr, "-gl error: stack underflow\n");
 			break;
 		case GL_STACK_OVERFLOW:
-			fprintf(stderr, "error: stack overflow\n");
+			fprintf(stderr, "-gl error: stack overflow\n");
 			break;
 		}
 	}

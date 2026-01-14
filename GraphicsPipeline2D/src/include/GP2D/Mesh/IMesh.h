@@ -8,7 +8,11 @@ namespace GraphicsPipeline2D::Mesh
 	class IMesh
 	{
 	public:
-		virtual void Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) = 0;
+		// Whether to draw the mesh
+		bool IsActive;
+		
+		// Return true if no errors
+		virtual bool Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) = 0;
 		// Calls delete(this) and releases any buffer or other data
 		virtual void Release() = 0;
 	};

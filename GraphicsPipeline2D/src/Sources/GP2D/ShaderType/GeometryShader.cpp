@@ -26,7 +26,8 @@ namespace GraphicsPipeline2D::ShaderType
 	{
 		// Load shaders' code
 		
-		std::string shaderCode = ShadersContainer::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/Tools/GraphicsPipeline2D/GraphicsPipeline2D/src/").append(filepath).c_str());
+		const char* shaderCode = nullptr;
+		ShadersContainer::LoadShaderCodeFromFile(std::string("C:/dev/C++ Projects/Tools/GraphicsPipeline2D/GraphicsPipeline2D/src/").append(filepath).c_str(), &shaderCode);
 		
 		if (!ParseCode(shaderCode, &m_VertexShaderCode, &m_FragmentShaderCode))
 		{
@@ -35,6 +36,7 @@ namespace GraphicsPipeline2D::ShaderType
 			throw new std::exception("Failed to parse shader code!");
 #endif
 		}
+		delete[](shaderCode);
 	}
 
 	void GeometryShader::UpdateVertexData(
@@ -80,13 +82,15 @@ namespace GraphicsPipeline2D::ShaderType
 		glDetachShader(mp_Program, mp_VertexShader);
 		glDeleteShader(mp_FragmentShader);
 		glDeleteShader(mp_VertexShader);
+		
+		Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
 
 		// Check for link error
 		GLint param;
 		glGetProgramiv(mp_Program, GL_LINK_STATUS, &param);
 		if (param == false)
 		{
-			fprintf(stderr, ("shader program failed to link: " + GetName() + "\n").c_str());
+			fprintf(stderr, "-error shader program failed to link\n");
 			return -1;
 		}
 		return returnCodeA == -1 ? -1 : returnCodeB;

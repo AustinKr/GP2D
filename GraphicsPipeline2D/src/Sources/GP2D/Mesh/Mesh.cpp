@@ -1,6 +1,7 @@
 #include "GP2D/Mesh/Mesh.h"
 #include "GP2D/ShaderType/GeometryShader.h"
 #include "GP2D/GenericPipeline.h"
+#include "GP2D/Window.h"
 
 namespace GraphicsPipeline2D::Mesh
 {
@@ -20,44 +21,61 @@ namespace GraphicsPipeline2D::Mesh
 		buffer[2].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
 	}
 
-	Mesh::Mesh(bool useWorldCoordinates) : IsActive(true), Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates), Texture{}, color{ 1,1,1,1 }
+	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates), Texture{}, color{ 1,1,1,1 }
 	{
-		/*nothing*/
+		IsActive = true;
 	}
 
-	void Mesh::Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray)
+	bool Mesh::Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray)
 	{
-		// TODO: Error handling for the vertices, triangles, and shaders
 		if (!IsActive)
-			return;
+			return true;
+
+		if (Triangles.size() % 3 != 0)
+		{
+			fprintf(stderr, "-error invalid mesh triangles\n");
+			return false;
+		}
+		if (Shaders.size() % 3 != 0)
+		{
+			fprintf(stderr, "-error invalid mesh shaders\n");
+			return false;
+		}
 
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
-		Vertex2D vertexBuffer[3] = { {}, {}, {} };
+		Vertex2D vertexBuffer[3] = {{}, {}, {}};
 
 		for (int s = 0; s < Shaders.size() / 3; s++) // mesh.Shaders should be a multiple of 3
 		{
-			for (int i = Shaders[s * 3]; i < Shaders[s * 3 + 1]; i++) // Iterate through the triangles specified by the  Shaders  collection
+			int trianglesFirst = Shaders[s * 3], trianglesEnd = Shaders[s * 3 + 1], shader = Shaders[s * 3 + 2];
+			for (int triangle = trianglesFirst / 3; triangle < trianglesEnd / 3; triangle++) // Iterate through the triangles specified by the  Shaders  collection
 			{
-				int triangle = i * 3; // Get the index
-
 				// Set data into a continuous collection
 				// Apply scaling a transformation from world or screen to viewport to open gl coordinates where (-1, -1) is the bottom left corner of the screen and (1, 1) is the top right.
 
 				// Prepare vertex buffer
-				vertexBuffer[0] = Vertices[Triangles[triangle]];
-				vertexBuffer[1] = Vertices[Triangles[triangle + 1]];
-				vertexBuffer[2] = Vertices[Triangles[triangle + 2]];
+				vertexBuffer[0] = Vertices[Triangles[triangle * 3]];
+				vertexBuffer[1] = Vertices[Triangles[triangle * 3 + 1]];
+				vertexBuffer[2] = Vertices[Triangles[triangle * 3 + 2]];
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
-
-				ShaderType::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<ShaderType::GeometryShader>(Shaders[s * 3 + 2]); // Get the shader
-				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3); // Update vertex data
-				glUseProgram(pShader->GetProgram()); // Set the program
-				pShader->UpdateUniformPropertiesCallback(pShader); // Set shader uniform properties
+				
+				// Get the shader
+				ShaderType::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<ShaderType::GeometryShader>(shader); 
+				// Update vertex data
+				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3); 
+				// Set the program
+				glUseProgram(pShader->GetProgram()); 
+				// Set shader uniform properties
+				ShadersContainer::TryUpdateBuiltinUniformProperties(pShader->GetProgram());
+				pShader->UpdateUniformPropertiesCallback(pShader); 
 
 				// Draw triangles
 				glDrawArrays(GL_TRIANGLES, 0, 3);
 			}
 		}
+
+		Window::TryPrintGlError();
+		return true;
 	}
 
 	void Mesh::Release()

@@ -14,11 +14,16 @@
     #version 330
 
     uniform vec4 ShadeColor;
+    uniform vec2 Time;
 
     in vec3 uv;
     out vec4 fragment;
     void main()
     {
-        fragment = vec4(ShadeColor);
+        fragment = vec4(sin(Time.x) + 1, cos(Time.x * 3) + 1, sin(Time.x * 2 + 3.14 / 4.0) + 1, 1) * ShadeColor;
+        
+        vec3 lightSource = vec3(1, 1, 1); // in relative space or uv coordinates
+        float shading = dot(lightSource, uv);
+        fragment *= shading;
     }
 #ENDFRAGMENT

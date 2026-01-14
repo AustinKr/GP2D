@@ -15,9 +15,6 @@ namespace GraphicsPipeline2D::Mesh
 
 	public:
 
-		// Whether to draw the mesh
-		bool IsActive;
-
 		// This gets added to the vertex positions when rendering
 		Math::float2 Origin;
 		// This is multiplied with the vertex positions when rendering
@@ -28,8 +25,8 @@ namespace GraphicsPipeline2D::Mesh
 		// Every 3 are the indices of each vertex(in Vertices) of a triangle
 		std::vector<int> Triangles;
 		// Note: all shaders here are expected to inherit  Shader
-		// 1st: Head of triangle;
-		// 2nd: count; 
+		// 1st: Head of first triangle;
+		// 2nd: End of last triangle; 
 		// 3rd: shader
 		std::vector<int> Shaders;
 
@@ -42,7 +39,7 @@ namespace GraphicsPipeline2D::Mesh
 
 		GRAPHICSPIPELINE2D_API Mesh(bool useWorldCoordinates = true);
 		
-		GRAPHICSPIPELINE2D_API virtual void Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) override;
+		GRAPHICSPIPELINE2D_API virtual bool Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) override;
 		GRAPHICSPIPELINE2D_API virtual void Release() override;
 	};
 }

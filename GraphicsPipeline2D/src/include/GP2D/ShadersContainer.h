@@ -1,8 +1,6 @@
 #pragma once
 #include "GP2D/Framework.h"
 #include "GP2D/ShaderType/BaseShaderType.h"
-#include <string>
-#include <unordered_map>
 #include <vector>
 
 namespace GraphicsPipeline2D
@@ -20,9 +18,12 @@ namespace GraphicsPipeline2D
 
 		// Use this to add shaders that need to be compiled
 		GRAPHICSPIPELINE2D_API void RegisterShader(ShaderType::BaseShaderType* pShader);
-		// TODO: Examine use of CompileShader and IShaderType::Compile()
+		
 		// Used to compile shaders
 		GRAPHICSPIPELINE2D_API int CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode);
+		
+		// Loads the data in a file and iterprets it as text
+		static GRAPHICSPIPELINE2D_API void LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode);
 
 		template<typename TYPE>
 		inline TYPE* TryGetShader(int id)
@@ -33,6 +34,8 @@ namespace GraphicsPipeline2D
 			return (TYPE*)pShader;
 		}
 
+		static void TryUpdateBuiltinUniformProperties(GLuint program);
+
 		/// <returns>The location of the attribute</returns>
 		static GRAPHICSPIPELINE2D_API GLint TryEnableVertexAttribute(GLuint program,
 			const char* const pName,
@@ -40,9 +43,6 @@ namespace GraphicsPipeline2D
 			GLenum type,
 			GLsizei stride,
 			const void* pAttribute);
-		
-		// Loads the data in a file and iterprets it as text
-		static GRAPHICSPIPELINE2D_API std::string LoadShaderCodeFromFile(const char* fullFilePath);
 		
 		static inline unsigned int RGBA_To_UINT(int r, int g, int b, int a)
 		{
