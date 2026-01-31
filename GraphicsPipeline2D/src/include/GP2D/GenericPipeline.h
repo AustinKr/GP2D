@@ -12,7 +12,7 @@ namespace GraphicsPipeline2D
 	// A generic pipeline that allows the easy creation and dynamic use of shaders
 	// Stores all meshes and shaders.
 	// Uses the GLFW3 and GLEW libraries.
-	class GenericPipeline : public IPipeline
+	class GRAPHICSPIPELINE2D_API GenericPipeline : public IPipeline
 	{
 	private:
 		GLuint m_VertexBufferName;
@@ -21,7 +21,7 @@ namespace GraphicsPipeline2D
 
 		// Compiles the collection of shaders
 		/// <returns> The count of shaders that failed to compile </returns>
-		GRAPHICSPIPELINE2D_API virtual int CompileShaders() override;
+		virtual int CompileShaders() override;
 	public:
 
 		static const int MAX_GL_ERRORS;
@@ -30,16 +30,16 @@ namespace GraphicsPipeline2D
 		ShadersContainer Shaders;
 		Camera ActiveCamera;
 
-		GRAPHICSPIPELINE2D_API GenericPipeline();
+		GenericPipeline();
 
 		// Note: add shaders before calling this function because they are only compiled after this point
-		GRAPHICSPIPELINE2D_API virtual void Initialize() override;
+		virtual void Initialize() override;
 
 		// Go through all the meshes in each render layer and draw the vertex data through their shaders.
 		// Assumes the shaders all inherit  Shader
-		GRAPHICSPIPELINE2D_API virtual void RenderScene() override;
+		virtual void RenderScene() override;
 
 		// Releases all mesh and shader data
-		GRAPHICSPIPELINE2D_API virtual void Release() override;
+		virtual void Release() override;
 	};
 }

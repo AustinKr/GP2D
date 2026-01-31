@@ -1,4 +1,4 @@
-#include "GP2D/Window.h"
+#include "GP2D/Window/Window.h"
 #include "GP2D/GenericPipeline.h"
 #include "GP2D/ShaderType/GeometryShader.h"
 #include "GP2D/Mesh/Mesh.h"
@@ -14,7 +14,7 @@ enum
 	//TESTPROJECT_TEXTURE_SHADER = 3
 };
 
-GraphicsPipeline2D::Window g_Window;
+GraphicsPipeline2D::Window::Window g_Window;
 GraphicsPipeline2D::GenericPipeline g_Pipeline;
 
 void RegisterShaders()
@@ -27,7 +27,7 @@ void RegisterShaders()
 		if (loc != -1)
 			glUniform4f(loc, 1, 1, 1, 1);
 
-		GraphicsPipeline2D::Window::TryPrintGlError(shader->GetName().append("failed to read shader uniform location; ").c_str());
+		GraphicsPipeline2D::Window::Window::TryPrintGlError(shader->GetName().append("failed to read shader uniform location; ").c_str());
 	};
 	g_Pipeline.Shaders.RegisterShader(pShader); // Register it
 
@@ -43,11 +43,11 @@ int main()
 	fprintf(stdout, "\n");
 
 	g_Window = {};
-	g_Window.DefaultWidth = 526;
-	g_Window.DefaultHeight = 526;
-	g_Window.ShouldStartFullScreen = false;
-	g_Window.Title = "My Test";
-	g_Window.BackgroundColor = { .5,.5,1,1 };
+	g_Window.s_Properties.DefaultWidth = 526;
+	g_Window.s_Properties.DefaultHeight = 526;
+	g_Window.s_Properties.ShouldStartFullScreen = false;
+	g_Window.s_Properties.Title = "My Test";
+	g_Window.s_Properties.BackgroundColor = { .5,.5,1,1 };
 	
 	GLFWwindow* pWindow = g_Window.Initialize();
 	if (pWindow == nullptr)
@@ -56,6 +56,7 @@ int main()
 		throw std::exception();
 	}
 
+	// Register shaders
 	RegisterShaders();
 	
 	// Create the pipeline

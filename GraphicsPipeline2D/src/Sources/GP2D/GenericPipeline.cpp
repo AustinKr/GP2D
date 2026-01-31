@@ -1,5 +1,5 @@
 #include "GP2D/GenericPipeline.h"
-#include "GP2D/Window.h"
+#include "GP2D/Window/Window.h"
 #include "GP2D/ShaderType/GeometryShader.h"
 //#include "GP2D/Shaders/TextureShaderInformation.h"
 //#include "GP2D/Shaders/TilemapShaderInformation.h"

@@ -1,5 +1,5 @@
 #include "GP2D/ShadersContainer.h"
-#include "GP2D/Window.h"
+#include "GP2D/Window/Window.h"
 #include <fstream>
 
 namespace GraphicsPipeline2D
@@ -59,7 +59,7 @@ namespace GraphicsPipeline2D
 				fprintf(stderr, pInfoLog);
 			fprintf(stderr, "\n");
 		}
-		Window::TryPrintGlError();
+		Window::Window::TryPrintGlError();
 
 		return -1;
 	}
@@ -103,7 +103,7 @@ namespace GraphicsPipeline2D
 
 		if (location == -1)
 		{
-			Window::TryPrintGlError(std::string("failed to find location of shader attribute: ").append(pName).append("\n").c_str());
+			Window::Window::TryPrintGlError(std::string("failed to find location of shader attribute: ").append(pName).append("\n").c_str());
 			return IPipeline::GP_FAILURE;
 		}
 		glEnableVertexAttribArray(location); // Enable the attribute to be accessed and used for rendering

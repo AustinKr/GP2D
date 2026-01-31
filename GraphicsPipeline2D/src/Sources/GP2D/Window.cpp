@@ -1,14 +1,11 @@
-#include "GP2D/Window.h"
+#include "GP2D/Window/Window.h"
 
-namespace GraphicsPipeline2D
+namespace GraphicsPipeline2D::Window
 {
 	std::unordered_map<int, int> Window::m_KeyStates;
-
-	Event::EventHandler<std::tuple<int, char*>> Window::ErrorEventHandler;
-	Event::EventHandler<GLFWwindow*> Window::KeyStrokeEventHandler;
-	Event::EventHandler<GLFWwindow*> Window::MouseButtonEventHandler;
-	Event::EventHandler<std::tuple<GLFWwindow*, unsigned int>> Window::CharacterEventHandler;
-	Event::EventHandler<std::tuple<int, int>> Window::ScreenResizeEventHandler;
+	GLFWwindow* Window::mp_Window;
+	WindowEvents Window::s_Events{};
+	WindowProperties Window::s_Properties{};
 
 	void Window::SetWindowHints()
 	{
@@ -21,10 +18,10 @@ namespace GraphicsPipeline2D
 	{
 		// Get monitor
 		GLFWmonitor* pMonitor = nullptr;
-		if (ShouldStartFullScreen)
+		if (s_Properties.ShouldStartFullScreen)
 			pMonitor = glfwGetPrimaryMonitor();
 		// Try create window
-		mp_Window = glfwCreateWindow(DefaultWidth, DefaultHeight, Title, pMonitor, NULL);
+		mp_Window = glfwCreateWindow(s_Properties.DefaultWidth, s_Properties.DefaultHeight, s_Properties.Title, pMonitor, NULL);
 		if (mp_Window == nullptr)
 			// Window or OpenGL context creation failed
 			return false;
@@ -37,7 +34,7 @@ namespace GraphicsPipeline2D
 		glfwGetFramebufferSize(mp_Window, &width, &height);
 		glViewport(0, 0, width, height);
 
-		glClearColor(BackgroundColor.X, BackgroundColor.Y, BackgroundColor.Z, BackgroundColor.W); // Set clear color
+		glClearColor(s_Properties.BackgroundColor.X, s_Properties.BackgroundColor.Y, s_Properties.BackgroundColor.Z, s_Properties.BackgroundColor.W); // Set clear color
 		return true;
 	}
 
@@ -57,14 +54,14 @@ namespace GraphicsPipeline2D
 #ifdef _DEBUG
 		fprintf(stderr, "error: %s\n", description);
 #endif
-		ErrorEventHandler.InvokeEvents({ error, (char*)description });
+		s_Events.ErrorEventHandler.InvokeEvents({ error, (char*)description });
 	}
 	void Window::FrameBufferSize_Callback(GLFWwindow* pWindow, int width, int height)
 	{
 		glViewport(0, 0, width, height); // Update the viewport to the same size as the buffer so the window coordinates are correctly computed
 		
 		// Invoke events
-		ScreenResizeEventHandler.InvokeEvents({width, height});
+		s_Events.ScreenResizeEventHandler.InvokeEvents({width, height});
 	}
 	void Window::Key_Callback(GLFWwindow* pWindow, int key, int scancode, int action, int mods)
 	{
@@ -76,11 +73,11 @@ namespace GraphicsPipeline2D
 		else
 			m_KeyStates.insert(std::make_pair(key, action));
 
-		KeyStrokeEventHandler.InvokeEvents(pWindow);
+		s_Events.KeyStrokeEventHandler.InvokeEvents(pWindow);
 	}
 	void Window::Character_Callback(GLFWwindow* pWindow, unsigned int codepoint)
 	{
-		CharacterEventHandler.InvokeEvents({ pWindow, codepoint });
+		s_Events.CharacterEventHandler.InvokeEvents({ pWindow, codepoint });
 	}
 	void Window::MouseButton_Callback(GLFWwindow* pWindow, int button, int action, int mods)
 	{
@@ -92,7 +89,7 @@ namespace GraphicsPipeline2D
 		else
 			m_KeyStates.insert(std::make_pair(button, action));
 
-		MouseButtonEventHandler.InvokeEvents(pWindow);
+		s_Events.MouseButtonEventHandler.InvokeEvents(pWindow);
 	}
 
 	void Window::TryPrintGlError(const char *pPretext)

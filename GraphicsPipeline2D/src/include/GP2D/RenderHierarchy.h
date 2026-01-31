@@ -6,21 +6,21 @@
 
 namespace GraphicsPipeline2D
 {
-	class RenderHierarchy
+	class GRAPHICSPIPELINE2D_API RenderHierarchy
 	{
 	public:
 		typedef std::vector<RenderLayer> LAYERS_CONTAINER;
 
-		GRAPHICSPIPELINE2D_API RenderHierarchy();
-		GRAPHICSPIPELINE2D_API void Release();
+		RenderHierarchy();
+		void Release();
 
-		GRAPHICSPIPELINE2D_API LAYERS_CONTAINER::iterator GetBegin();
-		GRAPHICSPIPELINE2D_API LAYERS_CONTAINER::iterator GetEnd();
+		LAYERS_CONTAINER::iterator GetBegin();
+		LAYERS_CONTAINER::iterator GetEnd();
 
-		GRAPHICSPIPELINE2D_API void InsertLayer(int index, RenderLayer& rLayer);
-		GRAPHICSPIPELINE2D_API void InsertLayer(int index, RenderLayer&& rLayer);
-		GRAPHICSPIPELINE2D_API RenderLayer& GetLayer(int index);
-		GRAPHICSPIPELINE2D_API int GetLayersCount();
+		void InsertLayer(int index, RenderLayer& rLayer);
+		void InsertLayer(int index, RenderLayer&& rLayer);
+		RenderLayer& GetLayer(int index);
+		int GetLayersCount();
 	private:
 		LAYERS_CONTAINER m_Layers;
 

@@ -11,7 +11,7 @@
 
 namespace GraphicsPipeline2D
 {
-	struct Texture
+	struct GRAPHICSPIPELINE2D_API Texture
 	{
 #pragma pack(push, 1)
 		struct BMPFileHeader
@@ -57,10 +57,10 @@ namespace GraphicsPipeline2D
 			/*nothing*/
 		}
 
-		GRAPHICSPIPELINE2D_API void Release();
+		void Release();
 
 		// only reads 24 or 32 bpp rgb or rgba bitmaps
-		static GRAPHICSPIPELINE2D_API Texture LoadBMPTextureFromFile(const char* fullFilePath);
+		static Texture LoadBMPTextureFromFile(const char* fullFilePath);
 		
 		/// <summary>
 		/// 

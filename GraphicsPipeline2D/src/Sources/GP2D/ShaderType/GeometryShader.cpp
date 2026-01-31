@@ -1,6 +1,6 @@
 #include "GP2D/ShaderType/GeometryShader.h"
 #include "GP2D/GenericPipeline.h"
-#include "GP2D/Window.h"
+#include "GP2D/Window/Window.h"
 
 namespace GraphicsPipeline2D::ShaderType
 {
@@ -51,7 +51,7 @@ namespace GraphicsPipeline2D::ShaderType
 		// Set gl buffer data
 		glBindBuffer(GL_ARRAY_BUFFER, vertexBufferName);
 		glBufferData(GL_ARRAY_BUFFER, count * sizeof(Vertex2D), pVertexBuffer, GL_STATIC_DRAW);
-		Window::TryPrintGlError();
+		Window::Window::TryPrintGlError();
 
 		// Get the variables we know are contained in the now-linked program
 		glBindVertexArray(pVertexArray);
@@ -83,7 +83,7 @@ namespace GraphicsPipeline2D::ShaderType
 		glDeleteShader(mp_FragmentShader);
 		glDeleteShader(mp_VertexShader);
 		
-		Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
+		Window::Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
 
 		// Check for link error
 		GLint param;

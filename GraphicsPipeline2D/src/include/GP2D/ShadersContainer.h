@@ -5,7 +5,7 @@
 
 namespace GraphicsPipeline2D
 {
-	class ShadersContainer
+	class GRAPHICSPIPELINE2D_API ShadersContainer
 	{
 	public:
 		typedef std::vector<ShaderType::BaseShaderType*> SHADERS_CONTAINER;
@@ -13,17 +13,17 @@ namespace GraphicsPipeline2D
 		ShadersContainer();
 		void Release();
 
-		GRAPHICSPIPELINE2D_API SHADERS_CONTAINER::iterator GetBegin();
-		GRAPHICSPIPELINE2D_API SHADERS_CONTAINER::iterator GetEnd();
+		SHADERS_CONTAINER::iterator GetBegin();
+		SHADERS_CONTAINER::iterator GetEnd();
 
 		// Use this to add shaders that need to be compiled
-		GRAPHICSPIPELINE2D_API void RegisterShader(ShaderType::BaseShaderType* pShader);
+		void RegisterShader(ShaderType::BaseShaderType* pShader);
 		
 		// Used to compile shaders
-		GRAPHICSPIPELINE2D_API int CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode);
+		int CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode);
 		
 		// Loads the data in a file and iterprets it as text
-		static GRAPHICSPIPELINE2D_API void LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode);
+		static void LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode);
 
 		template<typename TYPE>
 		inline TYPE* TryGetShader(int id)
@@ -37,7 +37,7 @@ namespace GraphicsPipeline2D
 		static void TryUpdateBuiltinUniformProperties(GLuint program);
 
 		/// <returns>The location of the attribute</returns>
-		static GRAPHICSPIPELINE2D_API GLint TryEnableVertexAttribute(GLuint program,
+		static GLint TryEnableVertexAttribute(GLuint program,
 			const char* const pName,
 			GLint size,
 			GLenum type,

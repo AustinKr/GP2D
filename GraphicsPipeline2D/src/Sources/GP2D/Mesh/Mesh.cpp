@@ -1,7 +1,7 @@
 #include "GP2D/Mesh/Mesh.h"
 #include "GP2D/ShaderType/GeometryShader.h"
 #include "GP2D/GenericPipeline.h"
-#include "GP2D/Window.h"
+#include "GP2D/Window/Window.h"
 
 namespace GraphicsPipeline2D::Mesh
 {
@@ -74,7 +74,7 @@ namespace GraphicsPipeline2D::Mesh
 			}
 		}
 
-		Window::TryPrintGlError();
+		Window::Window::TryPrintGlError();
 		return true;
 	}
 

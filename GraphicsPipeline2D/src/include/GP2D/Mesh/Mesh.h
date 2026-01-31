@@ -8,7 +8,7 @@
 
 namespace GraphicsPipeline2D::Mesh
 {
-	class Mesh : public IMesh
+	class GRAPHICSPIPELINE2D_API Mesh : public IMesh
 	{
 	private:
 		void TransformVertexCoordinates(IPipeline* pPipeline, Vertex2D buffer[3]);
@@ -37,9 +37,9 @@ namespace GraphicsPipeline2D::Mesh
 		// Color
 		Math::float4 color;
 
-		GRAPHICSPIPELINE2D_API Mesh(bool useWorldCoordinates = true);
+		Mesh(bool useWorldCoordinates = true);
 		
-		GRAPHICSPIPELINE2D_API virtual bool Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) override;
-		GRAPHICSPIPELINE2D_API virtual void Release() override;
+		virtual bool Render(IPipeline* pPipeline, GLuint vertexBufferName, GLuint pVertexArray) override;
+		virtual void Release() override;
 	};
 }

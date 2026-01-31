@@ -72,9 +72,11 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath)</IncludePath>
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -119,6 +121,11 @@
       <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\lib\Release\x64;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\lib-vc2022;C:\dev\C++ Projects\Tools\GraphicsPipeline2D\x64\Debug;C:\dev\C++ Projects\Tools\Math\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;Math.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(SolutionDir)x64\Release\$(ProjectName).dll" "$(SolutionDir)Build\"
+copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libraries\"
+</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -137,6 +144,11 @@
       <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\lib\Release\x64;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\lib-vc2022;C:\dev\C++ Projects\Tools\GraphicsPipeline2D\x64\Debug;C:\dev\C++ Projects\Tools\Math\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;Math.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(SolutionDir)x64\Release\$(ProjectName).dll" "$(SolutionDir)Build\"
+copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libraries\"
+</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\Sources\GP2D\RenderHierarchy.cpp" />
@@ -165,7 +177,9 @@
     <ClInclude Include="src\include\GP2D\ShaderType\GeometryShader.h" />
     <ClInclude Include="src\include\GP2D\Texture.h" />
     <ClInclude Include="src\include\GP2D\Vertex2D.h" />
-    <ClInclude Include="src\include\GP2D\Window.h" />
+    <ClInclude Include="src\include\GP2D\Window\Window.h" />
+    <ClInclude Include="src\include\GP2D\Window\WindowEvents.h" />
+    <ClInclude Include="src\include\GP2D\Window\WindowProperties.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
