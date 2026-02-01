@@ -156,7 +156,8 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClCompile Include="src\Sources\GP2D\GenericPipeline.cpp" />
     <ClCompile Include="src\Sources\GP2D\Mesh\Mesh.cpp" />
     <ClCompile Include="src\Sources\GP2D\ShadersContainer.cpp" />
-    <ClCompile Include="src\Sources\GP2D\ShaderType\GeometryShader.cpp" />
+    <ClCompile Include="src\Sources\GP2D\Shader\GeometryShader.cpp" />
+    <ClCompile Include="src\Sources\GP2D\Shader\ShaderPropertyManager.cpp" />
     <ClCompile Include="src\Sources\GP2D\Texture.cpp" />
     <ClCompile Include="src\Sources\GP2D\Window.cpp" />
   </ItemGroup>
@@ -173,8 +174,10 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClInclude Include="src\include\GP2D\Mesh\Mesh.h" />
     <ClInclude Include="src\include\GP2D\RenderLayer.h" />
     <ClInclude Include="src\include\GP2D\ShadersContainer.h" />
-    <ClInclude Include="src\include\GP2D\ShaderType\BaseShaderType.h" />
-    <ClInclude Include="src\include\GP2D\ShaderType\GeometryShader.h" />
+    <ClInclude Include="src\include\GP2D\Shader\BaseShaderType.h" />
+    <ClInclude Include="src\include\GP2D\Shader\GeometryShader.h" />
+    <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyManager.h" />
+    <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyTypes.h" />
     <ClInclude Include="src\include\GP2D\Texture.h" />
     <ClInclude Include="src\include\GP2D\Vertex2D.h" />
     <ClInclude Include="src\include\GP2D\Window\Window.h" />

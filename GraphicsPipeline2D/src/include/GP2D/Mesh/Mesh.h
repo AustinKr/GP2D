@@ -32,10 +32,8 @@ namespace GraphicsPipeline2D::Mesh
 
 		// If true, transforms vertex coordinates from world space; if false, transforms the vertex coordinate from screen space
 		bool UseWorldCoordinates;
-		// The texture(optional)
-		Texture Texture;
 		// Color
-		Math::float4 color;
+		Math::float4 color; // TODO: This can probably be deleted
 
 		Mesh(bool useWorldCoordinates = true);
 		

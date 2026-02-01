@@ -30,13 +30,16 @@
     <ClCompile Include="src\Sources\GP2D\Mesh\Mesh.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\Sources\GP2D\ShaderType\GeometryShader.cpp">
+    <ClCompile Include="src\Sources\GP2D\Shader\GeometryShader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\Sources\GP2D\RenderHierarchy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\Sources\GP2D\ShadersContainer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Sources\GP2D\Shader\ShaderPropertyManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -62,10 +65,10 @@
     <ClInclude Include="src\include\Event\EventHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\include\GP2D\ShaderType\BaseShaderType.h">
+    <ClInclude Include="src\include\GP2D\Shader\BaseShaderType.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\include\GP2D\ShaderType\GeometryShader.h">
+    <ClInclude Include="src\include\GP2D\Shader\GeometryShader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\include\GP2D\RenderLayer.h">
@@ -96,6 +99,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\include\GP2D\Window\WindowProperties.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyTypes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

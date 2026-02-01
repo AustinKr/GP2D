@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/Framework.h"
-#include "GP2D/ShaderType/BaseShaderType.h"
+#include "GP2D/Shader/BaseShaderType.h"
 #include <vector>
 
 namespace GraphicsPipeline2D
@@ -8,7 +8,7 @@ namespace GraphicsPipeline2D
 	class GRAPHICSPIPELINE2D_API ShadersContainer
 	{
 	public:
-		typedef std::vector<ShaderType::BaseShaderType*> SHADERS_CONTAINER;
+		typedef std::vector<Shader::BaseShaderType*> SHADERS_CONTAINER;
 
 		ShadersContainer();
 		void Release();
@@ -17,7 +17,7 @@ namespace GraphicsPipeline2D
 		SHADERS_CONTAINER::iterator GetEnd();
 
 		// Use this to add shaders that need to be compiled
-		void RegisterShader(ShaderType::BaseShaderType* pShader);
+		void RegisterShader(Shader::BaseShaderType* pShader);
 		
 		// Used to compile shaders
 		int CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode);
@@ -30,11 +30,11 @@ namespace GraphicsPipeline2D
 		{
 			if (id >= m_ShaderObjects.size())
 				return nullptr;
-			ShaderType::BaseShaderType* pShader = m_ShaderObjects[id];
+			Shader::BaseShaderType* pShader = m_ShaderObjects[id];
 			return (TYPE*)pShader;
 		}
 
-		static void TryUpdateBuiltinUniformProperties(GLuint program);
+		static void TryUpdateBuiltinUniformProperties(Shader::BaseShaderType* pShader);
 
 		/// <returns>The location of the attribute</returns>
 		static GLint TryEnableVertexAttribute(GLuint program,

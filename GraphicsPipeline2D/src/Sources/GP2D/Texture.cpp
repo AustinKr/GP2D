@@ -29,14 +29,14 @@ namespace GraphicsPipeline2D
 		};
 
 		char* pData; long dataSize = 0;
-		if (LoadFile(&pData, &dataSize, fullFilePath) == IPipeline::GP_SUCCESS)
+		if (LoadFile(&pData, &dataSize, fullFilePath) != IPipeline::GP_SUCCESS)
 			return texture;
 
 		// Read bmp file header
 		texture.BitmapFileHeader = *reinterpret_cast<BMPFileHeader*>(pData); // size 14 bytes
 		if (texture.BitmapFileHeader.Identifier != 0x4D42) // Check for BM in ASCII code
 		{
-			fprintf(stderr, std::string("Failed to identify .bmp file: ").append(fullFilePath).c_str());
+			fprintf(stderr, std::string("-error Failed to identify .bmp file: ").append(fullFilePath).append("\n").c_str());
 			return texture;
 		}
 		int currentDataOffset = 14; // Size 14 bytes
@@ -81,7 +81,7 @@ namespace GraphicsPipeline2D
 		// Color table is unsupported
 		if (texture.BitmapInfoHeader.biClrUsed != 0)
 		{
-			fprintf(stderr, "Color palette is unsupported!");
+			fprintf(stderr, "-error Color palette is unsupported!\n");
 			return texture;
 		}
 		
@@ -106,7 +106,7 @@ namespace GraphicsPipeline2D
 		s_InputStream.open(fullFilePath, std::ios::binary);
 		if (!s_InputStream.is_open())
 		{
-			fprintf(stderr, std::string("Failed to open file path: ").append(fullFilePath).c_str());
+			fprintf(stderr, std::string("error- Failed to open file path: ").append(fullFilePath).append("\n").c_str());
 			*ppOut = nullptr;
 			return IPipeline::GP_FAILURE;
 		}

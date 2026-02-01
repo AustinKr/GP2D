@@ -13,11 +13,11 @@
 #FRAGMENT
     #version 330
     
-    uniform sampler2D Tex;
-    uniform vec4 RedMask;
-    uniform vec4 GreenMask;
-    uniform vec4 BlueMask;
-    uniform vec4 AlphaMask;
+    uniform sampler2D MyTexture;
+    uniform vec4 MyTexture_RedMask;
+    uniform vec4 MyTexture_GreenMask;
+    uniform vec4 MyTexture_BlueMask;
+    uniform vec4 MyTexture_AlphaMask;
 
     uniform vec4 ShadeColor;
 
@@ -27,11 +27,11 @@
     {
         // TODO: Use -height to determine whether to flip texture based on differing orgin points
         
-        vec4 color = texture(Tex, uv.xy);
-        fragment = (
-            color.r * RedMask
-            + color.g * GreenMask 
-            + color.b * BlueMask 
-            + color.a * AlphaMask)/ 256.0f * vec4(ShadeColor);
+        vec4 color = texture(MyTexture, uv.xy);
+        fragment = 
+            (color.r * MyTexture_RedMask
+            + color.g * MyTexture_GreenMask 
+            + color.b * MyTexture_BlueMask 
+            + color.a * MyTexture_AlphaMask)/ 256.0f * vec4(ShadeColor);
     }
 #ENDFRAGMENT

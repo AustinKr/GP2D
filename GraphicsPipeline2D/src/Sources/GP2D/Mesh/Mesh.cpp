@@ -1,5 +1,5 @@
 #include "GP2D/Mesh/Mesh.h"
-#include "GP2D/ShaderType/GeometryShader.h"
+#include "GP2D/Shader/GeometryShader.h"
 #include "GP2D/GenericPipeline.h"
 #include "GP2D/Window/Window.h"
 
@@ -21,7 +21,7 @@ namespace GraphicsPipeline2D::Mesh
 		buffer[2].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
 	}
 
-	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates), Texture{}, color{ 1,1,1,1 }
+	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates), color{ 1,1,1,1 }
 	{
 		IsActive = true;
 	}
@@ -60,14 +60,14 @@ namespace GraphicsPipeline2D::Mesh
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
 				
 				// Get the shader
-				ShaderType::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<ShaderType::GeometryShader>(shader); 
+				Shader::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<Shader::GeometryShader>(shader);
 				// Update vertex data
-				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3); 
+				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3);
 				// Set the program
-				glUseProgram(pShader->GetProgram()); 
+				glUseProgram(pShader->GetProgram());
 				// Set shader uniform properties
-				ShadersContainer::TryUpdateBuiltinUniformProperties(pShader->GetProgram());
-				pShader->UpdateUniformPropertiesCallback(pShader); 
+				ShadersContainer::TryUpdateBuiltinUniformProperties(pShader);
+				pShader->UpdatePropertiesCallback(pShader);
 
 				// Draw triangles
 				glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -80,8 +80,6 @@ namespace GraphicsPipeline2D::Mesh
 
 	void Mesh::Release()
 	{
-		if (Texture.p_Colors != nullptr && Texture.ColorsSize != 0)
-			delete[](Texture.p_Colors);
 		delete(this);
 	}
 }

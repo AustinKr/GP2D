@@ -8,7 +8,7 @@ namespace GraphicsPipeline2D
 	void ShadersContainer::Release()
 	{
 		// Release shaders
-		for (ShaderType::BaseShaderType* pShaderObject : m_ShaderObjects) // Loops through all shader objects
+		for (Shader::BaseShaderType* pShaderObject : m_ShaderObjects) // Loops through all shader objects
 		{
 			pShaderObject->Release(); // Delete memory and Detach from program
 		}
@@ -24,7 +24,7 @@ namespace GraphicsPipeline2D
 		return m_ShaderObjects.end();
 	}
 
-	void ShadersContainer::RegisterShader(ShaderType::BaseShaderType* pShader)
+	void ShadersContainer::RegisterShader(Shader::BaseShaderType* pShader)
 	{
 		m_ShaderObjects.push_back(pShader);
 	}
@@ -86,13 +86,11 @@ namespace GraphicsPipeline2D
 		inputStream.close();
 	}
 
-	void ShadersContainer::TryUpdateBuiltinUniformProperties(GLuint program)
+	void ShadersContainer::TryUpdateBuiltinUniformProperties(Shader::BaseShaderType* pShader)
 	{
 		double time = glfwGetTime();
-
-		GLint loc = glGetUniformLocation(program, "Time");
-		if (loc != -1)
-			glUniform2f(loc, time, 0); // TODO: second value for shader time should be delta time
+		
+		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](GLint loc) {glUniform2f(loc, time, 0); }); // TODO: second value for shader time should be delta time
 
 		glGetError(); // Clear any errors
 	}

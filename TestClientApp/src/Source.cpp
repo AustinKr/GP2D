@@ -1,6 +1,6 @@
 #include "GP2D/Window/Window.h"
 #include "GP2D/GenericPipeline.h"
-#include "GP2D/ShaderType/GeometryShader.h"
+#include "GP2D/Shader/GeometryShader.h"
 #include "GP2D/Mesh/Mesh.h"
 
 #include <exception>
@@ -9,9 +9,9 @@
 enum
 {
 	TESTPROJECT_BASE_SHADER = 0,
-	//TESTPROJECT_TILEMAP_SHADER = 1,
-	//TESTPROJECT_PLAYER_SHADER = 2,
-	//TESTPROJECT_TEXTURE_SHADER = 3
+	TESTPROJECT_TEXTURE_SHADER = 1,
+	//TESTPROJECT_TILEMAP_SHADER = 2,
+	//TESTPROJECT_PLAYER_SHADER = 3,
 };
 
 GraphicsPipeline2D::Window::Window g_Window;
@@ -20,21 +20,30 @@ GraphicsPipeline2D::GenericPipeline g_Pipeline;
 void RegisterShaders()
 {
 	// - Add shaders(order dependent) -
-	auto pShader = new GraphicsPipeline2D::ShaderType::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader"); // Create the shader TESTPROJECT_BASE_SHADER
-	pShader->UpdateUniformPropertiesCallback = [](GraphicsPipeline2D::ShaderType::BaseShaderType* shader) // Set the callback
+	auto pNewShader = new GraphicsPipeline2D::Shader::GeometryShader("DefaultShader", "Shaders/DefaultShader.shader"); // Create the shader TESTPROJECT_BASE_SHADER
+	pNewShader->UpdatePropertiesCallback = [](GraphicsPipeline2D::Shader::BaseShaderType* pShader) // Set the callback
 	{
-		GLint loc = glGetUniformLocation(shader->GetProgram(), "ShadeColor");
-		if (loc != -1)
-			glUniform4f(loc, 1, 1, 1, 1);
+		pShader->PropertyManager.TrySetUniform("ShadeColor", [](GLint loc) { glUniform4f(loc, 1, 1, 1, 1); });
 
-		GraphicsPipeline2D::Window::Window::TryPrintGlError(shader->GetName().append("failed to read shader uniform location; ").c_str());
+		GraphicsPipeline2D::Window::Window::TryPrintGlError(pShader->GetName().append("failed to read shader uniform location; ").c_str());
 	};
-	g_Pipeline.Shaders.RegisterShader(pShader); // Register it
+	g_Pipeline.Shaders.RegisterShader(pNewShader); // Register it
+
+	pNewShader = new GraphicsPipeline2D::Shader::GeometryShader("TextureShader", "Shaders/TextureShader.shader"); // Create the shader TESTPROJECT_TEXTURE_SHADER
+	pNewShader->PropertyManager.TryRegisterTexture("MyTexture", GraphicsPipeline2D::Texture::LoadBMPTextureFromFile( SOLUTION_DIR "TestClientApp\\Resources\\TestImage.bmp"));
+	pNewShader->UpdatePropertiesCallback = [](auto* pShader)
+	{
+		pShader->PropertyManager.TrySetUniform("ShadeColor", [](GLint loc) {glUniform4f(loc, 1, 1, 1, 1); });
+		pShader->PropertyManager.TrySetTexture("MyTexture");
+
+		GraphicsPipeline2D::Window::Window::TryPrintGlError(pShader->GetName().append(": failed to read shader uniform location; ").c_str());
+
+	};
+	g_Pipeline.Shaders.RegisterShader(pNewShader); // GP2D_TEXTURE_SHADER
 
 	//RegisterShader(new ShaderTypes::ShaderType("TilemapShader", "Shaders/TilemapShader.shader", new Shaders::TilemapShaderInformation())); // GP2D_TILEMAP_SHADER
 	//RegisterShader(new ShaderTypes::ShaderType("PlayerShader", "Shaders/PlayerShader.shader", new Shaders::ShaderInformation())); // GP2D_PLAYER_SHADER
-	//// TODO: Actually send texture to shader
-	//RegisterShader(new ShaderTypes::ShaderType("TextureShader", "Shaders/TextureShader.shader", new Shaders::TextureShaderInformation())); // GP2D_TEXTURE_SHADER
+	
 }
 
 int main()
@@ -75,6 +84,24 @@ int main()
 	};
 	pMesh->Shaders = {
 		0, 3, TESTPROJECT_BASE_SHADER
+	};
+	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
+
+	//Create another mesh
+	pMesh = new GraphicsPipeline2D::Mesh::Mesh();
+	pMesh->Origin = { -.1f, -.2f };
+	pMesh->Scale = { 0.5f, 0.5f };
+	pMesh->Vertices = {
+		{{0, 0}, {0, 0}},
+		{{1, 0}, {1, 0}},
+		{{1, 1}, {1, 1}},
+		{{0, 1}, {0, 1}} };
+	pMesh->Triangles = {
+		0, 1, 2,
+		0, 2, 3
+	};
+	pMesh->Shaders = {
+		0, 6, TESTPROJECT_TEXTURE_SHADER
 	};
 	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
 
