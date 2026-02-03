@@ -4,7 +4,7 @@
 namespace GraphicsPipeline2D
 {
 	// Stores information needed to define a camera entity and helpful conversions
-	struct Camera
+	struct GRAPHICSPIPELINE2D_API Camera
 	{
 	public:
 		const int WORLD_UNITS = 1;

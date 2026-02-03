@@ -1,10 +1,10 @@
 #include "GP2D/Window/Window.h"
+#include "GP2D/Window/WindowEvents.h"
 
 namespace GraphicsPipeline2D::Window
 {
 	std::unordered_map<int, int> Window::m_KeyStates;
 	GLFWwindow* Window::mp_Window;
-	WindowEvents Window::s_Events{};
 	WindowProperties Window::s_Properties{};
 
 	void Window::SetWindowHints()
@@ -54,14 +54,14 @@ namespace GraphicsPipeline2D::Window
 #ifdef _DEBUG
 		fprintf(stderr, "error: %s\n", description);
 #endif
-		s_Events.ErrorEventHandler.InvokeEvents({ error, (char*)description });
+		WindowEvents::p_ErrorEventHandler->Invoke({ error, (char*)description });
 	}
 	void Window::FrameBufferSize_Callback(GLFWwindow* pWindow, int width, int height)
 	{
 		glViewport(0, 0, width, height); // Update the viewport to the same size as the buffer so the window coordinates are correctly computed
 		
 		// Invoke events
-		s_Events.ScreenResizeEventHandler.InvokeEvents({width, height});
+		WindowEvents::p_ScreenResizeEventHandler->Invoke({width, height});
 	}
 	void Window::Key_Callback(GLFWwindow* pWindow, int key, int scancode, int action, int mods)
 	{
@@ -73,11 +73,11 @@ namespace GraphicsPipeline2D::Window
 		else
 			m_KeyStates.insert(std::make_pair(key, action));
 
-		s_Events.KeyStrokeEventHandler.InvokeEvents(pWindow);
+		WindowEvents::p_KeyStrokeEventHandler->Invoke(pWindow);
 	}
 	void Window::Character_Callback(GLFWwindow* pWindow, unsigned int codepoint)
 	{
-		s_Events.CharacterEventHandler.InvokeEvents({ pWindow, codepoint });
+		WindowEvents::p_CharacterEventHandler->Invoke({ pWindow, codepoint });
 	}
 	void Window::MouseButton_Callback(GLFWwindow* pWindow, int button, int action, int mods)
 	{
@@ -89,7 +89,7 @@ namespace GraphicsPipeline2D::Window
 		else
 			m_KeyStates.insert(std::make_pair(button, action));
 
-		s_Events.MouseButtonEventHandler.InvokeEvents(pWindow);
+		WindowEvents::p_MouseButtonEventHandler->Invoke(pWindow);
 	}
 
 	void Window::TryPrintGlError(const char *pPretext)
@@ -154,6 +154,7 @@ namespace GraphicsPipeline2D::Window
 			return nullptr;
 		}
 		
+		WindowEvents::Initialize();
 		SetCallbacks();
 		return mp_Window;
 	}

@@ -30,8 +30,6 @@ namespace GraphicsPipeline2D
 	}
 	int ShadersContainer::CompileShaderFromCode(GLuint* ppShader, GLenum shaderType, const char* pShaderCode)
 	{
-		// TODO: Have this return the error message
-
 		// Create the shader
 		*ppShader = glCreateShader(shaderType);
 		if (*ppShader == 0)
@@ -90,7 +88,7 @@ namespace GraphicsPipeline2D
 	{
 		double time = glfwGetTime();
 		
-		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](GLint loc) {glUniform2f(loc, time, 0); }); // TODO: second value for shader time should be delta time
+		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](GLint loc) {glUniform2f(loc, time, 0); });
 
 		glGetError(); // Clear any errors
 	}

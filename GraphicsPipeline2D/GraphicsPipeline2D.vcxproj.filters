@@ -27,10 +27,10 @@
     <ClCompile Include="src\Sources\GP2D\Texture.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\Sources\GP2D\Mesh\Mesh.cpp">
+    <ClCompile Include="src\Sources\GP2D\Mesh.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\Sources\GP2D\Shader\GeometryShader.cpp">
+    <ClCompile Include="src\Sources\GP2D\GeometryShader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\Sources\GP2D\RenderHierarchy.cpp">
@@ -39,7 +39,10 @@
     <ClCompile Include="src\Sources\GP2D\ShadersContainer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\Sources\GP2D\Shader\ShaderPropertyManager.cpp">
+    <ClCompile Include="src\Sources\GP2D\ShaderPropertyManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Sources\GP2D\WindowEvents.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -57,12 +60,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\include\GP2D\Window\Window.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\include\Event\DelegateTypes\BaseEventDelegate.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\include\Event\EventHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\include\GP2D\Shader\BaseShaderType.h">
@@ -105,6 +102,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\include\GP2D\IGraphicsEventHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Sources\GP2D\GraphicsEventHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

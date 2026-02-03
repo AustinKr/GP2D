@@ -3,7 +3,7 @@
 namespace GraphicsPipeline2D
 {
 	// Provides the simple layout for very basic functions needed by the application to use shaders
-	class IPipeline
+	class GRAPHICSPIPELINE2D_API IPipeline
 	{
 	private:
 		// Create and compile shader code at runtime and create a program for each shader.

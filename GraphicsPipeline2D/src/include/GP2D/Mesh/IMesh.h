@@ -5,7 +5,7 @@
 namespace GraphicsPipeline2D::Mesh
 {
 	// Should contain the vertex and texture information and handle the drawing of its data
-	class IMesh
+	class GRAPHICSPIPELINE2D_API IMesh
 	{
 	public:
 		// Whether to draw the mesh

@@ -1,3 +1,10 @@
+/* #PROPERTIES
+// TODO: Maybe make a registry of all shader properties (this would require a lot of work making functions for every type of property)
+// The cpp code would take this and automatically register the properties which would be updated when needed to use the stored value associated with the property
+vec4 ShaderColor (1,1,1,1), // This has a defualt value
+vec2 builtin_Time,
+
+#ENDPROPERTIES */
 #VERTEX
     #version 330
     in vec2 vPos;

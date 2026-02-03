@@ -2,9 +2,7 @@
 #include "GP2D/GenericPipeline.h"
 #include "GP2D/Shader/GeometryShader.h"
 #include "GP2D/Mesh/Mesh.h"
-
 #include <exception>
-
 
 enum
 {

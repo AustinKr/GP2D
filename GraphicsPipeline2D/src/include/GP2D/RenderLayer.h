@@ -6,7 +6,7 @@
 namespace GraphicsPipeline2D
 {
 	// A container for mesh data
-	class RenderLayer
+	class GRAPHICSPIPELINE2D_API RenderLayer
 	{
 	public: typedef int UID;
 
