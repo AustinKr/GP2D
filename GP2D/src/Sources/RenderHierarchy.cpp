@@ -1,0 +1,44 @@
+#include "GP2D/RenderHierarchy.h"
+
+namespace GP2D
+{
+	RenderHierarchy::RenderHierarchy() : m_Layers{} {/*nothing*/ }
+	void RenderHierarchy::Release()
+	{
+		// Release all mesh data
+		for (auto iter = GetBegin(); iter != GetEnd(); iter++)
+		{
+			for (auto meshIter = iter->begin(); meshIter != iter->end(); meshIter++)
+			{
+				meshIter->second->Release();
+			}
+		}
+		m_Layers.clear();
+	}
+
+	RenderHierarchy::LAYERS_CONTAINER::iterator RenderHierarchy::GetBegin()
+	{
+		return m_Layers.begin();
+	}
+	RenderHierarchy::LAYERS_CONTAINER::iterator RenderHierarchy::GetEnd()
+	{
+		return m_Layers.end();
+	}
+
+	void RenderHierarchy::InsertLayer(int index, RenderLayer& rLayer)
+	{
+		m_Layers.insert(m_Layers.begin() + index, rLayer);
+	}
+	void RenderHierarchy::InsertLayer(int index, RenderLayer&& rLayer)
+	{
+		m_Layers.insert(m_Layers.begin() + index, rLayer);
+	}
+	RenderLayer& RenderHierarchy::GetLayer(int index)
+	{
+		return m_Layers.at(index);
+	}
+	int RenderHierarchy::GetLayersCount()
+	{
+		return m_Layers.size();
+	}
+}
