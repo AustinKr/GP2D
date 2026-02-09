@@ -26,6 +26,8 @@ namespace GP2D::Window
 		static void Character_Callback(GLFWwindow* pWindow, unsigned int codepoint);
 		static void MouseButton_Callback(GLFWwindow* pWindow, int button, int action, int mods);
 	public:
+		Window() = delete;
+
 		static void TryPrintGlError(const char* pPretext = nullptr);
 
 		static WindowProperties s_Properties;

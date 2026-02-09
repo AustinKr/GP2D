@@ -92,13 +92,13 @@
       <PreprocessorDefinitions>GP2D_EXPORTS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Math\Math\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\lib\Release\x64;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\lib-vc2022;C:\dev\C++ Projects\Tools\GraphicsPipeline2D\x64\Debug;C:\dev\C++ Projects\Tools\Math\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;Math.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -110,13 +110,13 @@
       <PreprocessorDefinitions>GP2D_EXPORTS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Math\Math\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\lib\Release\x64;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\lib-vc2022;C:\dev\C++ Projects\Tools\GraphicsPipeline2D\x64\Debug;C:\dev\C++ Projects\Tools\Math\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;Math.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -126,13 +126,13 @@
       <PreprocessorDefinitions>GP2D_EXPORTS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Math\Math\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\lib\Release\x64;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\lib-vc2022;C:\dev\C++ Projects\Tools\GraphicsPipeline2D\x64\Debug;C:\dev\C++ Projects\Tools\Math\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;Math.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>copy /y "$(SolutionDir)x64\Release\$(ProjectName).dll" "$(SolutionDir)Build\"
@@ -149,13 +149,13 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
       <PreprocessorDefinitions>GP2D_EXPORTS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Math\Math\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\Event\Event\src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\lib\Release\x64;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\lib-vc2022;C:\dev\C++ Projects\Tools\GraphicsPipeline2D\x64\Debug;C:\dev\C++ Projects\Tools\Math\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;Math.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>copy /y "$(SolutionDir)x64\Release\$(ProjectName).dll" "$(SolutionDir)Build\"
@@ -172,11 +172,15 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClCompile Include="src\Sources\GeometryShader.cpp" />
     <ClCompile Include="src\Sources\ShaderPropertyManager.cpp" />
     <ClCompile Include="src\Sources\Texture.cpp" />
+    <ClCompile Include="src\Sources\vector2.cpp" />
     <ClCompile Include="src\Sources\Window.cpp" />
     <ClCompile Include="src\Sources\WindowEvents.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\include\GP2D\GraphicsTypes.h" />
+    <ClInclude Include="src\include\GP2D\Math\vector2.h" />
+    <ClInclude Include="src\include\GP2D\Math\Float3.h" />
+    <ClInclude Include="src\include\GP2D\Math\Float4.h" />
     <ClInclude Include="src\Sources\GraphicsEventHandler.h" />
     <ClInclude Include="src\include\GP2D\IGraphicsEventHandler.h" />
     <ClInclude Include="src\include\GP2D\RenderHierarchy.h" />
@@ -194,10 +198,14 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyManager.h" />
     <ClInclude Include="src\include\GP2D\Shader\ShaderPropertyTypes.h" />
     <ClInclude Include="src\include\GP2D\Texture.h" />
-    <ClInclude Include="src\include\GP2D\Vertex2D.h" />
+    <ClInclude Include="src\include\GP2D\Math\Vertex2D.h" />
     <ClInclude Include="src\include\GP2D\Window\Window.h" />
     <ClInclude Include="src\include\GP2D\Window\WindowEvents.h" />
     <ClInclude Include="src\include\GP2D\Window\WindowProperties.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\Shaders\DefaultShader.shader" />
+    <None Include="src\Shaders\TextureShader.shader" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

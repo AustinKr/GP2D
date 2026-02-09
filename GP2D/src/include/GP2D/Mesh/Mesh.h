@@ -1,11 +1,11 @@
 #pragma once
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
-#include "GP2D/Vertex2D.h"
 #include "GP2D/Mesh/IMesh.h"
 #include "GP2D/Texture.h"
 
-#include "Math/math.h"
+#include "GP2D/Math/Vertex2D.h"
+#include "GP2D/Math/vector2.h"
 
 #include <vector>
 
@@ -14,17 +14,17 @@ namespace GP2D::Mesh
 	class GP2D_API Mesh : public IMesh
 	{
 	private:
-		void TransformVertexCoordinates(IPipeline* pPipeline, Vertex2D buffer[3]);
+		void TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3]);
 
 	public:
 
 		// This gets added to the vertex positions when rendering
-		Math::float2 Origin;
+		Math::Float2 Origin;
 		// This is multiplied with the vertex positions when rendering
-		Math::float2 Scale;
+		Math::Float2 Scale;
 
 		// The vertices in the mesh
-		std::vector<Vertex2D> Vertices;
+		std::vector<Math::Vertex2D> Vertices;
 		// Every 3 are the indices of each vertex(in Vertices) of a triangle
 		std::vector<int> Triangles;
 		// Note: all shaders here are expected to inherit  Shader
@@ -35,8 +35,6 @@ namespace GP2D::Mesh
 
 		// If true, transforms vertex coordinates from world space; if false, transforms the vertex coordinate from screen space
 		bool UseWorldCoordinates;
-		// Color
-		Math::float4 color; // TODO: This can probably be deleted
 
 		Mesh(bool useWorldCoordinates = true);
 		

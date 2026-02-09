@@ -43,7 +43,7 @@ namespace GP2D
 
 		// Read DIB header
 		texture.BitmapInfoHeader = *reinterpret_cast<BITMAPINFOHEADER*>(pData + currentDataOffset); // Those versions of headers that come after BITMAPINFOHEADER only add to the end, so this is the minimum version we need
-		texture.Size = Math::Vector2Int(texture.BitmapInfoHeader.biWidth, texture.BitmapInfoHeader.biHeight);
+		texture.Size = Math::Int2(texture.BitmapInfoHeader.biWidth, texture.BitmapInfoHeader.biHeight);
 		int rowStride = (texture.BitmapInfoHeader.biBitCount * texture.Size.X + 31) / 32 * 4;
 		texture.ColorsSize = rowStride * texture.Size.Y;
 		currentDataOffset += texture.BitmapInfoHeader.biSize; // Add size of dib to offset

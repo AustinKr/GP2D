@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "Math/float4.h"
+#include "GP2D/Math/Float4.h"
 
 namespace GP2D::Window
 {
@@ -10,6 +10,6 @@ namespace GP2D::Window
 		int DefaultHeight;
 		bool ShouldStartFullScreen;
 		const char* Title;
-		Math::float4 BackgroundColor;
+		Math::Float4 BackgroundColor;
 	};
 }

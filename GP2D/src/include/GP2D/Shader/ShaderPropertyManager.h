@@ -8,7 +8,6 @@
 
 namespace GP2D::Shader
 {
-	// TODO: Test property manager with texture and also force the user to register uniforms or else make it so that uniforms aren't registered
 	// Handles buffers with glsl and maybe other types in the future
 	// Note: Does NOT store UNIFORMS because it isn't needed
 	struct GP2D_API ShaderPropertyManager

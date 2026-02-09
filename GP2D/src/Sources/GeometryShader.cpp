@@ -47,20 +47,20 @@ namespace GP2D::Shader
 		IPipeline* pPipeline,
 		GP2D_UINT vertexBufferName,
 		GP2D_UINT pVertexArray,
-		const Vertex2D* pVertexBuffer,
+		const Math::Vertex2D* pVertexBuffer,
 		int count)
 	{
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
 		
 		// Set gl buffer data
 		glBindBuffer(GL_ARRAY_BUFFER, vertexBufferName);
-		glBufferData(GL_ARRAY_BUFFER, count * sizeof(Vertex2D), pVertexBuffer, GL_STATIC_DRAW);
+		glBufferData(GL_ARRAY_BUFFER, count * sizeof(Math::Vertex2D), pVertexBuffer, GL_STATIC_DRAW);
 		Window::Window::TryPrintGlError();
 
 		// Get the variables we know are contained in the now-linked program
 		glBindVertexArray(pVertexArray);
-		mp_Position = ShadersContainer::TryEnableVertexAttribute(mp_Program, "vPos", 2, GL_FLOAT, sizeof(Vertex2D), (const void*)offsetof(Vertex2D, pos));
-		mp_UVPosition = ShadersContainer::TryEnableVertexAttribute(mp_Program, "vUvCoord", 3, GL_FLOAT, sizeof(Vertex2D), (const void*)offsetof(Vertex2D, uvCoord));
+		mp_Position = ShadersContainer::TryEnableVertexAttribute(mp_Program, "vPos", 2, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, pos));
+		mp_UVPosition = ShadersContainer::TryEnableVertexAttribute(mp_Program, "vUvCoord", 3, GL_FLOAT, sizeof(Math::Vertex2D), (const void*)offsetof(Math::Vertex2D, uvCoord));
 	}
 
 	int GeometryShader::Compile(IPipeline* pPipeline)

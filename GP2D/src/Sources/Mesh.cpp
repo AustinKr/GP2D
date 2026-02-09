@@ -7,23 +7,23 @@
 
 namespace GP2D::Mesh
 {
-	void Mesh::TransformVertexCoordinates(IPipeline* pPipeline, Vertex2D buffer[3])
+	void Mesh::TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3])
 	{
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
 
 		if (UseWorldCoordinates)
 		{
-			buffer[0].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
-			buffer[1].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
-			buffer[2].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
+			buffer[0].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+			buffer[1].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+			buffer[2].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
 			return;
 		}
-		buffer[0].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
-		buffer[1].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
-		buffer[2].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Vector2(1, 1);
+		buffer[0].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+		buffer[1].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+		buffer[2].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
 	}
 
-	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates), color{ 1,1,1,1 }
+	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates)
 	{
 		IsActive = true;
 	}
@@ -45,7 +45,7 @@ namespace GP2D::Mesh
 		}
 
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
-		Vertex2D vertexBuffer[3] = {{}, {}, {}};
+		Math::Vertex2D vertexBuffer[3] = {{}, {}, {}};
 
 		for (int s = 0; s < Shaders.size() / 3; s++) // mesh.Shaders should be a multiple of 3
 		{

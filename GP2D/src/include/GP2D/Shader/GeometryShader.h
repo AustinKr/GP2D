@@ -2,6 +2,7 @@
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
 #include "GP2D/Shader/BaseShaderType.h"
+#include "GP2D/Math/Vertex2D.h"
 #include <string>
 
 namespace GP2D::Shader
@@ -32,7 +33,7 @@ namespace GP2D::Shader
 			IPipeline* pPipeline,
 			GP2D_UINT vertexBufferName,
 			GP2D_UINT pVertexArray,
-			const Vertex2D* pVertexBuffer,
+			const Math::Vertex2D* pVertexBuffer,
 			int count) override;
 
 		virtual int Compile(IPipeline* pPipeline) override;

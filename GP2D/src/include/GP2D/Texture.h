@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "Math/math.h"
+#include "GP2D/Math/vector2.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
@@ -37,7 +37,7 @@ namespace GP2D
 	public:
 		static std::ifstream s_InputStream;
 
-		Math::Vector2Int Size;
+		Math::Int2 Size;
 		// Each 4 or 3 bytes is one full color (rgba or rgb but use color mask)
 		unsigned char* p_Colors;
 		unsigned int ColorsSize; // Size in bytes of array
@@ -47,12 +47,12 @@ namespace GP2D
 		BMPExtraBitMasks BitmapExtraBitMasks;
 
 		// Creates null texture
-		inline Texture() : p_Colors(nullptr), ColorsSize(0), Size{}
+		inline Texture() : p_Colors(nullptr), ColorsSize(0), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
 		{
 			/*nothing*/
 		}
 		// Holds texture information
-		inline Texture(unsigned char* pData, int byteCount) : p_Colors(pData), ColorsSize(byteCount), Size{}
+		inline Texture(unsigned char* pData, int byteCount) : p_Colors(pData), ColorsSize(byteCount), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
 		{
 			/*nothing*/
 		}

@@ -1,7 +1,7 @@
 #pragma once
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
-#include "GP2D/Vertex2D.h"
+#include "GP2D/Math/Vertex2D.h"
 #include "GP2D/IPipeline.h"
 #include "GP2D/Shader/ShaderPropertyManager.h"
 #include <string>
@@ -27,7 +27,7 @@ namespace GP2D::Shader
 			IPipeline* pPipeline,
 			GP2D_UINT vertexBufferName,
 			GP2D_UINT pVertexArray,
-			const Vertex2D* pVertexBuffer,
+			const Math::Vertex2D* pVertexBuffer,
 			int count) = 0;
 
 		// Creates and compiles shaders from shader code. Also creates a program and attaches shader to it.

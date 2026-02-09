@@ -17,8 +17,9 @@ enum
 	//TESTPROJECT_PLAYER_SHADER = 3,
 };
 
-GP2D::Window::Window g_Window;
 GP2D::GenericPipeline g_Pipeline;
+GLFWwindow* gp_Window;
+
 
 void RegisterShaders()
 {
@@ -49,34 +50,26 @@ void RegisterShaders()
 	
 }
 
-int main()
+void CreateGP2DWindow()
 {
-	fprintf(stdout, glfwGetVersionString());
-	fprintf(stdout, "\n");
+	GP2D::Window::Window::s_Properties.DefaultWidth = 526;
+	GP2D::Window::Window::s_Properties.DefaultHeight = 526;
+	GP2D::Window::Window::s_Properties.ShouldStartFullScreen = false;
+	GP2D::Window::Window::s_Properties.Title = "My Test";
+	GP2D::Window::Window::s_Properties.BackgroundColor = { .5,.5,1,1 };
 
-	g_Window = {};
-	g_Window.s_Properties.DefaultWidth = 526;
-	g_Window.s_Properties.DefaultHeight = 526;
-	g_Window.s_Properties.ShouldStartFullScreen = false;
-	g_Window.s_Properties.Title = "My Test";
-	g_Window.s_Properties.BackgroundColor = { .5,.5,1,1 };
-	
-	GLFWwindow* pWindow = g_Window.Initialize();
-	if (pWindow == nullptr)
+	gp_Window = GP2D::Window::Window::Initialize();
+	if (gp_Window == nullptr)
 	{
 		fprintf(stderr, "Fatal error: failed to initialize opengl!\n");
 		throw std::exception();
 	}
+}
 
-	// Register shaders
-	RegisterShaders();
-	
-	// Create the pipeline
-	g_Pipeline.Initialize();
-	g_Pipeline.Hierarchy.InsertLayer(0, { "Background" });
-
+void CreateScene()
+{
 	// Create a mesh
-	GP2D::Mesh::Mesh *pMesh = new GP2D::Mesh::Mesh();
+	GP2D::Mesh::Mesh* pMesh = new GP2D::Mesh::Mesh();
 	pMesh->Scale = { 0.2f, 0.2f };
 	pMesh->Vertices = {
 		{{0, 0}, {0, 0}},
@@ -107,17 +100,36 @@ int main()
 		0, 6, TESTPROJECT_TEXTURE_SHADER
 	};
 	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
+}
+
+int main()
+{
+	fprintf(stdout, glfwGetVersionString());
+	fprintf(stdout, "\n");
+
+	CreateGP2DWindow();
+
+	// Register shaders
+	RegisterShaders();
+	
+	// Create the pipeline
+	g_Pipeline.Initialize();
+	g_Pipeline.Hierarchy.InsertLayer(0, { "Background" });
+
+	CreateScene();
 
 	// Game loop
-	while (!glfwWindowShouldClose(pWindow))
+	while (!glfwWindowShouldClose(gp_Window))
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
 
 		g_Pipeline.RenderScene();
 
-		g_Window.ProcessEvents();
+		GP2D::Window::Window::ProcessEvents();
 	}
 
+	// Release
 	g_Pipeline.Release();
-	g_Window.TerminateGLFW();
+	GP2D::Window::Window::Destroy();
+	GP2D::Window::Window::TerminateGLFW();
 }

@@ -50,7 +50,7 @@ namespace GP2D::Shader
 			break;
 		default:
 			fprintf(stderr, "-error Texture color format not supported!\n");
-			return -1;
+			return false;
 		}
 		glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, texture.Size.X, texture.Size.Y, 0, format, type, texture.p_Colors);
 

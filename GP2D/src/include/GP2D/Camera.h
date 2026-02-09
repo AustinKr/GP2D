@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "Math/Math.h"
+#include "GP2D/Math/vector2.h"
 
 namespace GP2D
 {
@@ -9,46 +9,46 @@ namespace GP2D
 	{
 	public:
 		const int WORLD_UNITS = 1;
-		Math::Vector2Int ScreenSize;
+		Math::Int2 ScreenSize;
 
 		// Middle of the camera
-		Math::Vector2 Origin;
+		Math::Float2 Origin;
 		// Scaling factor(total width and height across)
-		Math::Vector2 Scale;
+		Math::Float2 Scale;
 
 		inline Camera() : Origin({0,0}), Scale({1,1}), ScreenSize({0,0})
 		{
 			/*nothing*/
 		}
 
-		inline Math::Vector2 ViewportToWorld(Math::Vector2 viewport, bool applyOffsets = true)
+		inline Math::Float2 ViewportToWorld(Math::Float2 viewport, bool applyOffsets = true)
 		{
 			if (applyOffsets)
-				viewport -= Math::Vector2(.5, .5); // Center
+				viewport -= Math::Float2(.5, .5); // Center
 			viewport *= Scale * WORLD_UNITS; // Scale
 			if (applyOffsets)
 				viewport += Origin;			 // Camera origin
 
 			return viewport;
 		}
-		inline Math::Vector2 WorldToViewport(Math::Vector2 worldPosition, bool applyOffsets = true)
+		inline Math::Float2 WorldToViewport(Math::Float2 worldPosition, bool applyOffsets = true)
 		{
 			if (applyOffsets)
 				worldPosition -= Origin;					// Camera origin
 			worldPosition /= (Scale * double(WORLD_UNITS)); // Scale
 			if(applyOffsets)
-				worldPosition += Math::Vector2(.5, .5);			// Center
+				worldPosition += Math::Float2(.5, .5);			// Center
 			
 			return worldPosition;
 		}
 
-		inline Math::Vector2 ScreenToViewport(Math::Vector2Int screen)
+		inline Math::Float2 ScreenToViewport(Math::Int2 screen)
 		{
-			return (Math::Vector2)screen / (Math::Vector2)ScreenSize;
+			return (Math::Float2)screen / (Math::Float2)ScreenSize;
 		}
-		inline Math::Vector2Int ViewportToScreen(Math::Vector2 viewport)
+		inline Math::Float2 ViewportToScreen(Math::Float2 viewport)
 		{
-			return viewport *ScreenSize;
+			return viewport * ScreenSize;
 		}
 	};
 }
