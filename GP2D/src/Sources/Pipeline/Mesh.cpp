@@ -13,14 +13,14 @@ namespace GP2D::Mesh
 
 		if (UseWorldCoordinates)
 		{
-			buffer[0].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-			buffer[1].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-			buffer[2].pos = pPipeline2D->ActiveCamera.WorldToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+			buffer[0].pos = pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+			buffer[1].pos = pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+			buffer[2].pos = pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
 			return;
 		}
-		buffer[0].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-		buffer[1].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-		buffer[2].pos = pPipeline2D->ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+		buffer[0].pos = pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+		buffer[1].pos = pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+		buffer[2].pos = pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
 	}
 
 	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates)
@@ -62,7 +62,7 @@ namespace GP2D::Mesh
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
 				
 				// Get the shader
-				Shader::GeometryShader* pShader = pPipeline2D->Shaders.TryGetShader<Shader::GeometryShader>(shader);
+				Shader::GeometryShader* pShader = pPipeline2D->s_Shaders.TryGetShader<Shader::GeometryShader>(shader);
 				// Update vertex data
 				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3);
 				// Set the program

@@ -9,16 +9,18 @@
 namespace GP2D
 {
 	const int GenericPipeline::MAX_GL_ERRORS = 10;
-	
-	GenericPipeline::GenericPipeline() : m_VertexBufferName(0), mp_VertexArray(0), ActiveCamera{}
-	{
-		/*nothing*/
-	}
 
+	GP2D_UINT GenericPipeline::sm_VertexBufferName = {};
+	GP2D_UINT GenericPipeline::smp_VertexArray = {};
+	GenericPipeline GenericPipeline::s_Instance = {};
+	RenderHierarchy GenericPipeline::s_Hierarchy = {};
+	ShadersContainer GenericPipeline::s_Shaders = {};
+	Camera GenericPipeline::s_ActiveCamera = {};
+	
 	int GenericPipeline::CompileShaders()
 	{
 		int failedCount = IPipeline::GP_SUCCESS;
-		for (auto iter = Shaders.GetBegin(); iter != Shaders.GetEnd(); iter++)
+		for (auto iter = s_Shaders.GetBegin(); iter != s_Shaders.GetEnd(); iter++)
 		{
 			if ((*iter)->Compile(this) == IPipeline::GP_SUCCESS)
 				continue;
@@ -30,11 +32,13 @@ namespace GP2D
 
 	void GenericPipeline::Initialize()
 	{
+		// TODO: Add default shaders with reserved spots
+
 		// Create the vertex buffer that will be used for the shaders
-		glGenBuffers(1, &m_VertexBufferName); // use bufferName = glGet(GL_ARRAY_BUFFER) to get the buffer name
+		glGenBuffers(1, &sm_VertexBufferName); // use bufferName = glGet(GL_ARRAY_BUFFER) to get the buffer name
 
 		// Generate the array that will be used to draw triangles
-		glGenVertexArrays(1, &mp_VertexArray);
+		glGenVertexArrays(1, &smp_VertexArray);
 
 		// - Compile -
 		int shadersErrorCode = CompileShaders();
@@ -47,13 +51,13 @@ namespace GP2D
 
 	void GenericPipeline::RenderScene()
 	{
-		for (auto iter = Hierarchy.GetBegin(); iter != Hierarchy.GetEnd(); iter++)
+		for (auto iter = s_Hierarchy.GetBegin(); iter != s_Hierarchy.GetEnd(); iter++)
 		{
 			//TODO: Cameras will sort meshes based on distance
 
 			for (auto meshIter = iter->begin(); meshIter != iter->end(); meshIter++)
 			{
-				if (meshIter->second->Render(this, m_VertexBufferName, mp_VertexArray))
+				if (meshIter->second->Render(this, sm_VertexBufferName, smp_VertexArray))
 					continue;
 				fprintf(stderr, "-error failed to render mesh\n");
 				meshIter->second->IsActive = false;
@@ -63,13 +67,13 @@ namespace GP2D
 
 	void GenericPipeline::Release()
 	{
-		Hierarchy.Release();
-		Shaders.Release();
+		s_Hierarchy.Release();
+		s_Shaders.Release();
 
-		glDeleteBuffers(1, &m_VertexBufferName); // Not really needed
+		glDeleteBuffers(1, &sm_VertexBufferName); // Not really needed
 
 		// Not really necessary
-		glDeleteVertexArrays(1, &mp_VertexArray);
-		mp_VertexArray = -1;
+		glDeleteVertexArrays(1, &smp_VertexArray);
+		smp_VertexArray = -1;
 	}
 }

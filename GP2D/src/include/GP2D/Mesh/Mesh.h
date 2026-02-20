@@ -2,7 +2,6 @@
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
 #include "GP2D/Mesh/IMesh.h"
-#include "GP2D/Texture.h"
 
 #include "GP2D/Math/Vertex2D.h"
 #include "GP2D/Math/vector2.h"

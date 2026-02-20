@@ -6,7 +6,7 @@
 namespace GP2D::Window
 {
 	std::unordered_map<int, int> Window::m_KeyStates;
-	GLFWwindow* Window::mp_Window;
+	GLFWwindow* Window::sp_Window;
 	WindowProperties Window::s_Properties{};
 
 	void Window::SetWindowHints()
@@ -23,17 +23,17 @@ namespace GP2D::Window
 		if (s_Properties.ShouldStartFullScreen)
 			pMonitor = glfwGetPrimaryMonitor();
 		// Try create window
-		mp_Window = glfwCreateWindow(s_Properties.DefaultWidth, s_Properties.DefaultHeight, s_Properties.Title, pMonitor, NULL);
-		if (mp_Window == nullptr)
+		sp_Window = glfwCreateWindow(s_Properties.DefaultWidth, s_Properties.DefaultHeight, s_Properties.Title, pMonitor, NULL);
+		if (sp_Window == nullptr)
 			// Window or OpenGL context creation failed
 			return false;
 
-		glfwMakeContextCurrent(mp_Window);  // Makes the context of the window current for the calling thread
+		glfwMakeContextCurrent(sp_Window);  // Makes the context of the window current for the calling thread
 		glfwSwapInterval(1); // Set the time between buffer swaps
 
 		// Update the viewport with the size of the frame buffer
 		int width = 0, height = 0;
-		glfwGetFramebufferSize(mp_Window, &width, &height);
+		glfwGetFramebufferSize(sp_Window, &width, &height);
 		glViewport(0, 0, width, height);
 
 		glClearColor(s_Properties.BackgroundColor.X, s_Properties.BackgroundColor.Y, s_Properties.BackgroundColor.Z, s_Properties.BackgroundColor.W); // Set clear color
@@ -44,10 +44,10 @@ namespace GP2D::Window
 	{
 		// Set event callbacks
 		glfwSetErrorCallback(Error_Callback);
-		glfwSetFramebufferSizeCallback(mp_Window, FrameBufferSize_Callback); // Resize event
-		glfwSetKeyCallback(mp_Window, Key_Callback); // Key input event
-		glfwSetCharCallback(mp_Window, Character_Callback); // Character input event
-		glfwSetMouseButtonCallback(mp_Window, MouseButton_Callback);
+		glfwSetFramebufferSizeCallback(sp_Window, FrameBufferSize_Callback); // Resize event
+		glfwSetKeyCallback(sp_Window, Key_Callback); // Key input event
+		glfwSetCharCallback(sp_Window, Character_Callback); // Character input event
+		glfwSetMouseButtonCallback(sp_Window, MouseButton_Callback);
 	}
 
 	// Callbacks
@@ -56,14 +56,14 @@ namespace GP2D::Window
 #ifdef _DEBUG
 		fprintf(stderr, "error: %s\n", description);
 #endif
-		WindowEvents::p_ErrorEventHandler->Invoke({ error, (char*)description });
+		WindowEvents::s_ErrorEventHandler.Invoke({ error, (char*)description });
 	}
 	void Window::FrameBufferSize_Callback(GLFWwindow* pWindow, int width, int height)
 	{
 		glViewport(0, 0, width, height); // Update the viewport to the same size as the buffer so the window coordinates are correctly computed
 		
 		// Invoke events
-		WindowEvents::p_ScreenResizeEventHandler->Invoke({width, height});
+		WindowEvents::s_ScreenResizeEventHandler.Invoke({width, height});
 	}
 	void Window::Key_Callback(GLFWwindow* pWindow, int key, int scancode, int action, int mods)
 	{
@@ -75,11 +75,11 @@ namespace GP2D::Window
 		else
 			m_KeyStates.insert(std::make_pair(key, action));
 
-		WindowEvents::p_KeyStrokeEventHandler->Invoke(pWindow);
+		WindowEvents::s_KeyStrokeEventHandler.Invoke(pWindow);
 	}
 	void Window::Character_Callback(GLFWwindow* pWindow, unsigned int codepoint)
 	{
-		WindowEvents::p_CharacterEventHandler->Invoke({ pWindow, codepoint });
+		WindowEvents::s_CharacterEventHandler.Invoke({ pWindow, codepoint });
 	}
 	void Window::MouseButton_Callback(GLFWwindow* pWindow, int button, int action, int mods)
 	{
@@ -91,7 +91,7 @@ namespace GP2D::Window
 		else
 			m_KeyStates.insert(std::make_pair(button, action));
 
-		WindowEvents::p_MouseButtonEventHandler->Invoke(pWindow);
+		WindowEvents::s_MouseButtonEventHandler.Invoke(pWindow);
 	}
 
 	void Window::TryPrintGlError(const char *pPretext)
@@ -156,19 +156,18 @@ namespace GP2D::Window
 			return nullptr;
 		}
 		
-		WindowEvents::Initialize();
 		SetCallbacks();
-		return mp_Window;
+		return sp_Window;
 	}
 	void Window::Destroy()
 	{
-		glfwDestroyWindow(mp_Window);
-		mp_Window = nullptr;
+		glfwDestroyWindow(sp_Window);
+		sp_Window = nullptr;
 	}
 
 	void Window::ProcessEvents()
 	{
-		glfwSwapBuffers(mp_Window);
+		glfwSwapBuffers(sp_Window);
 		glfwPollEvents();
 	}
 

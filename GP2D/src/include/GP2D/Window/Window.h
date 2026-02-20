@@ -13,7 +13,6 @@ namespace GP2D::Window
 	{
 	private:
 		static std::unordered_map<int, int> m_KeyStates;
-		static GLFWwindow* mp_Window;
 
 		static void SetWindowHints();
 		static bool CreateGLFWWindow();
@@ -26,11 +25,12 @@ namespace GP2D::Window
 		static void Character_Callback(GLFWwindow* pWindow, unsigned int codepoint);
 		static void MouseButton_Callback(GLFWwindow* pWindow, int button, int action, int mods);
 	public:
+		static GLFWwindow* sp_Window;
+		static WindowProperties s_Properties;
+
 		Window() = delete;
 
 		static void TryPrintGlError(const char* pPretext = nullptr);
-
-		static WindowProperties s_Properties;
 
 		// Initializes glfw, glew, sets hints, creates the window, and sets glfw callbacks
 		// Set all necessary parameters prior to calling this function

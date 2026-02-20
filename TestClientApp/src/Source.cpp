@@ -3,6 +3,10 @@
 #include "GP2D/Shader/GeometryShader.h"
 #include "GP2D/Mesh/Mesh.h"
 
+#include "GP2D/GUI/Hierarchy.h"
+#include "GP2D/GUI/Components/SpriteComponent.h"
+//#include "GP2D/GUI/Components/Button/ButtonComponent.h"
+
 #include <exception>
 
 #define GLFW_INCLUDE_NONE
@@ -17,7 +21,6 @@ enum
 	//TESTPROJECT_PLAYER_SHADER = 3,
 };
 
-GP2D::GenericPipeline g_Pipeline;
 GLFWwindow* gp_Window;
 
 
@@ -31,7 +34,7 @@ void RegisterShaders()
 
 		GP2D::Window::Window::TryPrintGlError(pShader->GetName().append("failed to read shader uniform location; ").c_str());
 	};
-	g_Pipeline.Shaders.RegisterShader(pNewShader); // Register it
+	GP2D::GenericPipeline::s_Shaders.RegisterShader(pNewShader); // Register it
 
 	pNewShader = new GP2D::Shader::GeometryShader("TextureShader", SOLUTION_DIR "\\GP2D\\src\\Shaders\\TextureShader.shader"); // Create the shader TESTPROJECT_TEXTURE_SHADER
 	pNewShader->PropertyManager.TryRegisterTexture("MyTexture", GP2D::Texture::LoadBMPTextureFromFile( SOLUTION_DIR "TestClientApp\\Resources\\TestImage.bmp"));
@@ -43,7 +46,7 @@ void RegisterShaders()
 		GP2D::Window::Window::TryPrintGlError(pShader->GetName().append(": failed to read shader uniform location; ").c_str());
 
 	};
-	g_Pipeline.Shaders.RegisterShader(pNewShader); // GP2D_TEXTURE_SHADER
+	GP2D::GenericPipeline::s_Shaders.RegisterShader(pNewShader); // GP2D_TEXTURE_SHADER
 
 	//RegisterShader(new ShaderTypes::ShaderType("TilemapShader", "Shaders/TilemapShader.shader", new Shaders::TilemapShaderInformation())); // GP2D_TILEMAP_SHADER
 	//RegisterShader(new ShaderTypes::ShaderType("PlayerShader", "Shaders/PlayerShader.shader", new Shaders::ShaderInformation())); // GP2D_PLAYER_SHADER
@@ -81,7 +84,7 @@ void CreateScene()
 	pMesh->Shaders = {
 		0, 3, TESTPROJECT_BASE_SHADER
 	};
-	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
+	GP2D::GenericPipeline::s_Hierarchy.GetLayer(0).RegisterMesh(pMesh);
 
 	//Create another mesh
 	pMesh = new GP2D::Mesh::Mesh();
@@ -99,7 +102,20 @@ void CreateScene()
 	pMesh->Shaders = {
 		0, 6, TESTPROJECT_TEXTURE_SHADER
 	};
-	g_Pipeline.Hierarchy.GetLayer(0).RegisterMesh(pMesh);
+	GP2D::GenericPipeline::s_Hierarchy.GetLayer(0).RegisterMesh(pMesh);
+
+	// Create gui
+	GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(NULL, true))
+		.SetTransform({ {-0.5f,-0.5f} }, { {0.25f,0.25f } })
+		.RegisterComponent(new GP2D::GUI::Components::SpriteComponent(" fix sprite component"));
+	/*
+	auto buttonElement = GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(NULL, true));
+	buttonElement.SetTransform({}, GP2D::GUI::Coordinate({ 1, 1 }, false));
+	auto button = (GP2D::GUI::Components::Button::ButtonComponent*)buttonElement.RegisterComponent(new GP2D::GUI::Components::Button::ButtonComponent());;
+	button->ButtonEventHandler.Subscribe( 
+		{
+		[](GP2D::GUI::Components::Button::ButtonEventData, GP2D::Window::WindowEvents::MOUSE_BUTTON_ARGS) {fprintf(stdout, "hello from button\n"); }
+		});*/
 }
 
 int main()
@@ -113,8 +129,9 @@ int main()
 	RegisterShaders();
 	
 	// Create the pipeline
-	g_Pipeline.Initialize();
-	g_Pipeline.Hierarchy.InsertLayer(0, { "Background" });
+	GP2D::GenericPipeline::s_Instance.Initialize();
+	GP2D::GUI::Hierarchy::sp_ActiveInstance = new GP2D::GUI::Hierarchy();
+	GP2D::GenericPipeline::s_Hierarchy.InsertLayer(0, { "Background" });
 
 	CreateScene();
 
@@ -123,13 +140,14 @@ int main()
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
 
-		g_Pipeline.RenderScene();
+		GP2D::GenericPipeline::s_Instance.RenderScene();
 
 		GP2D::Window::Window::ProcessEvents();
 	}
 
 	// Release
-	g_Pipeline.Release();
+	GP2D::GUI::Hierarchy::sp_ActiveInstance->Release();
+	GP2D::GenericPipeline::s_Instance.Release();
 	GP2D::Window::Window::Destroy();
 	GP2D::Window::Window::TerminateGLFW();
 }

@@ -71,8 +71,8 @@ namespace GP2D::Shader
 		const char* vertexShaderCodeChar = m_VertexShaderCode.c_str();
 		const char* fragmentShaderCodeChar = m_FragmentShaderCode.c_str();
 		// Compile
-		returnCodeA = ((GenericPipeline*)pPipeline)->Shaders.CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
-		returnCodeB = ((GenericPipeline*)pPipeline)->Shaders.CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
+		returnCodeA = ((GenericPipeline*)pPipeline)->s_Shaders.CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
+		returnCodeB = ((GenericPipeline*)pPipeline)->s_Shaders.CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
 
 		// Create the program
 		mp_Program = glCreateProgram();
