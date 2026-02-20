@@ -65,44 +65,38 @@ namespace GP2D::GUI
 		if (positionCoordinate.IsLocalSpace) // assign local, then convert and assign to global
 		{
 			m_Transform.LocalPosition = alignedPosition;
-			m_Transform.GlobalPosition = ConvertLocalToGlobal(m_Transform.LocalPosition);
+			m_Transform.GlobalPosition = m_Transform.ConvertLocalToGlobal(ParentUID).first;
 		}
 		else
 		{
 			m_Transform.GlobalPosition = alignedPosition;
-			m_Transform.LocalPosition = ConvertGlobalToLocal(m_Transform.GlobalPosition);
+			m_Transform.LocalPosition = m_Transform.ConvertGlobalToLocal(ParentUID).first;
 		}
 		if (scaleCoordinate.IsLocalSpace) // assign global, then convert and assign to local
 		{
 			m_Transform.LocalScale = alignedScale;
-			m_Transform.GlobalScale = ConvertLocalToGlobal(m_Transform.LocalScale, false);
+			m_Transform.GlobalScale = m_Transform.ConvertLocalToGlobal(ParentUID).second;
 		}
 		else
 		{
 			m_Transform.GlobalScale = alignedScale;
-			m_Transform.LocalScale = ConvertGlobalToLocal(m_Transform.GlobalScale, false);
+			m_Transform.LocalScale = m_Transform.ConvertGlobalToLocal(ParentUID).second;
 		}
 
-		// TODO: Could make iterating and updating children its own function
 		// Iterate
 		std::pair<Math::Float2, Math::Float2> conversionPair;
-		std::vector<UID> elements = Children;
-		for (int i = 0; i < elements.size(); i++)
+		Hierarchy::IterateElementChildren(*this, [&](Element& rCurrentElement)
 		{
-			// Get element
-			Element& rCurrentElement = Hierarchy::sp_ActiveInstance->GetElement(elements[i]);
-
 			// Update transform information
-			conversionPair = rCurrentElement.ConvertLocalToGlobal(rCurrentElement.m_Transform.LocalPosition, rCurrentElement.m_Transform.LocalScale);
+			conversionPair = rCurrentElement.GetTransform().ConvertLocalToGlobal(rCurrentElement.ParentUID);
 			rCurrentElement.m_Transform.GlobalPosition = conversionPair.first;
 			rCurrentElement.m_Transform.GlobalScale = conversionPair.second;
-			rCurrentElement.TransformEventHandler.Invoke(elements[i]);
+			// Fire events for DESCENDENT element
+			rCurrentElement.TransformEventHandler.Invoke(rCurrentElement.GetIdentifier());
+			return true;
+		});
 
-			// Append children of current element
-			elements.insert(elements.end(), rCurrentElement.Children.begin(), rCurrentElement.Children.end());
-		}
-
-		// Fire events
+		// Fire events for THIS ROOT element
 		TransformEventHandler.Invoke(m_Identifier);
 
 		return *this;
@@ -140,41 +134,5 @@ namespace GP2D::GUI
 	bool Element::GetActiveState()
 	{
 		return m_IsActive;
-	}
-
-	Math::Float2 Element::ConvertGlobalToLocal(Math::Int2 globalCoord, bool applyOrigin)
-	{
-		return applyOrigin ? ConvertGlobalToLocal(globalCoord, Math::Int2()).first : ConvertGlobalToLocal(Math::Int2(), globalCoord).second;
-	}
-	std::pair<Math::Float2, Math::Float2> Element::ConvertGlobalToLocal(Math::Int2 globalPosition, Math::Int2 globalScale)
-	{
-		// Get either screen or parent for global(screen) coordinates to base transformations on
-		Math::Int2 rootScale = GenericPipeline::s_ActiveCamera.ScreenSize;
-		Math::Int2 rootOrigin = {};
-		if (ParentUID != Hierarchy::NULL_UID)
-		{
-			Element& rRootElement = Hierarchy::sp_ActiveInstance->GetElement(ParentUID);
-			rootScale = rRootElement.GetTransform().GlobalScale;
-			rootOrigin = rRootElement.GetTransform().GlobalPosition;
-		}
-
-		return std::make_pair((Math::Float2)(globalPosition - rootOrigin) / (Math::Float2)rootScale, (Math::Float2)globalScale / (Math::Float2)rootScale);
-	}
-	Math::Int2 Element::ConvertLocalToGlobal(Math::Float2 localCoord, bool applyOrigin)
-	{
-		return applyOrigin ? ConvertLocalToGlobal(localCoord, Math::Float2()).first : ConvertLocalToGlobal(Math::Float2(), localCoord).second;
-	}
-	std::pair<Math::Int2, Math::Int2> Element::ConvertLocalToGlobal(Math::Float2 localPosition, Math::Float2 localScale)
-	{
-		Math::Int2 rootScale = GenericPipeline::s_ActiveCamera.ScreenSize;
-		Math::Int2 rootOrigin = {};
-		if (ParentUID != Hierarchy::NULL_UID)
-		{
-			Element& rRootElement = Hierarchy::sp_ActiveInstance->GetElement(ParentUID);
-			rootScale = rRootElement.GetTransform().GlobalScale;
-			rootOrigin = rRootElement.GetTransform().GlobalPosition;
-		}
-
-		return std::make_pair(localPosition * rootScale + rootOrigin, localScale * rootScale);
 	}
 }

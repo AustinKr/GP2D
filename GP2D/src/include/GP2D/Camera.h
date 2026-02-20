@@ -4,6 +4,7 @@
 
 namespace GP2D
 {
+	// TODO: Figure exactly out what viewport(open gl), world, and screen coords are
 	// Stores information needed to define a camera entity and helpful conversions
 	struct GP2D_API Camera
 	{

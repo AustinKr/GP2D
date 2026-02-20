@@ -9,11 +9,11 @@ namespace GP2D::GUI::Components
 	public:
 		Mesh::Mesh* p_Mesh;
 
-		virtual ComponentTags GetTag() override;
-
 		// Creates mesh
 		virtual IComponent* Initialize(unsigned long elementUID) override;
 		virtual void Release() override;
+		virtual void SetActive(bool isActive) override;
+		virtual ComponentTags GetTag() override;
 
 		// Constructor gets information to create a mesh
 		SpriteComponent(const char* imagePath);

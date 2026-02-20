@@ -1,5 +1,6 @@
 #include "GP2D/GenericPipeline.h"
 #include "GP2D/Window/Window.h"
+#include "GP2D/Window/WindowEvents.h"
 #include "GP2D/Shader/GeometryShader.h"
 
 #include "glFramework.h"
@@ -47,6 +48,16 @@ namespace GP2D
 			fprintf(stderr, std::string("-error GenericPipeline::CompileShaders failed -returned code ").append(std::to_string(shadersErrorCode)).append("\n").c_str());
 			throw std::exception("Failed to compile shaders!");
 		}
+
+		// Subscribe to set camera to screen
+		int width, height;
+		glfwGetFramebufferSize(Window::Window::sp_Window, &width, &height);
+		s_ActiveCamera.ScreenSize = { width, height };
+		Window::WindowEvents::s_ScreenResizeEventHandler.Subscribe([](Window::WindowEvents::SCREEN_RESIZE_ARGS args) 
+		{
+			s_ActiveCamera.ScreenSize.X = args.first;
+			s_ActiveCamera.ScreenSize.Y = args.second;
+		});
 	}
 
 	void GenericPipeline::RenderScene()

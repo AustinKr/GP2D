@@ -15,9 +15,10 @@ namespace GP2D::GUI
 	}
 	void Hierarchy::Release()
 	{
-		Iterate([](std::pair<const UID, Element> pair) {
+		Iterate([&](const UID identifier) {
 
-			pair.second.Release();
+			Element& rElement = GetElement(identifier);
+			rElement.Release();
 			return true; // continue
 		});
 
@@ -154,9 +155,10 @@ namespace GP2D::GUI
 
 	void Hierarchy::UpdateAllTransforms()
 	{
-		Iterate([](std::pair<const UID, Element> pair) {
+		Iterate([&](const UID identifier) {
 
-			pair.second.UpdateTransform();
+			Element& rElement = GetElement(identifier);
+			rElement.UpdateTransform();
 			return true; // continue
 		});
 	}
@@ -173,12 +175,14 @@ namespace GP2D::GUI
 
 		// Iterate through all elements
 		bool returnValue = true;
-		Iterate([&](std::pair<const UID, Element> pair)
+		Iterate([&](const UID identifier)
 		{
+			Element& rElement = GetElement(identifier);
+
 			// Collision detection
-			Transform transform = pair.second.GetTransform();
+			Transform transform = rElement.GetTransform();
 			if ( // active and should affect
-				pair.second.GetActiveState() && pair.second.ShouldAffectKeyState &&
+				rElement.GetActiveState() && rElement.ShouldAffectKeyState &&
 				// collision detection
 				cursorX > transform.GlobalPosition.X && cursorY > transform.GlobalPosition.Y &&
 				cursorX < transform.GlobalPosition.X + transform.GlobalScale.X && cursorY < transform.GlobalPosition.Y + transform.GlobalScale.X)
@@ -194,19 +198,35 @@ namespace GP2D::GUI
 		return returnValue;
 	}
 
-	void Hierarchy::Iterate(std::function<bool(std::pair<const UID, Element>)> func)
+	void Hierarchy::Iterate(std::function<bool(const UID)> func)
 	{
 		// Go through parented
 		for (const auto& pair : m_ParentedElements)
 		{
-			if (!func(pair))
+			if (!func(pair.first))
 				return;
 		}
 		// Go through unparented
 		for (const auto& pair : m_UnparentedElements)
 		{
-			if (!func(pair))
+			if (!func(pair.first))
 				return;
+		}
+	}
+	void Hierarchy::IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func)
+	{
+		// Iterate
+		std::vector<UID> elements = rRootElement.Children;
+		for (int i = 0; i < elements.size(); i++)
+		{
+			// Get element
+			Element& rCurrentElement = Hierarchy::sp_ActiveInstance->GetElement(elements[i]);
+
+			// Invoke
+			func(rCurrentElement);
+
+			// Append children of current element
+			elements.insert(elements.end(), rCurrentElement.Children.begin(), rCurrentElement.Children.end());
 		}
 	}
 }

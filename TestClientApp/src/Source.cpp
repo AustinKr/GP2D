@@ -88,7 +88,7 @@ void CreateScene()
 
 	//Create another mesh
 	pMesh = new GP2D::Mesh::Mesh();
-	pMesh->Origin = { -.1f, -.2f };
+	pMesh->Origin = { -0.1f, -.2f };
 	pMesh->Scale = { 0.5f, 0.5f };
 	pMesh->Vertices = {
 		{{0, 0}, {0, 0}},
@@ -106,8 +106,10 @@ void CreateScene()
 
 	// Create gui
 	GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(NULL, true))
-		.SetTransform({ {-0.5f,-0.5f} }, { {0.25f,0.25f } })
+		.SetTransform({ {-0.49f,-0.2f} }, { {0.25f,0.25f } })
 		.RegisterComponent(new GP2D::GUI::Components::SpriteComponent(" fix sprite component"));
+
+
 	/*
 	auto buttonElement = GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(NULL, true));
 	buttonElement.SetTransform({}, GP2D::GUI::Coordinate({ 1, 1 }, false));

@@ -49,7 +49,8 @@ namespace GP2D::GUI
 
 		// Used to iterate through all elements
 		// func returns whether to continue, or break entire iteration;
-		void Iterate(std::function<bool(std::pair<const UID, Element>)> func);
+		void Iterate(std::function<bool(const UID)> func);
+		static void IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func);
 
 	private:
 		// TODO: this originally contained all elements(they were pointers but now references) and the code must be updated

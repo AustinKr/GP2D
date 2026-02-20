@@ -2,17 +2,17 @@
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
 #include "GP2D/GraphicsEventHandler.h"
-#include <tuple>
+#include <utility>
 
 namespace GP2D::Window
 {
 	struct GP2D_API WindowEvents
 	{
-		typedef std::tuple<int, char* > ERROR_ARGS;
+		typedef std::pair<int, char* > ERROR_ARGS;
 		typedef GLFWwindow* KEY_STROKE_ARGS;
 		typedef GLFWwindow* MOUSE_BUTTON_ARGS;
-		typedef std::tuple<GLFWwindow*, unsigned int> CHARACTER_ARGS;
-		typedef std::tuple<int, int> SCREEN_RESIZE_ARGS;
+		typedef std::pair<GLFWwindow*, unsigned int> CHARACTER_ARGS;
+		typedef std::pair<int, int> SCREEN_RESIZE_ARGS;
 
 		// Takes the error, and description
 		static GraphicsEventHandler<ERROR_ARGS> s_ErrorEventHandler;

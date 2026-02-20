@@ -59,12 +59,5 @@ namespace GP2D::GUI
 		
 		void SetActiveState(bool isActive);
 		bool GetActiveState();
-
-		// TODO: These are all the same function
-		Math::Float2 ConvertGlobalToLocal(Math::Int2 globalCoord, bool applyOrigin = true);
-		std::pair<Math::Float2, Math::Float2> ConvertGlobalToLocal(Math::Int2 globalPosition, Math::Int2 globalScale);
-
-		Math::Int2 ConvertLocalToGlobal(Math::Float2 localCoord, bool applyOrigin = true);
-		std::pair<Math::Int2, Math::Int2> ConvertLocalToGlobal(Math::Float2 localPosition, Math::Float2 localScale);
 	};
 }

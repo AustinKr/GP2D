@@ -1,0 +1,34 @@
+#include "GP2D/GUI/Transform.h"
+#include "GP2D/GUI/Hierarchy.h"
+#include "GP2D/GenericPipeline.h"
+
+namespace GP2D::GUI
+{
+	std::pair<Math::Float2, Math::Float2> Transform::ConvertGlobalToLocal(UID parentUID)
+	{
+		// Get either screen or parent for global(screen) coordinates to base transformations on
+		Math::Int2 rootScale = GenericPipeline::s_ActiveCamera.ScreenSize;
+		Math::Int2 rootOrigin = {};
+		if (parentUID != NULL)
+		{
+			Element& rRootElement = Hierarchy::sp_ActiveInstance->GetElement(parentUID);
+			rootScale = rRootElement.GetTransform().GlobalScale;
+			rootOrigin = rRootElement.GetTransform().GlobalPosition;
+		}
+
+		return std::make_pair((Math::Float2)(GlobalPosition - rootOrigin) / (Math::Float2)rootScale, (Math::Float2)GlobalScale / (Math::Float2)rootScale);
+	}
+	std::pair<Math::Int2, Math::Int2> Transform::ConvertLocalToGlobal(UID parentUID)
+	{
+		Math::Float2 rootScale = GenericPipeline::s_ActiveCamera.ScreenSize;
+		Math::Int2 rootOrigin = {};
+		if (parentUID != NULL)
+		{
+			Element& rRootElement = Hierarchy::sp_ActiveInstance->GetElement(parentUID);
+			rootScale = rRootElement.GetTransform().GlobalScale;
+			rootOrigin = rRootElement.GetTransform().GlobalPosition;
+		}
+
+		return std::make_pair(Math::Int2(LocalPosition * rootScale) + rootOrigin, Math::Int2(LocalScale * rootScale));
+	}
+}
