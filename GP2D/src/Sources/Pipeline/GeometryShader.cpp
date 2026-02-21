@@ -45,8 +45,8 @@ namespace GP2D::Shader
 
 	void GeometryShader::UpdateVertexData(
 		IPipeline* pPipeline,
-		GP2D_UINT vertexBufferName,
-		GP2D_UINT pVertexArray,
+		UINT vertexBufferName,
+		UINT pVertexArray,
 		const Math::Vertex2D* pVertexBuffer,
 		int count)
 	{
@@ -93,7 +93,7 @@ namespace GP2D::Shader
 		Window::Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
 
 		// Check for link error
-		GP2D_INT param;
+		INT param;
 		glGetProgramiv(mp_Program, GL_LINK_STATUS, &param);
 		if (param == false)
 		{
@@ -104,7 +104,7 @@ namespace GP2D::Shader
 	}
 	void GeometryShader::Release()
 	{
-		PropertyManager.Release();
+		//PropertyManager.Release();
 
 		glDeleteProgram(mp_Program);
 		mp_Program = 0;
@@ -112,7 +112,7 @@ namespace GP2D::Shader
 		delete(this);
 	}
 	
-	GP2D_UINT GeometryShader::GetProgram()
+	UINT GeometryShader::GetProgram()
 	{
 		return mp_Program;
 	}

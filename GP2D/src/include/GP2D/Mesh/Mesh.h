@@ -37,7 +37,7 @@ namespace GP2D::Mesh
 
 		Mesh(bool useWorldCoordinates = true);
 		
-		virtual bool Render(IPipeline* pPipeline, GP2D_UINT vertexBufferName, GP2D_UINT pVertexArray) override;
+		virtual bool Render(IPipeline* pPipeline, UINT vertexBufferName, UINT pVertexArray) override;
 		virtual void Release() override;
 	};
 }

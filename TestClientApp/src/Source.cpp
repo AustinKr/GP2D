@@ -23,6 +23,14 @@ enum
 
 GLFWwindow* gp_Window;
 
+void CreateTextures()
+{
+	// TODO: For a real client app, resources should be inside APP DATA directory NOT SOLUTION directory
+
+	GP2D::GenericPipeline::s_Textures.RegisterTexture(
+		"test_image",
+		GP2D::Texture::LoadBMPTextureFromFile(SOLUTION_DIR"TestClientApp\\Resources\\TestImage.bmp"));
+}
 
 void RegisterShaders()
 {
@@ -37,11 +45,10 @@ void RegisterShaders()
 	GP2D::GenericPipeline::s_Shaders.RegisterShader(pNewShader); // Register it
 
 	pNewShader = new GP2D::Shader::GeometryShader("TextureShader", SOLUTION_DIR "\\GP2D\\src\\Shaders\\TextureShader.shader"); // Create the shader TESTPROJECT_TEXTURE_SHADER
-	pNewShader->PropertyManager.TryRegisterTexture("MyTexture", GP2D::Texture::LoadBMPTextureFromFile( SOLUTION_DIR "TestClientApp\\Resources\\TestImage.bmp"));
 	pNewShader->UpdatePropertiesCallback = [](auto* pShader)
 	{
 		pShader->PropertyManager.TrySetUniform("ShadeColor", [](GLint loc) {glUniform4f(loc, 1, 1, 1, 1); });
-		pShader->PropertyManager.TrySetTexture("MyTexture");
+		pShader->PropertyManager.TrySetTexture("test_image", "MyTexture");
 
 		GP2D::Window::Window::TryPrintGlError(pShader->GetName().append(": failed to read shader uniform location; ").c_str());
 
@@ -127,7 +134,7 @@ int main()
 
 	CreateGP2DWindow();
 
-	// Register shaders
+	CreateTextures();
 	RegisterShaders();
 	
 	// Create the pipeline

@@ -10,22 +10,23 @@ typedef struct GLFWwindow GLFWwindow;
 // other types
 namespace GP2D
 {
-	typedef short			GP2D_SHORT;
-	typedef unsigned short	GP2D_USHORT;
-	typedef int				GP2D_INT;
-	typedef unsigned int	GP2D_UINT;
-	typedef long			GP2D_LONG;
-	typedef unsigned long	GP2D_ULONG;
+	typedef short			SHORT;
+	typedef unsigned short	USHORT;
+	typedef int				INT;
+	typedef unsigned int	UINT;
+	typedef long			LONG;
+	typedef unsigned long	ULONG;
+	typedef char			BYTE;
 
-	typedef char			GP2D_BYTE;
+	typedef ULONG GP2D_UID;
+	
+	typedef UINT GP2D_ENUM;
+	typedef INT GP2D_SIZEI;
 
-	typedef GP2D_UINT GP2D_ENUM;
-	typedef GP2D_INT GP2D_SIZEI;
-
+#define GP2D_NULL_UID 0
 #define GP2D_MOUSE_BUTTON_1 0
 #define GP2D_MOUSE_BUTTON_2 1
 #define GP2D_MOUSE_BUTTON_3 2
 #define GP2D_PRESS 0
 #define GP2D_RELEASE 1
-
 }

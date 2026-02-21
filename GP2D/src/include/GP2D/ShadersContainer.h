@@ -21,7 +21,7 @@ namespace GP2D
 		void RegisterShader(Shader::BaseShaderType* pShader);
 		
 		// Used to compile shaders
-		int CompileShaderFromCode(GP2D_UINT* ppShader, GP2D_ENUM shaderType, const char* pShaderCode);
+		int CompileShaderFromCode(UINT* ppShader, GP2D_ENUM shaderType, const char* pShaderCode);
 		
 		// Loads the data in a file and iterprets it as text
 		static void LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode);
@@ -38,9 +38,9 @@ namespace GP2D
 		static void TryUpdateBuiltinUniformProperties(Shader::BaseShaderType* pShader);
 
 		/// <returns>The location of the attribute</returns>
-		static GP2D_INT TryEnableVertexAttribute(GP2D_UINT program,
+		static INT TryEnableVertexAttribute(UINT program,
 			const char* const pName,
-			GP2D_INT size,
+			INT size,
 			GP2D_ENUM type,
 			GP2D_SIZEI stride,
 			const void* pAttribute);

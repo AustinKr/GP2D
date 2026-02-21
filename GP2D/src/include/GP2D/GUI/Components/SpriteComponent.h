@@ -10,7 +10,7 @@ namespace GP2D::GUI::Components
 		Mesh::Mesh* p_Mesh;
 
 		// Creates mesh
-		virtual IComponent* Initialize(unsigned long elementUID) override;
+		virtual IComponent* Initialize(GP2D_UID elementUID) override;
 		virtual void Release() override;
 		virtual void SetActive(bool isActive) override;
 		virtual ComponentTags GetTag() override;
@@ -21,6 +21,6 @@ namespace GP2D::GUI::Components
 		const char* m_ImagePath;
 
 		// Updates mesh when transformations occur
-		static void OnTransform(unsigned long elementUID);
+		static void OnTransform(GP2D_UID elementUID);
 	};
 }

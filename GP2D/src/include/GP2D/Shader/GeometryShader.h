@@ -11,19 +11,19 @@ namespace GP2D::Shader
 	struct GP2D_API GeometryShader : public BaseShaderType
 	{
 	private:
-		GP2D_UINT mp_Program;
+		UINT mp_Program;
 
-		GP2D_UINT mp_VertexShader;
-		GP2D_UINT mp_FragmentShader;
+		UINT mp_VertexShader;
+		UINT mp_FragmentShader;
 
 		std::string m_Name;
 		std::string m_VertexShaderCode;
 		std::string m_FragmentShaderCode;
 
 		// position  member of Vertex
-		GP2D_INT mp_Position;
+		INT mp_Position;
 		// uvCoord  member of Vertex
-		GP2D_INT mp_UVPosition;
+		INT mp_UVPosition;
 
 		bool ParseCode(std::string code, std::string *pVertCode, std::string *pFragCode);
 	public:
@@ -31,8 +31,8 @@ namespace GP2D::Shader
 		GeometryShader(std::string name, std::string fullFilePath);
 		virtual void UpdateVertexData(
 			IPipeline* pPipeline,
-			GP2D_UINT vertexBufferName,
-			GP2D_UINT pVertexArray,
+			UINT vertexBufferName,
+			UINT pVertexArray,
 			const Math::Vertex2D* pVertexBuffer,
 			int count) override;
 
@@ -40,7 +40,7 @@ namespace GP2D::Shader
 		
 		virtual void Release() override;
 
-		virtual GP2D_UINT GetProgram() override;
+		virtual UINT GetProgram() override;
 		virtual std::string GetName() override;
 	};
 }

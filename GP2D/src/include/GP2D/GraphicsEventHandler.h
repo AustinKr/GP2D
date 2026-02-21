@@ -1,4 +1,5 @@
 #pragma once
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/dllClause.h"
 #include <unordered_map>
 #include <functional>
@@ -9,12 +10,11 @@ namespace GP2D
 	struct GP2D_API GraphicsEventHandler
 	{
 	public:
-		typedef unsigned long UID;
 		typedef std::function<void(Arguments)> FUNC_DELEGATE;
 
 	private:
-		std::unordered_map<UID, FUNC_DELEGATE> m_Events;
-		UID m_Next;
+		std::unordered_map<GP2D_UID, FUNC_DELEGATE> m_Events;
+		GP2D_UID m_Next;
 
 	public:
 
@@ -27,12 +27,12 @@ namespace GP2D
 		{
 			return m_Events.GetCount();
 		}
-		inline UID Subscribe(FUNC_DELEGATE event)
+		inline GP2D_UID Subscribe(FUNC_DELEGATE event)
 		{
 			m_Events.insert(std::make_pair(m_Next, event));
 			return m_Next++;
 		}
-		inline void UnSubscribe(UID uid)
+		inline void UnSubscribe(GP2D_UID uid)
 		{
 			if (m_Events.contains(uid))
 				m_Events.erase(uid);

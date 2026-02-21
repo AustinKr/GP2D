@@ -13,7 +13,7 @@ namespace GP2D::Mesh
 		bool IsActive;
 		
 		// Return true if no errors
-		virtual bool Render(IPipeline* pPipeline, GP2D_UINT vertexBufferName, GP2D_UINT pVertexArray) = 0;
+		virtual bool Render(IPipeline* pPipeline, UINT vertexBufferName, UINT pVertexArray) = 0;
 		// Calls delete(this) and releases any buffer or other data
 		virtual void Release() = 0;
 	};

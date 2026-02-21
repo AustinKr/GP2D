@@ -6,7 +6,7 @@ namespace GP2D::GUI::Components
 {
 	// TODO: REVISE SPRITECOMPONENT
 
-	IComponent* SpriteComponent::Initialize(unsigned long elementUID)
+	IComponent* SpriteComponent::Initialize(GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		
@@ -62,7 +62,7 @@ namespace GP2D::GUI::Components
 	SpriteComponent::SpriteComponent(const char* imagePath) : m_ImagePath(imagePath), p_Mesh(nullptr)
 	{/*nothing*/}
 
-	void SpriteComponent::OnTransform(unsigned long elementUID)
+	void SpriteComponent::OnTransform(GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		Transform transform = rElement.GetTransform();

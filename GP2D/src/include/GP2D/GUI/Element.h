@@ -5,7 +5,6 @@
 #include "GP2D/GUI/Components/IComponent.h"
 #include "GP2D/GUI/ComponentTags.h"
 #include "GP2D/GraphicsEventHandler.h"
-#include "GP2D/Math/vector2.h"
 #include <unordered_map>
 #include <vector>
 
@@ -13,12 +12,10 @@ namespace GP2D::GUI
 {
 	struct GP2D_API Element
 	{
-	public:
-		typedef unsigned long UID; // TODO: UID can be defined in types
 	private:
 		static const int MAX_PARENT_ELEMENTS;
 
-		UID m_UIDNext;
+		GP2D_UID m_UIDNext;
 
 		// This stores the position and scale and is always kept updated because every SetTransform operation will update it.
 		Transform m_Transform;
@@ -29,22 +26,22 @@ namespace GP2D::GUI
 		bool m_IsActive;
 
 		// The UID used to register this element
-		UID m_Identifier;
+		GP2D_UID m_Identifier;
 	public:
-		GraphicsEventHandler<UID> TransformEventHandler;
+		GraphicsEventHandler<GP2D_UID> TransformEventHandler;
 
 		// Reference to the parent
-		UID ParentUID;
+		GP2D_UID ParentUID;
 		// References to the children
-		std::vector<UID> Children;
+		std::vector<GP2D_UID> Children;
 		// Whether this should block a key press when the mouse overlaps this element's bounds
 		bool ShouldAffectKeyState;
 
 		// Generates an element with an identifier
-		Element(UID parentUID = NULL, bool shouldAffectKeyState = true);
+		Element(GP2D_UID parentUID = NULL, bool shouldAffectKeyState = true);
 
 		// Returns a copy of the identifier
-		UID GetIdentifier();
+		GP2D_UID GetIdentifier();
 
 		void Release();
 

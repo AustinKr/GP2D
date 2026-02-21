@@ -3,6 +3,7 @@
 #include "GP2D/IPipeline.h"
 #include "GP2D/RenderHierarchy.h"
 #include "GP2D/ShadersContainer.h"
+#include "GP2D/TexturesRegistry.h"
 #include "GP2D/Camera.h"
 #include "GP2D/GraphicsTypes.h"
 
@@ -14,9 +15,9 @@ namespace GP2D
 	class GP2D_API GenericPipeline : public IPipeline
 	{
 	private:
-		static GP2D_UINT sm_VertexBufferName;
+		static UINT sm_VertexBufferName;
 		// The vertex array that contains vertices to draw with glDrawArrays()
-		static GP2D_UINT smp_VertexArray;
+		static UINT smp_VertexArray;
 
 		inline GenericPipeline() {/*nothing*/ }
 
@@ -29,8 +30,13 @@ namespace GP2D
 
 		static GenericPipeline s_Instance;
 
+		// Stores and handles mesh data
 		static RenderHierarchy s_Hierarchy;
+		// Stores and handles the shaders
 		static ShadersContainer s_Shaders;
+		// Stores all the textures
+		static TexturesRegistry s_Textures;
+
 		static Camera s_ActiveCamera;
 
 		// Note: add shaders before calling this function because they are only compiled after this point
@@ -40,7 +46,7 @@ namespace GP2D
 		// Assumes the shaders all inherit  Shader
 		virtual void RenderScene() override;
 
-		// Releases all mesh and shader data
+		// Releases all mesh, texture, and shader data
 		virtual void Release() override;
 	};
 }

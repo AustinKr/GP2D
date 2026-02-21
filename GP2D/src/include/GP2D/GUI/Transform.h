@@ -1,4 +1,5 @@
 #pragma once
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/Math/vector2.h"
 #include <utility>
 
@@ -6,8 +7,6 @@ namespace GP2D::GUI
 {
 	struct GP2D_API Transform
 	{
-		typedef unsigned long UID;
-
 		// 0-1 values that are percentages of how much space this takes up relative to the parent (does not need to be updated as it is the basis for global position)
 		Math::Float2 LocalPosition;
 		// 0-1 values that are percentages of how much space this takes up relative to the parent (does not need to be updated as it is the basis for global scale)
@@ -24,10 +23,10 @@ namespace GP2D::GUI
 		}
 		
 		// Returns the global position and scale converted to local
-		std::pair<Math::Float2, Math::Float2> ConvertGlobalToLocal(UID parentUID);
+		std::pair<Math::Float2, Math::Float2> ConvertGlobalToLocal(GP2D_UID parentUID);
 
 		// Returns the local position and scale converted to global
-		std::pair<Math::Int2, Math::Int2> ConvertLocalToGlobal(UID parentUID);
+		std::pair<Math::Int2, Math::Int2> ConvertLocalToGlobal(GP2D_UID parentUID);
 
 	};
 }

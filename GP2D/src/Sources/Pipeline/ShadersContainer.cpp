@@ -30,7 +30,7 @@ namespace GP2D
 	{
 		m_ShaderObjects.push_back(pShader);
 	}
-	int ShadersContainer::CompileShaderFromCode(GP2D_UINT* ppShader, GP2D_ENUM shaderType, const char* pShaderCode)
+	int ShadersContainer::CompileShaderFromCode(UINT* ppShader, GP2D_ENUM shaderType, const char* pShaderCode)
 	{
 		// Create the shader
 		*ppShader = glCreateShader(shaderType);
@@ -40,20 +40,20 @@ namespace GP2D
 		glCompileShader(*ppShader);
 
 		// Check for compile errors
-		GP2D_INT compileStatus = 0;
+		INT compileStatus = 0;
 		glGetShaderiv(*ppShader, GL_COMPILE_STATUS, &compileStatus);
 		if (compileStatus != GL_FALSE)
 			return IPipeline::GP_SUCCESS;
 
 		// Get the length of the message
-		GP2D_INT infoLogLength = 0;
+		INT infoLogLength = 0;
 		glGetShaderiv(*ppShader, GL_INFO_LOG_LENGTH, &infoLogLength);
 
 		// Get the string and print to console
-		GP2D_BYTE* pInfoLog = NULL;
+		BYTE* pInfoLog = NULL;
 		if (infoLogLength != 0)
 		{
-			pInfoLog = (GP2D_BYTE*)malloc(infoLogLength * sizeof(GP2D_BYTE));
+			pInfoLog = (BYTE*)malloc(infoLogLength * sizeof(BYTE));
 			glGetShaderInfoLog(*ppShader, infoLogLength, NULL, pInfoLog);
 			if (pInfoLog != NULL)
 				fprintf(stderr, pInfoLog);
@@ -90,14 +90,14 @@ namespace GP2D
 	{
 		double time = glfwGetTime();
 		
-		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](GP2D_INT loc) {glUniform2f(loc, time, 0); });
+		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](INT loc) {glUniform2f(loc, time, 0); });
 
 		glGetError(); // Clear any errors
 	}
 
-	GP2D_INT ShadersContainer::TryEnableVertexAttribute(GP2D_UINT program, const char* const pName, GP2D_INT size, GP2D_ENUM type, GP2D_SIZEI stride, const void* pAttribute)
+	INT ShadersContainer::TryEnableVertexAttribute(UINT program, const char* const pName, INT size, GP2D_ENUM type, GP2D_SIZEI stride, const void* pAttribute)
 	{
-		GP2D_INT location = glGetAttribLocation(program, pName);
+		INT location = glGetAttribLocation(program, pName);
 
 		if (location == -1)
 		{

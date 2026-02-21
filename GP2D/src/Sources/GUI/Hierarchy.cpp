@@ -5,7 +5,6 @@
 
 namespace GP2D::GUI
 {
-	const Hierarchy::UID Hierarchy::NULL_UID = NULL;
 	Hierarchy* Hierarchy::sp_ActiveInstance = nullptr;
 	
 	Hierarchy::Hierarchy() : m_ParentedElements{}, m_UnparentedElements{}
@@ -15,15 +14,7 @@ namespace GP2D::GUI
 	}
 	void Hierarchy::Release()
 	{
-		Iterate([&](const UID identifier) {
-
-			Element& rElement = GetElement(identifier);
-			rElement.Release();
-			return true; // continue
-		});
-
-		m_ParentedElements.clear();
-		m_UnparentedElements.clear();
+		EraseChildren(GP2D_NULL_UID);
 
 		if (sp_ActiveInstance == this)
 			sp_ActiveInstance = nullptr;
@@ -45,7 +36,7 @@ namespace GP2D::GUI
 	Element& Hierarchy::RegisterElement(Element&& rrElement)
 	{
 		// Insert the element into the root elements collection
-		UID identifier = rrElement.GetIdentifier();
+		GP2D_UID identifier = rrElement.GetIdentifier();
 		m_UnparentedElements.insert(std::make_pair(identifier, std::move(rrElement)));
 		
 		// Parent it
@@ -55,14 +46,23 @@ namespace GP2D::GUI
 		return rElement;
 	}
 
-	void Hierarchy::UnregisterElement(UID id)
+	void Hierarchy::UnregisterElement(GP2D_UID id)
 	{
-		m_ParentedElements.erase(id);
-		m_UnparentedElements.erase(id);
+		Element& rElement = GetElement(id);
+		Element& rParent = GetElement(rElement.ParentUID);
 
-		// TODO: prob unparent too
+		// Try remove reference from parent
+		const auto& iter = std::find(rParent.Children.begin(), rParent.Children.end(), id);
+		if (iter != rParent.Children.end())
+			rParent.Children.erase(iter); // erase from parent
+
+		// Try erase from each collection
+		if (m_ParentedElements.erase(id) == 0)
+			m_UnparentedElements.erase(id);
+
+		rElement.Release();
 	}
-	Element& Hierarchy::GetElement(UID id)
+	Element& Hierarchy::GetElement(GP2D_UID id)
 	{
 		if (m_ParentedElements.contains(id))
 			return m_ParentedElements.at(id);
@@ -72,10 +72,10 @@ namespace GP2D::GUI
 		throw std::exception("out of range");
 	}
 
-	void Hierarchy::ParentElement(UID parent, UID child)
+	void Hierarchy::ParentElement(GP2D_UID parent, GP2D_UID child)
 	{
 		// Try to unparent
-		if (parent == NULL)
+		if (parent == GP2D_NULL_UID)
 		{
 			if (m_UnparentedElements.contains(child))
 				return; // alerady been unparented
@@ -109,53 +109,43 @@ namespace GP2D::GUI
 		rChild.ParentUID = parent;
 	}
 
-	// TODO: Examine erase functions
-	void Hierarchy::EraseElement(UID elementID)
+	void Hierarchy::EraseChildren(GP2D_UID rootElementID)
 	{
-		Element& rElement = GetElement(elementID);
-		
-		// Erase from parent and appropriate registry
-		if (rElement.ParentUID != NULL) // or registry contains it
+		// Try erase all children
+		if (rootElementID == GP2D_NULL_UID)
 		{
-			Element& rParent = GetElement(rElement.ParentUID);
-			const auto& iter = std::find(rParent.Children.begin(), rParent.Children.end(), elementID);
-			if (iter != rParent.Children.end())
-				rParent.Children.erase(iter); // erase from parent
-			m_ParentedElements.erase(elementID); // erase from registry
+			// Unregister all elements
+			Iterate([&](const GP2D_UID identifier) {
+
+				Element& rElement = GetElement(identifier);
+				rElement.Release();
+				return true; // continue
+			});
+
+			// Erase from registries
+			m_ParentedElements.clear();
+			m_UnparentedElements.clear();
+			return;
 		}
-		else if (m_UnparentedElements.contains(elementID))
-				m_UnparentedElements.erase(elementID); // erase from registry
-
-		rElement.Release();
-
-		// TODO: Doesn't address children
-	}
-	void Hierarchy::EraseChildren(UID rootElementID)
-	{
-		// The root element
+		// Else, base iterations on the root element, since it is given
 		Element& rRootElement = GetElement(rootElementID);
-
-		// Iterate
-		UID childID;
-		std::vector<UID> elements = rRootElement.Children;
-		for (int i = 0; i < elements.size(); i++)
+		
+		// Unregister descendents
+		IterateElementChildren(rRootElement, [&](Element& rElement)
 		{
-			childID = elements[i];
-			Element& rChild = GetElement(childID);
-			// Add its children
-			if (rChild.Children.size() > 0)
-				elements.insert(elements.end(), rChild.Children.begin(), rChild.Children.end());
-			
-			// Release the element
-			rChild.Release();
-			m_ParentedElements.erase(childID);
-		}
+			// Unregister the element ( equivalent to but more efficient than UnregisterElement() )
+			rElement.Release();
+			m_ParentedElements.erase(rElement.GetIdentifier());
+			return true;
+		});
+
+		// Clear all children references
 		rRootElement.Children.clear();
 	}
 
 	void Hierarchy::UpdateAllTransforms()
 	{
-		Iterate([&](const UID identifier) {
+		Iterate([&](const GP2D_UID identifier) {
 
 			Element& rElement = GetElement(identifier);
 			rElement.UpdateTransform();
@@ -175,7 +165,7 @@ namespace GP2D::GUI
 
 		// Iterate through all elements
 		bool returnValue = true;
-		Iterate([&](const UID identifier)
+		Iterate([&](const GP2D_UID identifier)
 		{
 			Element& rElement = GetElement(identifier);
 
@@ -198,7 +188,7 @@ namespace GP2D::GUI
 		return returnValue;
 	}
 
-	void Hierarchy::Iterate(std::function<bool(const UID)> func)
+	void Hierarchy::Iterate(std::function<bool(const GP2D_UID)> func)
 	{
 		// Go through parented
 		for (const auto& pair : m_ParentedElements)
@@ -216,17 +206,17 @@ namespace GP2D::GUI
 	void Hierarchy::IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func)
 	{
 		// Iterate
-		std::vector<UID> elements = rRootElement.Children;
+		std::vector<GP2D_UID> elements = rRootElement.Children;
 		for (int i = 0; i < elements.size(); i++)
 		{
 			// Get element
 			Element& rCurrentElement = Hierarchy::sp_ActiveInstance->GetElement(elements[i]);
+			
+			// Append children of current element
+			elements.insert(elements.end(), rCurrentElement.Children.begin(), rCurrentElement.Children.end());
 
 			// Invoke
 			func(rCurrentElement);
-
-			// Append children of current element
-			elements.insert(elements.end(), rCurrentElement.Children.begin(), rCurrentElement.Children.end());
 		}
 	}
 }

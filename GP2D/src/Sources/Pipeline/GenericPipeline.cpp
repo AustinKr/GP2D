@@ -11,11 +11,12 @@ namespace GP2D
 {
 	const int GenericPipeline::MAX_GL_ERRORS = 10;
 
-	GP2D_UINT GenericPipeline::sm_VertexBufferName = {};
-	GP2D_UINT GenericPipeline::smp_VertexArray = {};
+	UINT GenericPipeline::sm_VertexBufferName = {};
+	UINT GenericPipeline::smp_VertexArray = {};
 	GenericPipeline GenericPipeline::s_Instance = {};
 	RenderHierarchy GenericPipeline::s_Hierarchy = {};
 	ShadersContainer GenericPipeline::s_Shaders = {};
+	TexturesRegistry GenericPipeline::s_Textures = {};
 	Camera GenericPipeline::s_ActiveCamera = {};
 	
 	int GenericPipeline::CompileShaders()
@@ -80,6 +81,7 @@ namespace GP2D
 	{
 		s_Hierarchy.Release();
 		s_Shaders.Release();
+		s_Textures.Release();
 
 		glDeleteBuffers(1, &sm_VertexBufferName); // Not really needed
 

@@ -7,7 +7,7 @@ namespace GP2D::GUI
 {
 	const int Element::MAX_PARENT_ELEMENTS = 99;
 	
-	Element::Element(UID parentUID, bool shouldAffectKeyState) :
+	Element::Element(GP2D_UID parentUID, bool shouldAffectKeyState) :
 		m_UIDNext(1),
 		m_Transform{},
 		m_Components{},
@@ -20,7 +20,7 @@ namespace GP2D::GUI
 	{
 	}
 	
-	Element::UID Element::GetIdentifier()
+	GP2D_UID Element::GetIdentifier()
 	{
 		return m_Identifier;
 	}
@@ -115,17 +115,20 @@ namespace GP2D::GUI
 			return;
 		m_IsActive = isActive;
 
-		std::vector<UID> elements = Children;
+		// Set all descendents
+		std::vector<GP2D_UID> elements = Children;
 		for (int i = 0; i < elements.size(); i++)
 		{
 			// Get element
 			Element& rCurrentElement = Hierarchy::sp_ActiveInstance->GetElement(elements[i]);
+			
 			// Set
 			rCurrentElement.m_IsActive = isActive;
-			// TODO: Have components have a virtual SetActive()
-			Components::SpriteComponent* pSpriteComp = (Components::SpriteComponent*)rCurrentElement.GetComponent(ComponentTags::COMPONENT_TAG_SPRITE);
-			if (pSpriteComp != nullptr)
-				pSpriteComp->p_Mesh->IsActive = isActive;
+			// Set components
+			for (auto component : rCurrentElement.m_Components)
+			{
+				component.second->SetActive(isActive);
+			}
 
 			// Append children of current element
 			elements.insert(elements.end(), rCurrentElement.Children.begin(), rCurrentElement.Children.end());

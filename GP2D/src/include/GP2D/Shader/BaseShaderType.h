@@ -25,8 +25,8 @@ namespace GP2D::Shader
 		// If the derived shader uses the Position and UV coordinate attributes provided by the pipeline, this is where they should be enabled
 		virtual void UpdateVertexData(
 			IPipeline* pPipeline,
-			GP2D_UINT vertexBufferName,
-			GP2D_UINT pVertexArray,
+			UINT vertexBufferName,
+			UINT pVertexArray,
 			const Math::Vertex2D* pVertexBuffer,
 			int count) = 0;
 
@@ -36,7 +36,7 @@ namespace GP2D::Shader
 		// Deletes this object (and any other associated that should also be deleted). Also deattach from the program.
 		virtual void Release() = 0;
 
-		virtual GP2D_UINT GetProgram() = 0;
+		virtual UINT GetProgram() = 0;
 		virtual std::string GetName() = 0;
 	};
 }

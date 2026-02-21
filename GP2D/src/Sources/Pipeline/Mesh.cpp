@@ -28,7 +28,7 @@ namespace GP2D::Mesh
 		IsActive = true;
 	}
 
-	bool Mesh::Render(IPipeline* pPipeline, GP2D_UINT vertexBufferName, GP2D_UINT pVertexArray)
+	bool Mesh::Render(IPipeline* pPipeline, UINT vertexBufferName, UINT pVertexArray)
 	{
 		if (!IsActive)
 			return true;
