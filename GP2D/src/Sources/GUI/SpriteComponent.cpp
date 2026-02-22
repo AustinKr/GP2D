@@ -1,20 +1,20 @@
 #include "GP2D/GUI/Components/SpriteComponent.h"
 #include "GP2D/GUI/Hierarchy.h"
-#include "GP2D/GenericPipeline.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
 
 namespace GP2D::GUI::Components
 {
 	// TODO: REVISE SPRITECOMPONENT
 
-	IComponent* SpriteComponent::Initialize(GP2D_UID elementUID)
+	IComponent* SpriteComponent::Initialize(Pipeline::GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		
 		// Mesh
-		p_Mesh = new Mesh::Mesh();
+		p_Mesh = new Pipeline::Mesh::Mesh();
 		// convert global(-screenWidth/2, screenWidth/2) back to open gl coords(-.5, .5)
-		p_Mesh->Origin = GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalPosition);
-		p_Mesh->Scale = GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalScale);
+		p_Mesh->Origin = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalPosition);
+		p_Mesh->Scale = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalScale);
 		p_Mesh->Vertices =
 		{
 			{{0,0}, {0,0}},
@@ -38,7 +38,7 @@ namespace GP2D::GUI::Components
 		//pMesh->Texture = GraphicsPipeline::Texture::LoadBMPTextureFromFile(fullTexturePath);
 		
 		// TODO: Hanlde gui layer
-		GenericPipeline::s_Hierarchy.GetLayer(0).RegisterMesh(p_Mesh);
+		Pipeline::GenericPipeline::s_Hierarchy.GetLayer(0).RegisterMesh(p_Mesh);
 		
 		// Subscribe event
 		rElement.TransformEventHandler.Subscribe(OnTransform);
@@ -62,14 +62,14 @@ namespace GP2D::GUI::Components
 	SpriteComponent::SpriteComponent(const char* imagePath) : m_ImagePath(imagePath), p_Mesh(nullptr)
 	{/*nothing*/}
 
-	void SpriteComponent::OnTransform(GP2D_UID elementUID)
+	void SpriteComponent::OnTransform(Pipeline::GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		Transform transform = rElement.GetTransform();
 		SpriteComponent* sprite = (SpriteComponent*)rElement.GetComponent(ComponentTags::COMPONENT_TAG_SPRITE);
 
 		// convert global(-screenWidth/2, screenWidth/2) back to open gl coords(-.5, .5)
-		sprite->p_Mesh->Origin = GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalPosition);
-		sprite->p_Mesh->Scale = GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalScale);
+		sprite->p_Mesh->Origin = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalPosition);
+		sprite->p_Mesh->Scale = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalScale);
 	}
 }

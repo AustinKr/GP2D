@@ -1,9 +1,9 @@
-#include "GP2D/Window/Window.h"
-#include "GP2D/Window/WindowEvents.h"
+#include "GP2D/Pipeline/Window/Window.h"
+#include "GP2D/Pipeline/Window/WindowEvents.h"
 
 #include "glFramework.h"
 
-namespace GP2D::Window
+namespace GP2D::Pipeline::Window
 {
 	std::unordered_map<int, int> Window::m_KeyStates;
 	GLFWwindow* Window::sp_Window;

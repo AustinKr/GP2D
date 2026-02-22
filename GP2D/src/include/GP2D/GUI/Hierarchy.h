@@ -10,7 +10,7 @@ namespace GP2D::GUI
 	class GP2D_API Hierarchy
 	{
 	public:
-		typedef std::unordered_map<GP2D_UID, Element> COLLECTION;
+		typedef std::unordered_map<Pipeline::GP2D_UID, Element> COLLECTION;
 
 		static Hierarchy* sp_ActiveInstance;
 
@@ -23,17 +23,17 @@ namespace GP2D::GUI
 		// Registers the element and automatically assigns its parent
 		Element& RegisterElement(Element&& rrElement);
 		// Removes the parent's reference to, removes from registry, and releases the element
-		void UnregisterElement(GP2D_UID id);
-		Element& GetElement(GP2D_UID id);
+		void UnregisterElement(Pipeline::GP2D_UID id);
+		Element& GetElement(Pipeline::GP2D_UID id);
 
 		// Parents the child to the parent (which also means that all its descedents are now also removed).
 		// Returns the elemnt
-		void ParentElement(GP2D_UID parent, GP2D_UID child);
+		void ParentElement(Pipeline::GP2D_UID parent, Pipeline::GP2D_UID child);
 
 		// Erases the children of the element
 		// the id of a root element to iterate down and erase
 		// TODO: cannot be null(with the current design)
-		void EraseChildren(GP2D_UID elementID);
+		void EraseChildren(Pipeline::GP2D_UID elementID);
 
 		// Used when the screen resizes
 		void UpdateAllTransforms();
@@ -45,7 +45,7 @@ namespace GP2D::GUI
 
 		// Used to iterate through all elements
 		// func returns whether to continue, or break entire iteration;
-		void Iterate(std::function<bool(const GP2D_UID)> func);
+		void Iterate(std::function<bool(const Pipeline::GP2D_UID)> func);
 		static void IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func);
 
 	private:

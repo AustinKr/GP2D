@@ -2,13 +2,14 @@
 /*
 Declares basic types
 */
+// TODO: Maybe move GraphicsTypes under GP2D directory and not Pipline
 
 // Fwd decl
 
 typedef struct GLFWwindow GLFWwindow;
 
 // other types
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	typedef short			SHORT;
 	typedef unsigned short	USHORT;

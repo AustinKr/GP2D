@@ -1,11 +1,11 @@
 #pragma once
-#include "GP2D/Shader/ShaderPropertyManager.h"
-#include "GP2D/Window/Window.h"
-#include "GP2D/GenericPipeline.h"
+#include "GP2D/Pipeline/Shader/ShaderPropertyManager.h"
+#include "GP2D/Pipeline/Window/Window.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
 
 #include "glFramework.h"
 
-namespace GP2D::Shader
+namespace GP2D::Pipeline::Shader
 {
 	ShaderPropertyManager::ShaderPropertyManager()
 	{

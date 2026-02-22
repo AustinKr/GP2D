@@ -1,14 +1,14 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/Mesh/IMesh.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/Mesh/IMesh.h"
 
 #include "GP2D/Math/Vertex2D.h"
 #include "GP2D/Math/vector2.h"
 
 #include <vector>
 
-namespace GP2D::Mesh
+namespace GP2D::Pipeline::Mesh
 {
 	class GP2D_API Mesh : public IMesh
 	{

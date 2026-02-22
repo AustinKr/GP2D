@@ -1,10 +1,10 @@
-#include "GP2D/ShadersContainer.h"
-#include "GP2D/Window/Window.h"
+#include "GP2D/Pipeline/ShadersContainer.h"
+#include "GP2D/Pipeline/Window/Window.h"
 #include <fstream>
 
 #include "glFramework.h"
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	ShadersContainer::ShadersContainer() : m_ShaderObjects{} {/*nothing*/ }
 	void ShadersContainer::Release()

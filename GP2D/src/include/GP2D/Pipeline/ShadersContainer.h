@@ -1,10 +1,10 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/Shader/BaseShaderType.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/Shader/BaseShaderType.h"
 #include <vector>
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	class GP2D_API ShadersContainer
 	{

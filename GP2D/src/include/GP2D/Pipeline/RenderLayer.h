@@ -1,11 +1,11 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/Mesh/IMesh.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/Mesh/IMesh.h"
 #include <string>
 #include <map>
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	// A container for mesh data
 	class GP2D_API RenderLayer

@@ -1,10 +1,10 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/GraphicsEventHandler.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/GraphicsEventHandler.h"
 #include <utility>
 
-namespace GP2D::Window
+namespace GP2D::Pipeline::Window
 {
 	struct GP2D_API WindowEvents
 	{

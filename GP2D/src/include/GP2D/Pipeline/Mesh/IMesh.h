@@ -1,9 +1,9 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/IPipeline.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/IPipeline.h"
 
-namespace GP2D::Mesh
+namespace GP2D::Pipeline::Mesh
 {
 	// Should contain the vertex and texture information and handle the drawing of its data
 	class GP2D_API IMesh

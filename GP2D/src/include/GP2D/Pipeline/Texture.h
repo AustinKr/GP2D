@@ -9,7 +9,7 @@
 #include <string>
 #include <minwindef.h>
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	struct GP2D_API Texture
 	{

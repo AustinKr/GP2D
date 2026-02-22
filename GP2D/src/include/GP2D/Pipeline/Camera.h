@@ -2,7 +2,7 @@
 #include "GP2D/dllClause.h"
 #include "GP2D/Math/vector2.h"
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	// TODO: Figure exactly out what viewport(open gl), world, and screen coords are
 	// Stores information needed to define a camera entity and helpful conversions

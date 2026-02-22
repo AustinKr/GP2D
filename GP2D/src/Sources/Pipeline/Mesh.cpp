@@ -1,11 +1,11 @@
-#include "GP2D/Mesh/Mesh.h"
-#include "GP2D/Shader/GeometryShader.h"
-#include "GP2D/GenericPipeline.h"
-#include "GP2D/Window/Window.h"
+#include "GP2D/Pipeline/Mesh/Mesh.h"
+#include "GP2D/Pipeline/Shader/GeometryShader.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
+#include "GP2D/Pipeline/Window/Window.h"
 
 #include "glFramework.h"
 
-namespace GP2D::Mesh
+namespace GP2D::Pipeline::Mesh
 {
 	void Mesh::TransformVertexCoordinates(IPipeline* pPipeline, Math::Vertex2D buffer[3])
 	{

@@ -1,6 +1,6 @@
-#include "GP2D/Window/WindowEvents.h"
+#include "GP2D/Pipeline/Window/WindowEvents.h"
 
-namespace GP2D::Window
+namespace GP2D::Pipeline::Window
 {
 	// Define
 

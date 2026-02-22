@@ -1,6 +1,6 @@
-#include "GP2D/RenderHierarchy.h"
+#include "GP2D/Pipeline/RenderHierarchy.h"
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	RenderHierarchy::RenderHierarchy() : m_Layers{} {/*nothing*/ }
 	void RenderHierarchy::Release()

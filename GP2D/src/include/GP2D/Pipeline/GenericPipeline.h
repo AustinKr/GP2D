@@ -1,13 +1,13 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/IPipeline.h"
-#include "GP2D/RenderHierarchy.h"
-#include "GP2D/ShadersContainer.h"
-#include "GP2D/TexturesRegistry.h"
-#include "GP2D/Camera.h"
-#include "GP2D/GraphicsTypes.h"
+#include "GP2D/Pipeline/IPipeline.h"
+#include "GP2D/Pipeline/RenderHierarchy.h"
+#include "GP2D/Pipeline/ShadersContainer.h"
+#include "GP2D/Pipeline/TexturesRegistry.h"
+#include "GP2D/Pipeline/Camera.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	// A generic pipeline that allows the easy creation and dynamic use of shaders
 	// Stores all meshes and shaders.

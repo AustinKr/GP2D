@@ -1,5 +1,5 @@
 #include "GP2D/GUI/Hierarchy.h"
-#include "GP2D/Window/Window.h"
+#include "GP2D/Pipeline/Window/Window.h"
 #include "glFramework.h"
 #include <algorithm>
 
@@ -36,7 +36,7 @@ namespace GP2D::GUI
 	Element& Hierarchy::RegisterElement(Element&& rrElement)
 	{
 		// Insert the element into the root elements collection
-		GP2D_UID identifier = rrElement.GetIdentifier();
+		Pipeline::GP2D_UID identifier = rrElement.GetIdentifier();
 		m_UnparentedElements.insert(std::make_pair(identifier, std::move(rrElement)));
 		
 		// Parent it
@@ -46,7 +46,7 @@ namespace GP2D::GUI
 		return rElement;
 	}
 
-	void Hierarchy::UnregisterElement(GP2D_UID id)
+	void Hierarchy::UnregisterElement(Pipeline::GP2D_UID id)
 	{
 		Element& rElement = GetElement(id);
 		Element& rParent = GetElement(rElement.ParentUID);
@@ -62,7 +62,7 @@ namespace GP2D::GUI
 
 		rElement.Release();
 	}
-	Element& Hierarchy::GetElement(GP2D_UID id)
+	Element& Hierarchy::GetElement(Pipeline::GP2D_UID id)
 	{
 		if (m_ParentedElements.contains(id))
 			return m_ParentedElements.at(id);
@@ -72,7 +72,7 @@ namespace GP2D::GUI
 		throw std::exception("out of range");
 	}
 
-	void Hierarchy::ParentElement(GP2D_UID parent, GP2D_UID child)
+	void Hierarchy::ParentElement(Pipeline::GP2D_UID parent, Pipeline::GP2D_UID child)
 	{
 		// Try to unparent
 		if (parent == GP2D_NULL_UID)
@@ -109,13 +109,13 @@ namespace GP2D::GUI
 		rChild.ParentUID = parent;
 	}
 
-	void Hierarchy::EraseChildren(GP2D_UID rootElementID)
+	void Hierarchy::EraseChildren(Pipeline::GP2D_UID rootElementID)
 	{
 		// Try erase all children
 		if (rootElementID == GP2D_NULL_UID)
 		{
 			// Unregister all elements
-			Iterate([&](const GP2D_UID identifier) {
+			Iterate([&](const Pipeline::GP2D_UID identifier) {
 
 				Element& rElement = GetElement(identifier);
 				rElement.Release();
@@ -145,7 +145,7 @@ namespace GP2D::GUI
 
 	void Hierarchy::UpdateAllTransforms()
 	{
-		Iterate([&](const GP2D_UID identifier) {
+		Iterate([&](const Pipeline::GP2D_UID identifier) {
 
 			Element& rElement = GetElement(identifier);
 			rElement.UpdateTransform();
@@ -155,17 +155,17 @@ namespace GP2D::GUI
 
 	bool Hierarchy::GetKeyState(int glfwKey)
 	{
-		if (Window::Window::GetKeyState(glfwKey) == GLFW_RELEASE)
+		if (Pipeline::Window::Window::GetKeyState(glfwKey) == GLFW_RELEASE)
 			return false;
 		// Key is pressed!
 
 		// Get cursor
 		double cursorX, cursorY;
-		glfwGetCursorPos(Window::Window::sp_Window, &cursorX, &cursorY);
+		glfwGetCursorPos(Pipeline::Window::Window::sp_Window, &cursorX, &cursorY);
 
 		// Iterate through all elements
 		bool returnValue = true;
-		Iterate([&](const GP2D_UID identifier)
+		Iterate([&](const Pipeline::GP2D_UID identifier)
 		{
 			Element& rElement = GetElement(identifier);
 
@@ -188,7 +188,7 @@ namespace GP2D::GUI
 		return returnValue;
 	}
 
-	void Hierarchy::Iterate(std::function<bool(const GP2D_UID)> func)
+	void Hierarchy::Iterate(std::function<bool(const Pipeline::GP2D_UID)> func)
 	{
 		// Go through parented
 		for (const auto& pair : m_ParentedElements)
@@ -206,7 +206,7 @@ namespace GP2D::GUI
 	void Hierarchy::IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func)
 	{
 		// Iterate
-		std::vector<GP2D_UID> elements = rRootElement.Children;
+		std::vector<Pipeline::GP2D_UID> elements = rRootElement.Children;
 		for (int i = 0; i < elements.size(); i++)
 		{
 			// Get element

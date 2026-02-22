@@ -1,10 +1,10 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/RenderLayer.h"
+#include "GP2D/Pipeline/RenderLayer.h"
 
 #include <vector>
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	class GP2D_API RenderHierarchy
 	{

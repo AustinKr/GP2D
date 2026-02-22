@@ -1,5 +1,5 @@
 #include "GP2D/GUI/Element.h"
-#include "GP2D/GenericPipeline.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
 #include "GP2D/GUI/Components/SpriteComponent.h"
 #include "GP2D/GUI/Hierarchy.h"
 
@@ -7,7 +7,7 @@ namespace GP2D::GUI
 {
 	const int Element::MAX_PARENT_ELEMENTS = 99;
 	
-	Element::Element(GP2D_UID parentUID, bool shouldAffectKeyState) :
+	Element::Element(Pipeline::GP2D_UID parentUID, bool shouldAffectKeyState) :
 		m_UIDNext(1),
 		m_Transform{},
 		m_Components{},
@@ -20,7 +20,7 @@ namespace GP2D::GUI
 	{
 	}
 	
-	GP2D_UID Element::GetIdentifier()
+	Pipeline::GP2D_UID Element::GetIdentifier()
 	{
 		return m_Identifier;
 	}
@@ -57,7 +57,7 @@ namespace GP2D::GUI
 	Element& Element::SetTransform(Coordinate positionCoordinate, Coordinate scaleCoordinate)
 	{
 		// Get aligned coordinates
-		Math::Int2 screenSize = GenericPipeline::s_ActiveCamera.ScreenSize;
+		Math::Int2 screenSize = Pipeline::GenericPipeline::s_ActiveCamera.ScreenSize;
 		Math::Float2 alignedPosition = positionCoordinate.ApplyAligmentFlags(positionCoordinate.IsLocalSpace ? Math::Float2(1, 1) : (Math::Float2)screenSize);
 		Math::Float2 alignedScale = scaleCoordinate.ApplyAligmentFlags(scaleCoordinate.IsLocalSpace ? Math::Float2(1, 1) : (Math::Float2)screenSize);
 
@@ -116,7 +116,7 @@ namespace GP2D::GUI
 		m_IsActive = isActive;
 
 		// Set all descendents
-		std::vector<GP2D_UID> elements = Children;
+		std::vector<Pipeline::GP2D_UID> elements = Children;
 		for (int i = 0; i < elements.size(); i++)
 		{
 			// Get element

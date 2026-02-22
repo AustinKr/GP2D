@@ -1,11 +1,11 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/Shader/BaseShaderType.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/Shader/BaseShaderType.h"
 #include "GP2D/Math/Vertex2D.h"
 #include <string>
 
-namespace GP2D::Shader
+namespace GP2D::Pipeline::Shader
 {
 	// The default shader used for most objects that provides fragment and vertex shader capabilities
 	struct GP2D_API GeometryShader : public BaseShaderType

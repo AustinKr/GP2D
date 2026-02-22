@@ -1,10 +1,10 @@
-#include "GP2D/Shader/GeometryShader.h"
-#include "GP2D/GenericPipeline.h"
-#include "GP2D/Window/Window.h"
+#include "GP2D/Pipeline/Shader/GeometryShader.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
+#include "GP2D/Pipeline/Window/Window.h"
 
 #include "glFramework.h"
 
-namespace GP2D::Shader
+namespace GP2D::Pipeline::Shader
 {
 	bool GeometryShader::ParseCode(std::string code, std::string* pVertCode, std::string* pFragCode)
 	{

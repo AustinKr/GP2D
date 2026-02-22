@@ -1,14 +1,14 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
 #include "GP2D/Math/Vertex2D.h"
-#include "GP2D/IPipeline.h"
-#include "GP2D/Shader/ShaderPropertyManager.h"
+#include "GP2D/Pipeline/IPipeline.h"
+#include "GP2D/Pipeline/Shader/ShaderPropertyManager.h"
 #include <string>
 #include <functional>
 #include <optional>
 
-namespace GP2D::Shader
+namespace GP2D::Pipeline::Shader
 {
 	// TODO: Make it so that glsl can specify default properties
 	// Base struct for shaders (contains abstract functions and cannot be instanced)

@@ -1,7 +1,7 @@
 #pragma once
 #include "GP2D/GUI/Components/IComponent.h"
 #include "GP2D/GUI/Components/Button/ButtonEventHandler.h"
-#include "GP2D/Window/WindowEvents.h"
+#include "GP2D/Pipeline/Window/WindowEvents.h"
 
 namespace GP2D::GUI::Components::Button
 {
@@ -19,6 +19,6 @@ namespace GP2D::GUI::Components::Button
 		virtual ComponentTags GetTag() override;
 
 	private:
-		void OnMouseButton(Window::WindowEvents::MOUSE_BUTTON_ARGS args, unsigned long elementUID);
+		void OnMouseButton(Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args, unsigned long elementUID);
 	};
 }

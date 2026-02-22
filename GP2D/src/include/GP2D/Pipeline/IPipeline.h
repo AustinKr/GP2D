@@ -1,7 +1,7 @@
 #pragma once
 #include "GP2D/dllClause.h"
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	// Provides the simple layout for very basic functions needed by the application to use shaders
 	class GP2D_API IPipeline

@@ -1,12 +1,12 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
 
-#include "GP2D/Window/WindowProperties.h"
+#include "GP2D/Pipeline/Window/WindowProperties.h"
 
 #include <unordered_map>
 
-namespace GP2D::Window
+namespace GP2D::Pipeline::Window
 {
 	// A window that uses the glfw3 and glew libraries
 	class GP2D_API Window

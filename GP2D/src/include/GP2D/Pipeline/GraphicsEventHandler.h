@@ -1,10 +1,10 @@
 #pragma once
-#include "GP2D/GraphicsTypes.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
 #include "GP2D/dllClause.h"
 #include <unordered_map>
 #include <functional>
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	template <typename Arguments = void*>
 	struct GP2D_API GraphicsEventHandler

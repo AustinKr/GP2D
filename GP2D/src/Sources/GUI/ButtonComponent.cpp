@@ -1,7 +1,7 @@
 #include "GP2D/GUI/Components/Button/ButtonComponent.h"
 #include "GP2D/GUI/Hierarchy.h"
-#include "GP2D/Window/WindowEvents.h"
-#include "GP2D/GenericPipeline.h"
+#include "GP2D/Pipeline/Window/WindowEvents.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
 
 #include "glFramework.h"
 
@@ -17,10 +17,10 @@ namespace GP2D::GUI::Components::Button
 		return ComponentTags::COMPONENT_TAG_BUTTON;
 	}
 
-	IComponent* ButtonComponent::Initialize(unsigned long elementUID)
+	IComponent* ButtonComponent::Initialize(Pipeline::GP2D_UID elementUID)
 	{
 		// Subscribe event
-		Window::WindowEvents::s_MouseButtonEventHandler.Subscribe([&](Window::WindowEvents::MOUSE_BUTTON_ARGS args) { OnMouseButton(args, elementUID); });
+		Pipeline::Window::WindowEvents::s_MouseButtonEventHandler.Subscribe([&](Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args) { OnMouseButton(args, elementUID); });
 		return this;
 	}
 	void ButtonComponent::Release()
@@ -28,7 +28,7 @@ namespace GP2D::GUI::Components::Button
 		delete(this);
 	}
 
-	void ButtonComponent::OnMouseButton(Window::WindowEvents::MOUSE_BUTTON_ARGS args, unsigned long elementUID)
+	void ButtonComponent::OnMouseButton(Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args, Pipeline::GP2D_UID elementUID)
 	{
 		// Mouse button change!
 
@@ -43,7 +43,7 @@ namespace GP2D::GUI::Components::Button
 		// Get mouse position
 		double mouseX, mouseY;
 		glfwGetCursorPos(args, &mouseX, &mouseY);
-		mouseY = GenericPipeline::s_ActiveCamera.ScreenSize.Y - mouseY; // Invert
+		mouseY = Pipeline::GenericPipeline::s_ActiveCamera.ScreenSize.Y - mouseY; // Invert
 
 		// Test whether in bounds
 		if (mouseX < transform.GlobalPosition.X || mouseY < transform.GlobalPosition.Y ||

@@ -1,12 +1,12 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/GraphicsTypes.h"
-#include "GP2D/Texture.h"
-#include "GP2D/Shader/ShaderPropertyTypes.h"
+#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/Pipeline/Texture.h"
+#include "GP2D/Pipeline/Shader/ShaderPropertyTypes.h"
 #include <unordered_map>
 #include <functional>
 
-namespace GP2D::Shader
+namespace GP2D::Pipeline::Shader
 {
 	// Handles buffers with glsl and maybe other types in the future
 	// Note: currently doesn't store any properties- only has helper functions to set them in the shader code

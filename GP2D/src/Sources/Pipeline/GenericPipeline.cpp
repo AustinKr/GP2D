@@ -1,13 +1,13 @@
-#include "GP2D/GenericPipeline.h"
-#include "GP2D/Window/Window.h"
-#include "GP2D/Window/WindowEvents.h"
-#include "GP2D/Shader/GeometryShader.h"
+#include "GP2D/Pipeline/GenericPipeline.h"
+#include "GP2D/Pipeline/Window/Window.h"
+#include "GP2D/Pipeline/Window/WindowEvents.h"
+#include "GP2D/Pipeline/Shader/GeometryShader.h"
 
 #include "glFramework.h"
 
 #include <fstream>
 
-namespace GP2D
+namespace GP2D::Pipeline
 {
 	const int GenericPipeline::MAX_GL_ERRORS = 10;
 
