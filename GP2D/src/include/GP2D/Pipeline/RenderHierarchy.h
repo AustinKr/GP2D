@@ -17,9 +17,9 @@ namespace GP2D::Pipeline
 		LAYERS_CONTAINER::iterator GetBegin();
 		LAYERS_CONTAINER::iterator GetEnd();
 
-		void InsertLayer(int index, RenderLayer& rLayer);
-		void InsertLayer(int index, RenderLayer&& rLayer);
-		RenderLayer& GetLayer(int index);
+		void InsertLayer(unsigned int index, RenderLayer& rLayer);
+		void InsertLayer(unsigned int index, RenderLayer&& rLayer);
+		RenderLayer& GetLayer(unsigned int index);
 		int GetLayersCount();
 	private:
 		LAYERS_CONTAINER m_Layers;

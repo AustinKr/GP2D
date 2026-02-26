@@ -33,16 +33,18 @@ namespace GP2D::Pipeline::Shader
 		// Try get texture
 		if (!GenericPipeline::s_Textures.ContainsTexture(textureName))
 			return false;
-		Texture& rTexture = GenericPipeline::s_Textures.GetTexture(textureName).second;
-		if (rTexture.p_Colors = nullptr)
+		std::pair<UINT, Texture>& rPair = GenericPipeline::s_Textures.GetTexture(textureName);
+		if (rPair.second.p_Colors = nullptr)
 			return false;
+
+		glBindTexture(GL_TEXTURE_2D, rPair.first);
 
 		// 32 bits = one full color(4bytes); 8 bits x4 = 256 values x 4 = 0xff x4
 		// Set bit masks
-		uint32_t maskR = rTexture.BitmapExtraBitMasks.red_mask;
-		uint32_t maskG = rTexture.BitmapExtraBitMasks.green_mask;
-		uint32_t maskB = rTexture.BitmapExtraBitMasks.blue_mask;
-		uint32_t maskA = rTexture.BitmapExtraBitMasks.alpha_mask;
+		uint32_t maskR = rPair.second.BitmapExtraBitMasks.red_mask;
+		uint32_t maskG = rPair.second.BitmapExtraBitMasks.green_mask;
+		uint32_t maskB = rPair.second.BitmapExtraBitMasks.blue_mask;
+		uint32_t maskA = rPair.second.BitmapExtraBitMasks.alpha_mask;
 
 		// Set uniforms corresponding to masks
 		TrySetUniform(std::string(propertyName).append("_RedMask").c_str(),

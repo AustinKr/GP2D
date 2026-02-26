@@ -65,6 +65,19 @@ namespace GP2D::Math
 			Y += v.Y;
 			return *this;
 		}
+
+		inline const Float2& operator *=(const float& v)
+		{
+			X *= v;
+			Y *= v;
+			return *this;
+		}
+		inline const Float2& operator /=(const float& v)
+		{
+			X /= v;
+			Y /= v;
+			return *this;
+		}
 	};
 
 	struct GP2D_API Int2

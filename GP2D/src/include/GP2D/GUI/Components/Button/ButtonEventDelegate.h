@@ -1,13 +1,12 @@
 #pragma once
 #include "GP2D/GUI/Components/Button/ButtonEventData.h"
 #include "GP2D/GUI/Components/Button/ButtonEventFlags.h"
-#include "GP2D/dllClause.h"
 #include <functional>
 
 namespace GP2D::GUI::Components::Button
 {
 	template<typename Arguments>
-	struct GP2D_API ButtonEventDelegate
+	struct ButtonEventDelegate
 	{
 		std::function<void(ButtonEventData, Arguments)> Func;
 		ButtonEventData Data;

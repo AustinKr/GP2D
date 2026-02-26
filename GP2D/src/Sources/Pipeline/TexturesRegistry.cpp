@@ -41,7 +41,7 @@ namespace GP2D::Pipeline
 		glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, rrTexture.Size.X, rrTexture.Size.Y, 0, format, type, rrTexture.p_Colors);
 
 		// Try insert
-		if (s_TexturesRegistry.insert(std::make_pair(name, std::make_pair(textureBufferName, std::move(rrTexture)))).second)
+		if (m_TexturesRegistry.insert(std::make_pair(name, std::make_pair(textureBufferName, std::move(rrTexture)))).second)
 			return true;
 
 		// Failed to insert
@@ -52,21 +52,21 @@ namespace GP2D::Pipeline
 
 	std::pair<UINT, Texture>& TexturesRegistry::GetTexture(const char* name)
 	{
-		return s_TexturesRegistry.at(name);
+		return m_TexturesRegistry.at(name);
 	}
 
 	bool TexturesRegistry::ContainsTexture(const char* name)
 	{
-		return s_TexturesRegistry.contains(name);
+		return m_TexturesRegistry.contains(name);
 	}
 
 	void TexturesRegistry::Release()
 	{
-		for (auto& pair : s_TexturesRegistry)
+		for (auto& pair : m_TexturesRegistry)
 		{
 			pair.second.second.Release();
 			glDeleteTextures(1, &pair.second.first);
 		}
-		s_TexturesRegistry.clear();
+		m_TexturesRegistry.clear();
 	}
 }

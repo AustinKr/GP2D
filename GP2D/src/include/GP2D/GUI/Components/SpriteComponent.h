@@ -10,15 +10,17 @@ namespace GP2D::GUI::Components
 		Pipeline::Mesh::Mesh* p_Mesh;
 
 		// Creates mesh
-		virtual IComponent* Initialize(Pipeline::GP2D_UID elementUID) override;
+		virtual IComponent* Initialize(const Pipeline::GP2D_UID elementUID) override;
 		virtual void Release() override;
 		virtual void SetActive(bool isActive) override;
 		virtual ComponentTags GetTag() override;
 
-		// Constructor gets information to create a mesh
-		SpriteComponent(const char* imagePath);
+		// Given the name of a registered texture, and the id of the shader for the mesh to use
+		SpriteComponent(const char* textureName, unsigned int renderLayerID, unsigned int shaderID);
 	private:
-		const char* m_ImagePath;
+		const char* const m_TextureName;
+		const unsigned int m_RenderLayerID;
+		const unsigned int m_ShaderID;
 
 		// Updates mesh when transformations occur
 		static void OnTransform(Pipeline::GP2D_UID elementUID);

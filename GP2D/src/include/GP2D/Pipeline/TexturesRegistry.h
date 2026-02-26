@@ -10,7 +10,7 @@ namespace GP2D::Pipeline
 	{
 	private:
 		// stores a pair with the buffer name and the texture
-		std::unordered_map<const char*, std::pair<UINT, Texture>> s_TexturesRegistry;
+		std::unordered_map<const char*, std::pair<UINT, Texture>> m_TexturesRegistry;
 
 	public:
 		// Generates a texture buffer and initializes it with the given texture pixels

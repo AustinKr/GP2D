@@ -1,9 +1,8 @@
 #pragma once
-#include "GP2D/dllClause.h"
 
 namespace GP2D::GUI::Components::Button
 {
-	struct GP2D_API ButtonEventData
+	struct ButtonEventData
 	{
 		// Determines how this button is interactable
 		int ButtonFlags;

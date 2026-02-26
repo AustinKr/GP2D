@@ -18,7 +18,8 @@ namespace GP2D::Pipeline::Shader
 	struct GP2D_API BaseShaderType
 	{
 		// Used externally to update/set any uniforms, buffers, or other
-		std::function<void(BaseShaderType*)> UpdatePropertiesCallback;
+		// Given a pointer to this, and void* as any extra data passed along by the mesh
+		std::function<void(BaseShaderType*, void*)> UpdatePropertiesCallback;
 		// Properties can only be set after the program is compiled
 		ShaderPropertyManager PropertyManager;
 		

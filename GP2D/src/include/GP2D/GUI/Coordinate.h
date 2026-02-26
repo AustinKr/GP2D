@@ -1,14 +1,16 @@
 #pragma once
-#include "GP2D/dllClause.h"
 #include "GP2D/GUI/AlignmentFlags.h"
 #include "GP2D/Math/vector2.h"
 
 namespace GP2D::GUI
 {
-	struct GP2D_API Coordinate
+	struct Coordinate
 	{
+		// A decimal percentage(of parent pixels) or pixels
 		Math::Float2 Offset;
+		// How to interpret Offset. Whether Offset is 0 to 1, or 0 to frame buffer size
 		bool IsLocalSpace;
+		// How to align with offset
 		int AlignmentFlags;
 
 		inline Coordinate() : Offset{}, IsLocalSpace{}, AlignmentFlags{}

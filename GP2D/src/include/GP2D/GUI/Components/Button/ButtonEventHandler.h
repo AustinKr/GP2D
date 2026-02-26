@@ -8,13 +8,12 @@ namespace GP2D::GUI::Components::Button
 {
 	// A wrapper on my Event library
 	template <typename Arguments = void*>
-	struct GP2D_API ButtonEventHandler
+	struct ButtonEventHandler
 	{
 	private:
-		typedef unsigned long UID;
-		std::unordered_map<UID, ButtonEventDelegate<Arguments>> m_Events;
+		std::unordered_map<Pipeline::GP2D_UID, ButtonEventDelegate<Arguments>> m_Events;
 
-		UID m_Next;
+		Pipeline::GP2D_UID m_Next;
 
 	public:
 
@@ -27,12 +26,12 @@ namespace GP2D::GUI::Components::Button
 		{
 			return m_Events.size();
 		}
-		inline UID Subscribe(ButtonEventDelegate<Arguments> event)
+		inline Pipeline::GP2D_UID Subscribe(ButtonEventDelegate<Arguments> event)
 		{
 			m_Events.insert(std::make_pair(m_Next, event));
 			return m_Next++;
 		}
-		inline void UnSubscribe(UID uid)
+		inline void UnSubscribe(Pipeline::GP2D_UID uid)
 		{
 			if (m_Events.contains(uid))
 				m_Events.erase(uid);
@@ -60,9 +59,9 @@ namespace GP2D::GUI::Components::Button
 					return;
 				}
 
-				if (flags & BUTTON_EVENT_MOUSE_DOWN && Pipeline::Window::Window::GetKeyState(key) != GP2D_PRESS)
+				if (flags & BUTTON_EVENT_MOUSE_DOWN && Pipeline::Window::Window::GetKeyState(key) != Pipeline::GP2D_PRESS)
 					return;
-				else if (flags & BUTTON_EVENT_MOUSE_UP && Pipeline::Window::Window::GetKeyState(key) != GP2D_RELEASE)
+				else if (flags & BUTTON_EVENT_MOUSE_UP && Pipeline::Window::Window::GetKeyState(key) != Pipeline::GP2D_RELEASE)
 					return;
 				i.second.Invoke(args);
 			}

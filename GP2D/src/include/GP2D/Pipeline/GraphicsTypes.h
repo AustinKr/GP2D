@@ -20,14 +20,17 @@ namespace GP2D::Pipeline
 	typedef char			BYTE;
 
 	typedef ULONG GP2D_UID;
-	
+
 	typedef UINT GP2D_ENUM;
 	typedef INT GP2D_SIZEI;
 
-#define GP2D_NULL_UID 0
-#define GP2D_MOUSE_BUTTON_1 0
-#define GP2D_MOUSE_BUTTON_2 1
-#define GP2D_MOUSE_BUTTON_3 2
-#define GP2D_PRESS 0
-#define GP2D_RELEASE 1
+	enum
+	{
+		GP2D_NULL_UID = 0,
+		GP2D_MOUSE_BUTTON_1 = 0,
+		GP2D_MOUSE_BUTTON_2 = 1,
+		GP2D_MOUSE_BUTTON_3 = 2,
+		GP2D_PRESS = 0,
+		GP2D_RELEASE = 1,
+	};
 }

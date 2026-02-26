@@ -1,5 +1,6 @@
 #include "GP2D/GUI/Hierarchy.h"
 #include "GP2D/Pipeline/Window/Window.h"
+#include "GP2D/Pipeline/Window/WindowEvents.h"
 #include "glFramework.h"
 #include <algorithm>
 
@@ -11,10 +12,16 @@ namespace GP2D::GUI
 	{
 		if (sp_ActiveInstance == nullptr)
 			sp_ActiveInstance = this;
+
+		Pipeline::Window::WindowEvents::s_ScreenResizeEventHandler.Subscribe(
+			[&](Pipeline::Window::WindowEvents::SCREEN_RESIZE_ARGS args)
+		{
+			UpdateAllTransforms();
+		});
 	}
 	void Hierarchy::Release()
 	{
-		EraseChildren(GP2D_NULL_UID);
+		EraseChildren(Pipeline::GP2D_NULL_UID);
 
 		if (sp_ActiveInstance == this)
 			sp_ActiveInstance = nullptr;
@@ -75,7 +82,7 @@ namespace GP2D::GUI
 	void Hierarchy::ParentElement(Pipeline::GP2D_UID parent, Pipeline::GP2D_UID child)
 	{
 		// Try to unparent
-		if (parent == GP2D_NULL_UID)
+		if (parent == Pipeline::GP2D_NULL_UID)
 		{
 			if (m_UnparentedElements.contains(child))
 				return; // alerady been unparented
@@ -112,7 +119,7 @@ namespace GP2D::GUI
 	void Hierarchy::EraseChildren(Pipeline::GP2D_UID rootElementID)
 	{
 		// Try erase all children
-		if (rootElementID == GP2D_NULL_UID)
+		if (rootElementID == Pipeline::GP2D_NULL_UID)
 		{
 			// Unregister all elements
 			Iterate([&](const Pipeline::GP2D_UID identifier) {
@@ -174,8 +181,8 @@ namespace GP2D::GUI
 			if ( // active and should affect
 				rElement.GetActiveState() && rElement.ShouldAffectKeyState &&
 				// collision detection
-				cursorX > transform.GlobalPosition.X && cursorY > transform.GlobalPosition.Y &&
-				cursorX < transform.GlobalPosition.X + transform.GlobalScale.X && cursorY < transform.GlobalPosition.Y + transform.GlobalScale.X)
+				cursorX > transform.ScreenPosition.X && cursorY > transform.ScreenPosition.Y &&
+				cursorX < transform.ScreenPosition.X + transform.ScreenScale.X && cursorY < transform.ScreenPosition.Y + transform.ScreenScale.X)
 			{ 
 				// cursor is overlapping a gui element!
 				returnValue = false; // Return false for GetKeyState

@@ -14,6 +14,7 @@ namespace GP2D::GUI
 
 		static Hierarchy* sp_ActiveInstance;
 
+		// Initializes members and subscribes to window screen resize event
 		Hierarchy();
 		void Release();
 

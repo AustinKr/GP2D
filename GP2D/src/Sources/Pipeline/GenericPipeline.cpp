@@ -53,11 +53,10 @@ namespace GP2D::Pipeline
 		// Subscribe to set camera to screen
 		int width, height;
 		glfwGetFramebufferSize(Window::Window::sp_Window, &width, &height);
-		s_ActiveCamera.ScreenSize = { width, height };
+		s_ActiveCamera.Resize(width, height);
 		Window::WindowEvents::s_ScreenResizeEventHandler.Subscribe([](Window::WindowEvents::SCREEN_RESIZE_ARGS args) 
 		{
-			s_ActiveCamera.ScreenSize.X = args.first;
-			s_ActiveCamera.ScreenSize.Y = args.second;
+			s_ActiveCamera.Resize(args.first, args.second); // TODO: I dont think this isn't guaranteed to be invoked first
 		});
 	}
 

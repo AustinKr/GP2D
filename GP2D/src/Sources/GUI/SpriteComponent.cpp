@@ -4,17 +4,14 @@
 
 namespace GP2D::GUI::Components
 {
-	// TODO: REVISE SPRITECOMPONENT
-
-	IComponent* SpriteComponent::Initialize(Pipeline::GP2D_UID elementUID)
+	IComponent* SpriteComponent::Initialize(const Pipeline::GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		
 		// Mesh
-		p_Mesh = new Pipeline::Mesh::Mesh();
-		// convert global(-screenWidth/2, screenWidth/2) back to open gl coords(-.5, .5)
-		p_Mesh->Origin = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalPosition);
-		p_Mesh->Scale = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalScale);
+		p_Mesh = new Pipeline::Mesh::Mesh(false); // Use screen coords
+		p_Mesh->Origin = rElement.GetTransform().ScreenPosition;
+		p_Mesh->Scale = rElement.GetTransform().ScreenScale;
 		p_Mesh->Vertices =
 		{
 			{{0,0}, {0,0}},
@@ -30,15 +27,13 @@ namespace GP2D::GUI::Components
 		// TODO: Use default texture shader 
 		p_Mesh->Shaders =
 		{
-			0, 6, 0//(int)GP2D_TEXTURE_SHADER
+			0, 6, m_ShaderID
 		};
-		// TODO: textures could probably be retrieved once and then accessed through a map
-		// TODO: set texture
-		// Set the mesh to pass a texture along to the shader
-		//pMesh->Texture = GraphicsPipeline::Texture::LoadBMPTextureFromFile(fullTexturePath);
-		
-		// TODO: Hanlde gui layer
-		Pipeline::GenericPipeline::s_Hierarchy.GetLayer(0).RegisterMesh(p_Mesh);
+		// Set extra data
+		p_Mesh->p_ExtraData = (void*)m_TextureName;
+
+		// Register the mesh on the given layer
+		Pipeline::GenericPipeline::s_Hierarchy.GetLayer(m_RenderLayerID).RegisterMesh(p_Mesh);
 		
 		// Subscribe event
 		rElement.TransformEventHandler.Subscribe(OnTransform);
@@ -59,17 +54,19 @@ namespace GP2D::GUI::Components
 		return ComponentTags::COMPONENT_TAG_SPRITE;
 	}
 
-	SpriteComponent::SpriteComponent(const char* imagePath) : m_ImagePath(imagePath), p_Mesh(nullptr)
+	SpriteComponent::SpriteComponent(const char* textureName, unsigned int renderLayerID, unsigned int shaderID) :
+		m_TextureName(textureName),
+		m_RenderLayerID(renderLayerID),
+		m_ShaderID(shaderID),
+		p_Mesh(nullptr)
 	{/*nothing*/}
 
 	void SpriteComponent::OnTransform(Pipeline::GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
-		Transform transform = rElement.GetTransform();
 		SpriteComponent* sprite = (SpriteComponent*)rElement.GetComponent(ComponentTags::COMPONENT_TAG_SPRITE);
 
-		// convert global(-screenWidth/2, screenWidth/2) back to open gl coords(-.5, .5)
-		sprite->p_Mesh->Origin = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalPosition);
-		sprite->p_Mesh->Scale = Pipeline::GenericPipeline::s_ActiveCamera.ScreenToViewport(rElement.GetTransform().GlobalScale);
+		sprite->p_Mesh->Origin = rElement.GetTransform().ScreenPosition;
+		sprite->p_Mesh->Scale = rElement.GetTransform().ScreenScale;
 	}
 }

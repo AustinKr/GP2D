@@ -14,8 +14,7 @@ namespace GP2D::GUI
 	{
 	private:
 		static const int MAX_PARENT_ELEMENTS;
-
-		Pipeline::GP2D_UID m_UIDNext;
+		static Pipeline::GP2D_UID s_UIDNext;
 
 		// This stores the position and scale and is always kept updated because every SetTransform operation will update it.
 		Transform m_Transform;
@@ -45,7 +44,8 @@ namespace GP2D::GUI
 
 		void Release();
 
-		Components::IComponent* RegisterComponent(Components::IComponent* pComponent);
+		// Registers and initializes the component
+		Element& RegisterComponent(Components::IComponent* pComponent);
 		void UnregisterComponent(Components::IComponent* pComponent);
 		
 		Components::IComponent* GetComponent(ComponentTags tag);

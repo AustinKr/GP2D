@@ -12,27 +12,36 @@ namespace GP2D::GUI::Components::Button
 	{
 	}
 
-	ComponentTags ButtonComponent::GetTag()
+	IComponent* ButtonComponent::Initialize(const Pipeline::GP2D_UID elementUID)
 	{
-		return ComponentTags::COMPONENT_TAG_BUTTON;
-	}
+		m_ElementUID = elementUID;
 
-	IComponent* ButtonComponent::Initialize(Pipeline::GP2D_UID elementUID)
-	{
 		// Subscribe event
-		Pipeline::Window::WindowEvents::s_MouseButtonEventHandler.Subscribe([&](Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args) { OnMouseButton(args, elementUID); });
+		Pipeline::Window::WindowEvents::s_MouseButtonEventHandler.Subscribe(
+			[&](Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args)
+		{
+			OnMouseButton(args);
+		});
 		return this;
 	}
 	void ButtonComponent::Release()
 	{
 		delete(this);
 	}
+	void ButtonComponent::SetActive(bool)
+	{
+		/*nothing*/
+	}
+	ComponentTags ButtonComponent::GetTag()
+	{
+		return ComponentTags::COMPONENT_TAG_BUTTON;
+	}
 
-	void ButtonComponent::OnMouseButton(Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args, Pipeline::GP2D_UID elementUID)
+	void ButtonComponent::OnMouseButton(Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args)
 	{
 		// Mouse button change!
 
-		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
+		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(m_ElementUID);
 
 		if (!rElement.GetActiveState() || ButtonEventHandler.GetCount() == 0)
 			return;
@@ -43,11 +52,11 @@ namespace GP2D::GUI::Components::Button
 		// Get mouse position
 		double mouseX, mouseY;
 		glfwGetCursorPos(args, &mouseX, &mouseY);
-		mouseY = Pipeline::GenericPipeline::s_ActiveCamera.ScreenSize.Y - mouseY; // Invert
+		mouseY = Pipeline::GenericPipeline::s_ActiveCamera.GetScreenSize().Y - mouseY; // Invert
 
 		// Test whether in bounds
-		if (mouseX < transform.GlobalPosition.X || mouseY < transform.GlobalPosition.Y ||
-			mouseX >= transform.GlobalPosition.X + transform.GlobalScale.X || mouseY >= transform.GlobalPosition.Y + transform.GlobalScale.Y)
+		if (mouseX < transform.ScreenPosition.X || mouseY < transform.ScreenPosition.Y ||
+			mouseX >= transform.ScreenPosition.X + transform.ScreenScale.X || mouseY >= transform.ScreenPosition.Y + transform.ScreenScale.Y)
 			return;
 
 		// Invoke button events

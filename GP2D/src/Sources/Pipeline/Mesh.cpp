@@ -13,17 +13,36 @@ namespace GP2D::Pipeline::Mesh
 
 		if (UseWorldCoordinates)
 		{
-			buffer[0].pos = pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-			buffer[1].pos = pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-			buffer[2].pos = pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+			buffer[0].pos =
+				GP2D::Pipeline::Camera::ViewportToGL(
+					pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin));
+			buffer[1].pos = 
+				GP2D::Pipeline::Camera::ViewportToGL(
+					pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin));
+			buffer[2].pos =
+				GP2D::Pipeline::Camera::ViewportToGL(
+					pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[2].pos * Scale + Origin));
 			return;
 		}
-		buffer[0].pos = pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[0].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-		buffer[1].pos = pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[1].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
-		buffer[2].pos = pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin) * 2.0 - Math::Float2(1, 1);
+		buffer[0].pos =
+			GP2D::Pipeline::Camera::ViewportToGL(
+				pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[0].pos * Scale + Origin));
+		buffer[1].pos =
+			GP2D::Pipeline::Camera::ViewportToGL(
+				pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[1].pos * Scale + Origin));
+		buffer[2].pos =
+			GP2D::Pipeline::Camera::ViewportToGL(
+				pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin));
 	}
 
-	Mesh::Mesh(bool useWorldCoordinates) : Origin{}, Scale(1, 1), Vertices{}, Triangles{}, Shaders{}, UseWorldCoordinates(useWorldCoordinates)
+	Mesh::Mesh(bool useWorldCoordinates, void* pExtraData) :
+		Origin{},
+		Scale(1, 1), 
+		Vertices{},
+		Triangles{}, 
+		Shaders{},
+		UseWorldCoordinates(useWorldCoordinates),
+		p_ExtraData(pExtraData)
 	{
 		IsActive = true;
 	}
@@ -69,7 +88,7 @@ namespace GP2D::Pipeline::Mesh
 				glUseProgram(pShader->GetProgram());
 				// Set shader uniform properties
 				ShadersContainer::TryUpdateBuiltinUniformProperties(pShader);
-				pShader->UpdatePropertiesCallback(pShader);
+				pShader->UpdatePropertiesCallback(pShader, p_ExtraData);
 
 				// Draw triangles
 				glDrawArrays(GL_TRIANGLES, 0, 3);

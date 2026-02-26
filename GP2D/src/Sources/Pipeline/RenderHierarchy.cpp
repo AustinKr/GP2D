@@ -25,15 +25,15 @@ namespace GP2D::Pipeline
 		return m_Layers.end();
 	}
 
-	void RenderHierarchy::InsertLayer(int index, RenderLayer& rLayer)
+	void RenderHierarchy::InsertLayer(unsigned int index, RenderLayer& rLayer)
 	{
 		m_Layers.insert(m_Layers.begin() + index, rLayer);
 	}
-	void RenderHierarchy::InsertLayer(int index, RenderLayer&& rLayer)
+	void RenderHierarchy::InsertLayer(unsigned int index, RenderLayer&& rLayer)
 	{
 		m_Layers.insert(m_Layers.begin() + index, rLayer);
 	}
-	RenderLayer& RenderHierarchy::GetLayer(int index)
+	RenderLayer& RenderHierarchy::GetLayer(unsigned int index)
 	{
 		return m_Layers.at(index);
 	}

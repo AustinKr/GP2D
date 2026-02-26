@@ -6,9 +6,9 @@
 namespace GP2D::GUI
 {
 	const int Element::MAX_PARENT_ELEMENTS = 99;
-	
+	Pipeline::GP2D_UID Element::s_UIDNext = 1;
+
 	Element::Element(Pipeline::GP2D_UID parentUID, bool shouldAffectKeyState) :
-		m_UIDNext(1),
 		m_Transform{},
 		m_Components{},
 		ParentUID(parentUID),
@@ -16,7 +16,7 @@ namespace GP2D::GUI
 		m_IsActive(true),
 		ShouldAffectKeyState(shouldAffectKeyState),
 		TransformEventHandler{},
-		m_Identifier(m_UIDNext++)
+		m_Identifier(s_UIDNext++)
 	{
 	}
 	
@@ -35,10 +35,10 @@ namespace GP2D::GUI
 		m_Components.clear();
 	}
 	
-	Components::IComponent* Element::RegisterComponent(Components::IComponent* pComponent)
+	Element& Element::RegisterComponent(Components::IComponent* pComponent)
 	{
 		m_Components.insert(std::make_pair(pComponent->GetTag(), pComponent->Initialize(m_Identifier)));
-		return pComponent;
+		return *this;
 	}
 	void Element::UnregisterComponent(Components::IComponent* pComponent)
 	{
@@ -56,48 +56,25 @@ namespace GP2D::GUI
 	}
 	Element& Element::SetTransform(Coordinate positionCoordinate, Coordinate scaleCoordinate)
 	{
-		// Get aligned coordinates
-		Math::Int2 screenSize = Pipeline::GenericPipeline::s_ActiveCamera.ScreenSize;
-		Math::Float2 alignedPosition = positionCoordinate.ApplyAligmentFlags(positionCoordinate.IsLocalSpace ? Math::Float2(1, 1) : (Math::Float2)screenSize);
-		Math::Float2 alignedScale = scaleCoordinate.ApplyAligmentFlags(scaleCoordinate.IsLocalSpace ? Math::Float2(1, 1) : (Math::Float2)screenSize);
+		m_Transform.Position = positionCoordinate;
+		m_Transform.Scale = scaleCoordinate;
 
-		// Assign to corresponding coordinates
-		if (positionCoordinate.IsLocalSpace) // assign local, then convert and assign to global
-		{
-			m_Transform.LocalPosition = alignedPosition;
-			m_Transform.GlobalPosition = m_Transform.ConvertLocalToGlobal(ParentUID).first;
-		}
-		else
-		{
-			m_Transform.GlobalPosition = alignedPosition;
-			m_Transform.LocalPosition = m_Transform.ConvertGlobalToLocal(ParentUID).first;
-		}
-		if (scaleCoordinate.IsLocalSpace) // assign global, then convert and assign to local
-		{
-			m_Transform.LocalScale = alignedScale;
-			m_Transform.GlobalScale = m_Transform.ConvertLocalToGlobal(ParentUID).second;
-		}
-		else
-		{
-			m_Transform.GlobalScale = alignedScale;
-			m_Transform.LocalScale = m_Transform.ConvertGlobalToLocal(ParentUID).second;
-		}
+		UpdateTransform();
 
+		// Fire events for THIS ROOT element
+		TransformEventHandler.Invoke(m_Identifier);
+	
 		// Iterate
 		std::pair<Math::Float2, Math::Float2> conversionPair;
 		Hierarchy::IterateElementChildren(*this, [&](Element& rCurrentElement)
 		{
 			// Update transform information
-			conversionPair = rCurrentElement.GetTransform().ConvertLocalToGlobal(rCurrentElement.ParentUID);
-			rCurrentElement.m_Transform.GlobalPosition = conversionPair.first;
-			rCurrentElement.m_Transform.GlobalScale = conversionPair.second;
+			rCurrentElement.m_Transform.Update(Hierarchy::sp_ActiveInstance->GetElement(rCurrentElement.ParentUID).GetTransform());
+
 			// Fire events for DESCENDENT element
 			rCurrentElement.TransformEventHandler.Invoke(rCurrentElement.GetIdentifier());
 			return true;
 		});
-
-		// Fire events for THIS ROOT element
-		TransformEventHandler.Invoke(m_Identifier);
 
 		return *this;
 	}
@@ -107,7 +84,12 @@ namespace GP2D::GUI
 	}
 	void Element::UpdateTransform()
 	{
-		SetTransform({ m_Transform.LocalPosition, true }, { m_Transform.LocalScale, true });
+		m_Transform.Update(
+			ParentUID != Pipeline::GP2D_NULL_UID ? std::optional(Hierarchy::sp_ActiveInstance->GetElement(ParentUID).GetTransform())
+			: std::nullopt);
+
+		// Fire events for THIS ROOT element
+		TransformEventHandler.Invoke(m_Identifier);
 	}
 	void Element::SetActiveState(bool isActive)
 	{
