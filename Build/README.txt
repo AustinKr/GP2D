@@ -1,0 +1,1 @@
+The third party(me) GP2D library requires the STL; and linking to glfw3, glew32, and opengl32 if you want to actually render stuff
