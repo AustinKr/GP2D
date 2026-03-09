@@ -1,7 +1,7 @@
 #pragma once
 #include "GP2D/Pipeline/GraphicsTypes.h"
 #include "GP2D/dllClause.h"
-#include <unordered_map>
+#include <map>
 #include <functional>
 
 namespace GP2D::Pipeline
@@ -13,7 +13,7 @@ namespace GP2D::Pipeline
 		typedef std::function<void(Arguments)> FUNC_DELEGATE;
 
 	private:
-		std::unordered_map<GP2D_UID, FUNC_DELEGATE> m_Events;
+		std::map<GP2D_UID, FUNC_DELEGATE> m_Events;
 		GP2D_UID m_Next;
 
 	public:
@@ -37,11 +37,12 @@ namespace GP2D::Pipeline
 			if (m_Events.contains(uid))
 				m_Events.erase(uid);
 		}
+		// Iterates the events in the order they were subscribed
 		inline void Invoke(Arguments args)
 		{
 			if (m_Events.empty())
 				return;
-			for (auto i : m_Events)
+			for (auto& i : m_Events)
 			{
 				i.second(args);
 			}

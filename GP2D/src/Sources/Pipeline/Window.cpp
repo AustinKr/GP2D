@@ -62,7 +62,7 @@ namespace GP2D::Pipeline::Window
 	void Window::FrameBufferSize_Callback(GLFWwindow* pWindow, int width, int height)
 	{
 		glViewport(0, 0, width, height); // Update the viewport to the same size as the buffer so the window coordinates are correctly computed
-		
+
 		// Invoke events
 		WindowEvents::s_ScreenResizeEventHandler.Invoke({width, height});
 	}

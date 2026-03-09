@@ -178,7 +178,7 @@ int main()
 	while (!glfwWindowShouldClose(gp_Window))
 	{
 		glClear(GL_COLOR_BUFFER_BIT);
-
+		
 		GP2D::Pipeline::GenericPipeline::s_Instance.RenderScene();
 
 		GP2D::Pipeline::Window::Window::ProcessEvents();

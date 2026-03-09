@@ -68,7 +68,7 @@ namespace GP2D::GUI
 	
 		// Iterate
 		std::pair<Math::Float2, Math::Float2> conversionPair;
-		Hierarchy::IterateElementChildren(*this, [&](Element& rCurrentElement)
+		Hierarchy::sp_ActiveInstance->IterateElementChildren(*this, [&](Element& rCurrentElement)
 		{
 			// Update transform information
 			rCurrentElement.m_Transform.Update(Hierarchy::sp_ActiveInstance->GetElement(rCurrentElement.ParentUID).GetTransform());
@@ -99,6 +99,12 @@ namespace GP2D::GUI
 			return;
 		m_IsActive = isActive;
 
+		// Set my components
+		for (auto& pair : m_Components)
+		{
+			pair.second->SetActive(isActive);
+		}
+
 		// Set all descendents
 		std::vector<Pipeline::GP2D_UID> elements = Children;
 		for (int i = 0; i < elements.size(); i++)
@@ -109,9 +115,9 @@ namespace GP2D::GUI
 			// Set
 			rCurrentElement.m_IsActive = isActive;
 			// Set components
-			for (auto component : rCurrentElement.m_Components)
+			for (auto& pair : rCurrentElement.m_Components)
 			{
-				component.second->SetActive(isActive);
+				pair.second->SetActive(isActive);
 			}
 
 			// Append children of current element

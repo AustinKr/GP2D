@@ -3,7 +3,6 @@
 #include "GP2D/Pipeline/Window/WindowEvents.h"
 #include "glFramework.h"
 #include <algorithm>
-#include <string>
 
 namespace GP2D::GUI
 {
@@ -120,7 +119,8 @@ namespace GP2D::GUI
 				rOldParent.Children.erase(iter); // erase from parent
 		}
 
-		// Update reference to new parent
+		// Update references to new parent
+		GetElement(parent).Children.push_back(child);
 		rChild.ParentUID = parent;
 	}
 
@@ -130,7 +130,7 @@ namespace GP2D::GUI
 		if (rootElementID == Pipeline::GP2D_NULL_UID)
 		{
 			// Unregister all elements
-			Iterate([&](const Pipeline::GP2D_UID identifier) {
+			IterateUnordered([&](const Pipeline::GP2D_UID identifier) {
 
 				Element& rElement = GetElement(identifier);
 				rElement.Release();
@@ -160,9 +160,7 @@ namespace GP2D::GUI
 
 	void Hierarchy::UpdateAllTransforms()
 	{
-		Iterate([&](const Pipeline::GP2D_UID identifier) {
-
-			Element& rElement = GetElement(identifier);
+		IterateElementChildren({}, [&](Element& rElement) {
 			rElement.UpdateTransform();
 			return true; // continue
 		});
@@ -180,7 +178,7 @@ namespace GP2D::GUI
 
 		// Iterate through all elements
 		bool returnValue = true;
-		Iterate([&](const Pipeline::GP2D_UID identifier)
+		IterateUnordered([&](const Pipeline::GP2D_UID identifier)
 		{
 			Element& rElement = GetElement(identifier);
 
@@ -203,29 +201,43 @@ namespace GP2D::GUI
 		return returnValue;
 	}
 
-	void Hierarchy::Iterate(std::function<bool(const Pipeline::GP2D_UID)> func)
+	void Hierarchy::IterateUnordered(std::function<bool(const Pipeline::GP2D_UID)> func)
 	{
-		// Go through parented
-		for (const auto& pair : m_ParentedElements)
-		{
-			if (!func(pair.first))
-				return;
-		}
 		// Go through unparented
 		for (const auto& pair : m_UnparentedElements)
 		{
 			if (!func(pair.first))
 				return;
 		}
+		// Go through parented
+		for (const auto& pair : m_ParentedElements)
+		{
+			if (!func(pair.first))
+				return;
+		}
+		
 	}
-	void Hierarchy::IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func)
+	void Hierarchy::IterateElementChildren(std::optional<Element> rootElement, std::function<bool(Element&)> func)
 	{
 		// Iterate
-		std::vector<Pipeline::GP2D_UID> elements = rRootElement.Children;
+		std::vector<Pipeline::GP2D_UID> elements;
+		if (rootElement.has_value())	// Use given root element
+			elements = rootElement.value().Children;
+		else							// go through unparented elements first
+			for (auto& pair : m_UnparentedElements)
+			{
+				// Append children of current element
+				elements.insert(elements.end(), pair.second.Children.begin(), pair.second.Children.end());
+
+				// Invoke
+				func(pair.second);
+			}
+
+		// Iterate descendents
 		for (int i = 0; i < elements.size(); i++)
 		{
 			// Get element
-			Element& rCurrentElement = Hierarchy::sp_ActiveInstance->GetElement(elements[i]);
+			Element& rCurrentElement = GetElement(elements[i]);
 			
 			// Append children of current element
 			elements.insert(elements.end(), rCurrentElement.Children.begin(), rCurrentElement.Children.end());

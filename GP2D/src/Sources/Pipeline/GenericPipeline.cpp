@@ -56,7 +56,7 @@ namespace GP2D::Pipeline
 		s_ActiveCamera.Resize(width, height);
 		Window::WindowEvents::s_ScreenResizeEventHandler.Subscribe([](Window::WindowEvents::SCREEN_RESIZE_ARGS args) 
 		{
-			s_ActiveCamera.Resize(args.first, args.second); // TODO: I dont think this isn't guaranteed to be invoked first
+			s_ActiveCamera.Resize(args.first, args.second);
 		});
 	}
 

@@ -3,6 +3,7 @@
 #include "GP2D/GUI/Element.h"
 
 #include <unordered_map>
+#include <optional>
 
 namespace GP2D::GUI
 {
@@ -44,10 +45,11 @@ namespace GP2D::GUI
 	// used to check a key state, but will always return false if: the element is active, and the mouse is over an active gui element with the member ShouldAffectKeyState == true
 		bool GetKeyState(int glfwKey);
 
-		// Used to iterate through all elements
+		// Used to iterate through all elements from in random order (slightly more efficient than IterateElementChildren)
 		// func returns whether to continue, or break entire iteration;
-		void Iterate(std::function<bool(const Pipeline::GP2D_UID)> func);
-		static void IterateElementChildren(Element& rRootElement, std::function<bool(Element&)> func);
+		void IterateUnordered(std::function<bool(const Pipeline::GP2D_UID)> func);
+		// Used to iterate in order from top to bottom
+		void IterateElementChildren(std::optional<Element> rootElement, std::function<bool(Element&)> func);
 
 	private:
 		// TODO: this originally contained all elements(they were pointers but now references) and the code must be updated
