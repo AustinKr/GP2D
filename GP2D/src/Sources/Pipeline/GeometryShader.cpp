@@ -24,14 +24,14 @@ namespace GP2D::Pipeline::Shader
 		return true;
 	}
 
-	GeometryShader::GeometryShader(std::string name, std::string fullFilePath) : m_Name(name), mp_VertexShader(0), mp_FragmentShader(0), mp_Program(NULL)
+	GeometryShader::GeometryShader(const char* name, const char* fullFilePath) : m_Name(name), mp_VertexShader(0), mp_FragmentShader(0), mp_Program(NULL)
 	{
 		PropertyManager = {};
 
 		// Load shaders' code
 		
 		const char* shaderCode = nullptr;
-		ShadersContainer::LoadShaderCodeFromFile(std::string(fullFilePath).c_str(), &shaderCode);
+		ShadersContainer::LoadShaderCodeFromFile(fullFilePath, &shaderCode);
 		
 		if (!ParseCode(shaderCode, &m_VertexShaderCode, &m_FragmentShaderCode))
 		{

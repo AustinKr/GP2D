@@ -19,6 +19,7 @@ namespace GP2D::Pipeline
 	typedef unsigned long	ULONG;
 	typedef char			BYTE;
 
+	typedef unsigned int GP2D_HEX_COLOR;  // A color (first 8 bits: red; second 8: green; third 8: blue; fourth 16: alpha unused)
 	typedef ULONG GP2D_UID;
 
 	typedef UINT GP2D_ENUM;

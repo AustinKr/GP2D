@@ -22,19 +22,19 @@ namespace GP2D::GUI
 		void GetUnparentedElements(COLLECTION::iterator* pOutBegin, COLLECTION::iterator* pOutEnd);
 
 		// Registers the element and automatically assigns its parent
-		Element& RegisterElement(Element&& rrElement);
+		Element& RegisterElement(Element&& rrElement, Pipeline::GP2D_UID parentUID = Pipeline::GP2D_NULL_UID);
 		// Removes the parent's reference to, removes from registry, and releases the element
-		void UnregisterElement(Pipeline::GP2D_UID id);
-		Element& GetElement(Pipeline::GP2D_UID id);
+		void UnregisterElement(const Pipeline::GP2D_UID id);
+		Element& GetElement(const Pipeline::GP2D_UID id);
 
 		// Parents the child to the parent (which also means that all its descedents are now also removed).
 		// Returns the elemnt
-		void ParentElement(Pipeline::GP2D_UID parent, Pipeline::GP2D_UID child);
+		void ParentElement(const Pipeline::GP2D_UID parent, const Pipeline::GP2D_UID child);
 
 		// Erases the children of the element
 		// the id of a root element to iterate down and erase
 		// TODO: cannot be null(with the current design)
-		void EraseChildren(Pipeline::GP2D_UID elementID);
+		void EraseChildren(const Pipeline::GP2D_UID elementID);
 
 		// Used when the screen resizes
 		void UpdateAllTransforms();

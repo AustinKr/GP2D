@@ -28,7 +28,7 @@ namespace GP2D::Pipeline::Shader
 		bool ParseCode(std::string code, std::string *pVertCode, std::string *pFragCode);
 	public:
 
-		GeometryShader(std::string name, std::string fullFilePath);
+		GeometryShader(const char* name, const char* fullFilePath);
 		virtual void UpdateVertexData(
 			IPipeline* pPipeline,
 			UINT vertexBufferName,

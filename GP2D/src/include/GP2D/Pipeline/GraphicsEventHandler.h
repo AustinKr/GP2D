@@ -39,6 +39,8 @@ namespace GP2D::Pipeline
 		}
 		inline void Invoke(Arguments args)
 		{
+			if (m_Events.empty())
+				return;
 			for (auto i : m_Events)
 			{
 				i.second(args);

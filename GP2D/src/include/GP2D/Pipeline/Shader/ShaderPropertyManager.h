@@ -22,6 +22,7 @@ namespace GP2D::Pipeline::Shader
 
 		void SetProgram(const UINT program);
 
+		// TODO: Maybe just make this method safely get and return the location or remove entirely
 		// Calls the func and provides the location of the uniform with the given name
 		bool TrySetUniform(const char* name, std::function<void(INT)> func);
 

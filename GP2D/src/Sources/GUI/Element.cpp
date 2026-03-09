@@ -8,10 +8,10 @@ namespace GP2D::GUI
 	const int Element::MAX_PARENT_ELEMENTS = 99;
 	Pipeline::GP2D_UID Element::s_UIDNext = 1;
 
-	Element::Element(Pipeline::GP2D_UID parentUID, bool shouldAffectKeyState) :
+	Element::Element(bool shouldAffectKeyState) :
 		m_Transform{},
 		m_Components{},
-		ParentUID(parentUID),
+		ParentUID(GP2D::Pipeline::GP2D_NULL_UID),
 		Children{},
 		m_IsActive(true),
 		ShouldAffectKeyState(shouldAffectKeyState),
@@ -28,22 +28,25 @@ namespace GP2D::GUI
 	void Element::Release()
 	{
 		// Release componenets
-		for (auto pComp : m_Components)
+		for (auto pair : m_Components)
 		{
-			delete(pComp.second);
+			pair.second->Release();
 		}
 		m_Components.clear();
 	}
 	
-	Element& Element::RegisterComponent(Components::IComponent* pComponent)
+	Element& Element::RegisterComponent(Components::IComponent* const pComponent)
 	{
 		m_Components.insert(std::make_pair(pComponent->GetTag(), pComponent->Initialize(m_Identifier)));
 		return *this;
 	}
-	void Element::UnregisterComponent(Components::IComponent* pComponent)
+	void Element::UnregisterComponent(Components::IComponent* const pComponent)
 	{
 		for (auto iter = m_Components.begin(); iter != m_Components.end(); iter++)
 		{
+			if (iter->second != pComponent)
+				continue;
+
 			// Release component
 			iter->second->Release();
 			m_Components.erase(iter);
@@ -52,7 +55,9 @@ namespace GP2D::GUI
 	}
 	Components::IComponent* Element::GetComponent(ComponentTags tag)
 	{
-		return m_Components[tag];
+		if (!m_Components.contains(tag))
+			return nullptr;
+		return m_Components.at(tag);
 	}
 	Element& Element::SetTransform(Coordinate positionCoordinate, Coordinate scaleCoordinate)
 	{
@@ -60,9 +65,6 @@ namespace GP2D::GUI
 		m_Transform.Scale = scaleCoordinate;
 
 		UpdateTransform();
-
-		// Fire events for THIS ROOT element
-		TransformEventHandler.Invoke(m_Identifier);
 	
 		// Iterate
 		std::pair<Math::Float2, Math::Float2> conversionPair;

@@ -9,6 +9,7 @@ namespace GP2D::Pipeline
 	class GP2D_API ShadersContainer
 	{
 	public:
+		// TODO: Use a map and access by name
 		typedef std::vector<Shader::BaseShaderType*> SHADERS_CONTAINER;
 
 		ShadersContainer();

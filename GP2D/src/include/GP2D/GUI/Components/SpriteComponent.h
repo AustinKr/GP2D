@@ -8,6 +8,7 @@ namespace GP2D::GUI::Components
 	{
 	public:
 		Pipeline::Mesh::Mesh* p_Mesh;
+		const char* m_TextureName; // TODO: Rename
 
 		// Creates mesh
 		virtual IComponent* Initialize(const Pipeline::GP2D_UID elementUID) override;
@@ -18,7 +19,6 @@ namespace GP2D::GUI::Components
 		// Given the name of a registered texture, and the id of the shader for the mesh to use
 		SpriteComponent(const char* textureName, unsigned int renderLayerID, unsigned int shaderID);
 	private:
-		const char* const m_TextureName;
 		const unsigned int m_RenderLayerID;
 		const unsigned int m_ShaderID;
 

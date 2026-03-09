@@ -37,7 +37,7 @@ namespace GP2D::GUI
 		bool ShouldAffectKeyState;
 
 		// Generates an element with an identifier
-		Element(Pipeline::GP2D_UID parentUID = NULL, bool shouldAffectKeyState = true);
+		Element(bool shouldAffectKeyState = true);
 
 		// Returns a copy of the identifier
 		Pipeline::GP2D_UID GetIdentifier();
@@ -45,8 +45,8 @@ namespace GP2D::GUI
 		void Release();
 
 		// Registers and initializes the component
-		Element& RegisterComponent(Components::IComponent* pComponent);
-		void UnregisterComponent(Components::IComponent* pComponent);
+		Element& RegisterComponent(Components::IComponent* const pComponent);
+		void UnregisterComponent(Components::IComponent* const pComponent);
 		
 		Components::IComponent* GetComponent(ComponentTags tag);
 		Element& SetTransform(Coordinate positionCoordinate, Coordinate scaleCoordinate);

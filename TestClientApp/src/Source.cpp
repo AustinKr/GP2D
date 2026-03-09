@@ -134,12 +134,16 @@ void CreateScene()
 	GP2D::Pipeline::GenericPipeline::s_Hierarchy.GetLayer(TESTPROJECT_RENDER_LAYER_BACKGROUND).RegisterMesh(pMesh);
 
 	// Create gui
-	GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(NULL, true))
-		.SetTransform({ {.5f,.6f} }, { {0.25f,0.25f } })
+	auto myParentUID = GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(true))
+		.SetTransform({ {.5f,.6f} }, { {0.5f,0.5f } })
+		.RegisterComponent(new GP2D::GUI::Components::SpriteComponent(nullptr, TESTPROJECT_RENDER_LAYER_GUI, TESTPROJECT_TEXTURE_SHADER))
+		.GetIdentifier();
+	auto myElement = GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(true), myParentUID)
+		.SetTransform({ {.1f,.1f} }, { {0.8f,0.8f } })
 		.RegisterComponent(new GP2D::GUI::Components::SpriteComponent(nullptr, TESTPROJECT_RENDER_LAYER_GUI, TESTPROJECT_TEXTURE_SHADER));
 
 	auto pButtonComp = new GP2D::GUI::Components::Button::ButtonComponent();
-	GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(NULL, true))
+	GP2D::GUI::Hierarchy::sp_ActiveInstance->RegisterElement(GP2D::GUI::Element(true))
 		.SetTransform({ {-500, -400}, false, GP2D::GUI::ALIGNMENT_RIGHT | GP2D::GUI::ALIGNMENT_TOP }, { {50, 50}, false })
 		.RegisterComponent(pButtonComp)
 		.RegisterComponent(new GP2D::GUI::Components::SpriteComponent(nullptr, TESTPROJECT_RENDER_LAYER_GUI, TESTPROJECT_TEXTURE_SHADER));
