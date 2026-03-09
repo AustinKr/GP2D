@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{c01228c6-66df-4506-8365-4d81f45e1def}</ProjectGuid>
+    <RootNamespace>GraphicsPipeline2D</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>GP2D</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+    <PublicIncludeDirectories>$(PublicIncludeDirectories)</PublicIncludeDirectories>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+    <PublicIncludeDirectories>$(PublicIncludeDirectories)</PublicIncludeDirectories>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PublicIncludeDirectories>$(PublicIncludeDirectories)</PublicIncludeDirectories>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PublicIncludeDirectories>$(PublicIncludeDirectories)</PublicIncludeDirectories>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>GP2D_EXPORTS;WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\InternalHeaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\GP2D\Build\libraries;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>GP2D_EXPORTS;WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\InternalHeaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\GP2D\Build\libraries;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>GP2D_EXPORTS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\InternalHeaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\GP2D\Build\libraries;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(SolutionDir)x64\Release\$(ProjectName).dll" "$(SolutionDir)Build\"
+copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libraries\"
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>GP2D_EXPORTS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\dev\C++ Projects\Tools\Downloaded\glew-2.2.0\include;C:\dev\C++ Projects\Tools\Downloaded\glfw-3.4.bin.WIN64\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\include;C:\dev\C++ Projects\Tools\GP2D\GP2D\src\InternalHeaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\dev\C++ Projects\Tools\GP2D\Build\libraries;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(SolutionDir)x64\Release\$(ProjectName).dll" "$(SolutionDir)Build\"
+copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libraries\"
+</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Sources\dllmain.cpp" />
+    <ClCompile Include="src\Sources\GUI\ButtonComponent.cpp" />
+    <ClCompile Include="src\Sources\GUI\Element.cpp" />
+    <ClCompile Include="src\Sources\GUI\Hierarchy.cpp" />
+    <ClCompile Include="src\Sources\GUI\SpriteComponent.cpp" />
+    <ClCompile Include="src\Sources\GUI\Transform.cpp" />
+    <ClCompile Include="src\Sources\Math\vector2.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\GenericPipeline.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\GeometryShader.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\Mesh.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\RenderHierarchy.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\ShaderPropertyManager.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\ShadersContainer.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\Texture.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\TexturesRegistry.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\Window.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\WindowEvents.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\include\GP2D\GUI\AlignmentFlags.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonComponent.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonEventData.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonEventDelegate.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonEventFlags.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonEventHandler.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\IComponent.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Components\SpriteComponent.h" />
+    <ClInclude Include="src\include\GP2D\GUI\ComponentTags.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Coordinate.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Element.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Hierarchy.h" />
+    <ClInclude Include="src\include\GP2D\GUI\Transform.h" />
+    <ClInclude Include="src\include\GP2D\Math\vector2.h" />
+    <ClInclude Include="src\include\GP2D\Math\Float3.h" />
+    <ClInclude Include="src\include\GP2D\Math\Float4.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Camera.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\CameraFlags.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\GenericPipeline.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\GraphicsEventHandler.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\GraphicsTypes.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\IPipeline.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Mesh\IMesh.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Mesh\Mesh.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\RenderHierarchy.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\RenderLayer.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\ShadersContainer.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Shader\BaseShaderType.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Shader\GeometryShader.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Shader\ShaderPropertyManager.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Shader\ShaderPropertyTypes.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Texture.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\TexturesRegistry.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Window\Window.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Window\WindowEvents.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Window\WindowProperties.h" />
+    <ClInclude Include="src\InternalHeaders\glFramework.h" />
+    <ClInclude Include="src\include\GP2D\IGraphicsEventHandler.h" />
+    <ClInclude Include="src\include\GP2D\dllClause.h" />
+    <ClInclude Include="src\Sources\glFramework.h" />
+    <ClInclude Include="src\include\GP2D\Math\Vertex2D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\Shaders\DefaultShader.shader" />
+    <None Include="src\Shaders\TextureShader.shader" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

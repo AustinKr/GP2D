@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="GP2D/GP2D.vcxproj" Id="c01228c6-66df-4506-8365-4d81f45e1def" />
+  <Project Path="TestClientApp/TestClientApp.vcxproj" Id="a5644970-5e56-4f5b-9a80-222a9b47f68d">
+    <BuildDependency Project="GP2D/GP2D.vcxproj" />
+  </Project>
+</Solution>
