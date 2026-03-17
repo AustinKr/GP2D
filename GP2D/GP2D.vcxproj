@@ -183,7 +183,7 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClCompile Include="src\Sources\Pipeline\WindowEvents.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\include\GP2D\GUI\AlignmentFlags.h" />
+    <ClInclude Include="src\include\GP2D\GUI\CoordinateFlags.h" />
     <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonComponent.h" />
     <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonEventData.h" />
     <ClInclude Include="src\include\GP2D\GUI\Components\Button\ButtonEventDelegate.h" />

@@ -41,6 +41,7 @@ namespace GP2D::Pipeline
 				m_NextID = id + 1;
 			return succeeded;
 		}
+		// TODO: This should return the UID
 		inline bool RegisterMesh(Mesh::IMesh* pMesh)
 		{
 			return m_Meshes.insert(std::make_pair(m_NextID++, pMesh)).second;

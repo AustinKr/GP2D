@@ -6,27 +6,28 @@ namespace GP2D::GUI
 {
 	void Transform::Update(std::optional<Transform> parent, Coordinate coordinate, bool usePosition)
 	{
+		Math::Int2 parentSize =
+			parent.has_value() ? parent.value().ScreenScale
+			: Pipeline::GenericPipeline::s_ActiveCamera.GetScreenSize();
+
 		if (coordinate.IsLocalSpace)
 		{
 			// Percentage of parent (0 to 1)
 
 			// Apply alignment
-			Math::Float2 aligned = coordinate.ApplyAligmentFlags({ 1,1 });
+			Math::Float2 aligned = coordinate.Apply((float)parentSize.Y / parentSize.X, { 1,1 });
 			// Set values
 			SetLocalToScreen(parent, aligned, usePosition);
 			return;
 		}
-		// Else, not percentage of parent, in pixels, (0 to frame buffer size)
+		// Else, not percentage of parent. In pixels (0 to frame buffer size)
 
-		Math::Int2 parentSize =
-			parent.has_value() ? parent.value().ScreenScale
-			: Pipeline::GenericPipeline::s_ActiveCamera.GetScreenSize();
 		Math::Int2 parentOrigin =
 			parent.has_value() ? (Math::Float2)parent.value().ScreenPosition // Use parent origin
 			: Math::Float2{};												 // Else use screen orign (0,0
 
 		// Apply alignment
-		Math::Float2 aligned = coordinate.ApplyAligmentFlags(parentSize);
+		Math::Float2 aligned = coordinate.Apply(0, parentSize);
 
 		SetScreenToLocal(parent, aligned + (usePosition ? parentOrigin : Math::Int2{}), usePosition);
 	}
