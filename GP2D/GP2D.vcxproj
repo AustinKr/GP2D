@@ -177,7 +177,7 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClCompile Include="src\Sources\Pipeline\RenderHierarchy.cpp" />
     <ClCompile Include="src\Sources\Pipeline\ShaderPropertyManager.cpp" />
     <ClCompile Include="src\Sources\Pipeline\ShadersContainer.cpp" />
-    <ClCompile Include="src\Sources\Pipeline\Texture\Texture.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\Texture\BitmapTexture.cpp" />
     <ClCompile Include="src\Sources\Pipeline\Texture\TexturesRegistry.cpp" />
     <ClCompile Include="src\Sources\Pipeline\Window.cpp" />
     <ClCompile Include="src\Sources\Pipeline\WindowEvents.cpp" />
@@ -214,7 +214,7 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClInclude Include="src\include\GP2D\Pipeline\Shader\BaseShaderType.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Shader\GeometryShader.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Shader\ShaderPropertyManager.h" />
-    <ClInclude Include="src\include\GP2D\Pipeline\Texture\Texture.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Texture\BitmapTexture.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Texture\TexturesRegistry.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Window\Window.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Window\WindowEvents.h" />

@@ -9,7 +9,7 @@
 
 namespace GP2D::Pipeline::Texture
 {
-	struct GP2D_API Texture
+	struct GP2D_API BitmapTexture
 	{
 #pragma pack(push, 1)
 		struct BMPFileHeader
@@ -45,12 +45,12 @@ namespace GP2D::Pipeline::Texture
 		BMPExtraBitMasks BitmapExtraBitMasks;
 
 		// Creates null texture
-		inline Texture() : p_Colors(nullptr), ColorsSize(0), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
+		inline BitmapTexture() : p_Colors(nullptr), ColorsSize(0), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
 		{
 			/*nothing*/
 		}
 		// Holds texture information
-		inline Texture(unsigned char* pData, int byteCount) : p_Colors(pData), ColorsSize(byteCount), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
+		inline BitmapTexture(unsigned char* pData, int byteCount) : p_Colors(pData), ColorsSize(byteCount), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
 		{
 			/*nothing*/
 		}
@@ -58,7 +58,7 @@ namespace GP2D::Pipeline::Texture
 		void Release();
 
 		// only reads 24 or 32 bpp rgb or rgba bitmaps
-		static Texture LoadBMPTextureFromFile(const char* fullFilePath);
+		static BitmapTexture LoadBMPTextureFromFile(const char* fullFilePath);
 		
 		/// <summary>
 		/// 

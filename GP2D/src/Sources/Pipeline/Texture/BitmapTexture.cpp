@@ -1,13 +1,13 @@
-#include "GP2D/Pipeline/Texture/Texture.h"
+#include "GP2D/Pipeline/Texture/BitmapTexture.h"
 #include "GP2D/Pipeline/IPipeline.h"
 #include <string>
 
 namespace GP2D::Pipeline::Texture
 {
-	bool Texture::ms_IsInitialized = false;
-	std::ifstream Texture::s_InputStream;
+	bool BitmapTexture::ms_IsInitialized = false;
+	std::ifstream BitmapTexture::s_InputStream;
 
-	void Texture::Release()
+	void BitmapTexture::Release()
 	{
 		if (p_Colors == nullptr || ColorsSize == 0)
 			return;
@@ -17,9 +17,9 @@ namespace GP2D::Pipeline::Texture
 		ColorsSize = 0;
 	}
 
-	Texture Texture::LoadBMPTextureFromFile(const char* fullFilePath)
+	BitmapTexture BitmapTexture::LoadBMPTextureFromFile(const char* fullFilePath)
 	{
-		Texture texture = {};
+		BitmapTexture texture = {};
 		texture.BitmapExtraBitMasks =
 		{
 			0x000000ff,
@@ -93,7 +93,7 @@ namespace GP2D::Pipeline::Texture
 		return texture;
 	}
 
-	int Texture::LoadFile(char** ppOut, long* pSizeOut, const char* fullFilePath,
+	int BitmapTexture::LoadFile(char** ppOut, long* pSizeOut, const char* fullFilePath,
 		bool print, long printOff, long printEnd)
 	{
 		// Initialize

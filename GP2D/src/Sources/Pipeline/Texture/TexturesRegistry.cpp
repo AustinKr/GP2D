@@ -3,7 +3,7 @@
 
 namespace GP2D::Pipeline::Texture
 {
-	bool TexturesRegistry::RegisterTexture(const char* name, Texture&& rrTexture)
+	bool TexturesRegistry::RegisterTexture(const char* name, BitmapTexture&& rrTexture)
 	{
 		// Create texture buffer
 		UINT textureBufferName;
@@ -50,7 +50,7 @@ namespace GP2D::Pipeline::Texture
 		return false;
 	}
 
-	std::pair<UINT, Texture>& TexturesRegistry::GetTexture(const char* name)
+	std::pair<UINT, BitmapTexture>& TexturesRegistry::GetTexture(const char* name)
 	{
 		return m_TexturesRegistry.at(name);
 	}
