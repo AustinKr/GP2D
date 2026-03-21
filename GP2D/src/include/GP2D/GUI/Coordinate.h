@@ -27,8 +27,6 @@ namespace GP2D::GUI
 		// ratio: height / width used to scale the coordinate
 		inline Math::Float2 Apply(float ratio, Math::Float2 bounds) const
 		{
-			// TODO: use switch statement
-
 			Math::Float2 offset = Offset;
 
 			// try apply aspect ratio

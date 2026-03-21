@@ -3,8 +3,6 @@
 
 namespace GP2D::Math
 {
-	// TODO: Could move other operators in vector2.h to .cpp
-
 	struct GP2D_API Float2;
 	struct GP2D_API Int2;
 
@@ -15,69 +13,21 @@ namespace GP2D::Math
 
 		operator Int2() const;
 
-		inline const Float2&& operator *(const Float2 v) const
-		{
-			return Float2(X * v.X, Y * v.Y);
-		}
-		inline const Float2&& operator *(const float v) const
-		{
-			return Float2(X * v, Y * v);
-		}
-		inline const Float2&& operator /(const Float2 v) const
-		{
-			return Float2(X / v.X, Y / v.Y);
-		}
-		inline const Float2&& operator /(const float v) const
-		{
-			return Float2(X / v, Y / v);
-		}
+		const Float2&& operator *(const Float2 v) const;
+		const Float2&& operator *(const float v) const;
+		const Float2&& operator /(const Float2 v) const;
+		const Float2&& operator /(const float v) const;
 
-		inline const Float2&& operator -(const Float2 v) const
-		{
-			return Float2(X - v.X, Y - v.Y);
-		}
-		inline const Float2&& operator +(const Float2 v) const
-		{
-			return Float2(X + v.X, Y + v.Y);
-		}
+		const Float2&& operator -(const Float2 v) const;
+		const Float2&& operator +(const Float2 v) const;
 
-		inline const Float2& operator *=(const Float2& v)
-		{
-			X *= v.X;
-			Y *= v.Y;
-			return *this;
-		}
-		inline const Float2& operator /=(const Float2& v)
-		{
-			X /= v.X;
-			Y /= v.Y;
-			return *this;
-		}
-		inline const Float2& operator -=(const Float2& v)
-		{
-			X -= v.X;
-			Y -= v.Y;
-			return *this;
-		}
-		inline const Float2& operator +=(const Float2& v)
-		{
-			X += v.X;
-			Y += v.Y;
-			return *this;
-		}
+		const Float2& operator *=(const Float2& v);
+		const Float2& operator /=(const Float2& v);
+		const Float2& operator -=(const Float2& v);
+		const Float2& operator +=(const Float2& v);
 
-		inline const Float2& operator *=(const float& v)
-		{
-			X *= v;
-			Y *= v;
-			return *this;
-		}
-		inline const Float2& operator /=(const float& v)
-		{
-			X /= v;
-			Y /= v;
-			return *this;
-		}
+		const Float2& operator *=(const float& v);
+		const Float2& operator /=(const float& v);
 	};
 
 	struct GP2D_API Int2
@@ -87,56 +37,18 @@ namespace GP2D::Math
 
 		operator Float2() const;
 
-		inline const Int2&& operator *(const Int2 v) const
-		{
-			return Int2(X * v.X, Y * v.Y);
-		}
-		inline const Int2&& operator *(const int v) const
-		{
-			return Int2(X * v, Y * v);
-		}
-		inline const Int2&& operator /(const Int2 v) const
-		{
-			return Int2(X / v.X, Y / v.Y);
-		}
-		inline const Int2&& operator /(const int v) const
-		{
-			return Int2(X / v, Y / v);
-		}
+		const Int2&& operator *(const Int2 v) const;
+		const Int2&& operator *(const int v) const;
+		const Int2&& operator /(const Int2 v) const;
+		const Int2&& operator /(const int v) const;
 
-		inline const Int2&& operator -(const Int2 v) const
-		{
-			return Int2(X - v.X, Y - v.Y);
-		}
-		inline const Int2&& operator +(const Int2 v) const
-		{
-			return Int2(X + v.X, Y + v.Y);
-		}
+		const Int2&& operator -(const Int2 v) const;
+		const Int2&& operator +(const Int2 v) const;
 
-		inline const Int2& operator *=(const Int2& v)
-		{
-			X *= v.X;
-			Y *= v.Y;
-			return *this;
-		}
-		inline const Int2& operator /=(const Int2& v)
-		{
-			X /= v.X;
-			Y /= v.Y;
-			return *this;
-		}
-		inline const Int2& operator -=(const Int2& v)
-		{
-			X -= v.X;
-			Y -= v.Y;
-			return *this;
-		}
-		inline const Int2& operator +=(const Int2& v)
-		{
-			X += v.X;
-			Y += v.Y;
-			return *this;
-		}
+		const Int2& operator *=(const Int2& v);
+		const Int2& operator /=(const Int2& v);
+		const Int2& operator -=(const Int2& v);
+		const Int2& operator +=(const Int2& v);
 	};
 
 

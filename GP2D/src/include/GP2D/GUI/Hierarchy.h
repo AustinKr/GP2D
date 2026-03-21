@@ -34,15 +34,14 @@ namespace GP2D::GUI
 
 		// Erases the children of the element
 		// the id of a root element to iterate down and erase
-		// TODO: cannot be null(with the current design)
 		void EraseChildren(const GP2D_UID elementID);
 
 		// Used when the screen resizes
 		void UpdateAllTransforms();
 
 		// TODO: Uses slow algorithim for gui collision detection
-		// TODO: Could create a function for mouse inputs that goes through the GUISystem so that mouse clicks don't register over gui
-	// used to check a key state, but will always return false if: the element is active, and the mouse is over an active gui element with the member ShouldAffectKeyState == true
+		// Used to check a key state that is blocked by GUI.
+		// Will always return false if the element is active and the mouse is over an active gui element(with the member ShouldAffectKeyState == true)
 		bool GetKeyState(int glfwKey);
 
 		// Used to iterate through all elements from in random order (slightly more efficient than IterateElementChildren)
@@ -52,7 +51,6 @@ namespace GP2D::GUI
 		void IterateElementChildren(std::optional<Element> rootElement, std::function<bool(Element&)> func);
 
 	private:
-		// TODO: this originally contained all elements(they were pointers but now references) and the code must be updated
 		// Contains all elements that have parents
 		COLLECTION m_ParentedElements;
 		// Root elements or elements that have no parent element

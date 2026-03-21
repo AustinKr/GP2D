@@ -1,5 +1,4 @@
 #pragma once
-#include "GP2D/GraphicsTypes.h"
 #include "GP2D/GUI/Coordinate.h"
 #include "GP2D/Math/vector2.h"
 #include <optional>
@@ -7,10 +6,9 @@
 
 namespace GP2D::GUI
 {
+	// Stores the original coordinates to determine whether to update based on local or screen
 	struct GP2D_API Transform
 	{
-		// TODO: This or element should probably store the original coordinates and use its member to determine whether to update based on local or screen
-
 		// Used to derive: local and screen, position 
 		Coordinate Position;
 		// Used to derive: local and screen, scale

@@ -11,4 +11,122 @@ namespace GP2D::Math
 	{
 		return Float2(X, Y);
 	}
+
+	// Float2
+	const Float2&& Float2::operator *(const Float2 v) const
+	{
+		return Float2(X * v.X, Y * v.Y);
+	}
+	const Float2&& Float2::operator *(const float v) const
+	{
+		return Float2(X * v, Y * v);
+	}
+	const Float2&& Float2::operator /(const Float2 v) const
+	{
+		return Float2(X / v.X, Y / v.Y);
+	}
+	const Float2&& Float2::operator /(const float v) const
+	{
+		return Float2(X / v, Y / v);
+	}
+
+	const Float2&& Float2::operator -(const Float2 v) const
+	{
+		return Float2(X - v.X, Y - v.Y);
+	}
+	const Float2&& Float2::operator +(const Float2 v) const
+	{
+		return Float2(X + v.X, Y + v.Y);
+	}
+
+	const Float2& Float2::operator *=(const Float2& v)
+	{
+		X *= v.X;
+		Y *= v.Y;
+		return *this;
+	}
+	const Float2& Float2::operator /=(const Float2& v)
+	{
+		X /= v.X;
+		Y /= v.Y;
+		return *this;
+	}
+	const Float2& Float2::operator -=(const Float2& v)
+	{
+		X -= v.X;
+		Y -= v.Y;
+		return *this;
+	}
+	const Float2& Float2::operator +=(const Float2& v)
+	{
+		X += v.X;
+		Y += v.Y;
+		return *this;
+	}
+
+	const Float2& Float2::operator *=(const float& v)
+	{
+		X *= v;
+		Y *= v;
+		return *this;
+	}
+	const Float2& Float2::operator /=(const float& v)
+	{
+		X /= v;
+		Y /= v;
+		return *this;
+	}
+
+
+	// Int2
+	const Int2&& Int2::operator *(const Int2 v) const
+	{
+		return Int2(X * v.X, Y * v.Y);
+	}
+	const Int2&& Int2::operator *(const int v) const
+	{
+		return Int2(X * v, Y * v);
+	}
+	const Int2&& Int2::operator /(const Int2 v) const
+	{
+		return Int2(X / v.X, Y / v.Y);
+	}
+	const Int2&& Int2::operator /(const int v) const
+	{
+		return Int2(X / v, Y / v);
+	}
+
+	const Int2&& Int2::operator -(const Int2 v) const
+	{
+		return Int2(X - v.X, Y - v.Y);
+	}
+	const Int2&& Int2::operator +(const Int2 v) const
+	{
+		return Int2(X + v.X, Y + v.Y);
+	}
+
+	const Int2& Int2::operator *=(const Int2& v)
+	{
+		X *= v.X;
+		Y *= v.Y;
+		return *this;
+	}
+	const Int2& Int2::operator /=(const Int2& v)
+	{
+		X /= v.X;
+		Y /= v.Y;
+		return *this;
+	}
+	const Int2& Int2::operator -=(const Int2& v)
+	{
+		X -= v.X;
+		Y -= v.Y;
+		return *this;
+	}
+	const Int2& Int2::operator +=(const Int2& v)
+	{
+		X += v.X;
+		Y += v.Y;
+		return *this;
+	}
 }

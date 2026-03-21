@@ -2,7 +2,6 @@
 /*
 Declares basic types
 */
-// TODO: Maybe move GraphicsTypes under GP2D directory and not Pipline
 
 // Fwd decl
 
