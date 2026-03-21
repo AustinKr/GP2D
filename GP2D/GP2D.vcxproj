@@ -207,13 +207,13 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClInclude Include="src\include\GP2D\Pipeline\IPipeline.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Mesh\IMesh.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Mesh\Mesh.h" />
+    <ClInclude Include="src\include\GP2D\Pipeline\Mesh\MeshShaderGroup.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\RenderHierarchy.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\RenderLayer.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\ShadersContainer.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Shader\BaseShaderType.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Shader\GeometryShader.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Shader\ShaderPropertyManager.h" />
-    <ClInclude Include="src\include\GP2D\Pipeline\Shader\ShaderPropertyTypes.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Texture.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\TexturesRegistry.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Window\Window.h" />

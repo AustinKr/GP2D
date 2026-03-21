@@ -1,5 +1,6 @@
 #pragma once
 #include "GP2D/Pipeline/Shader/ShaderPropertyManager.h"
+#include "GP2D/Pipeline/Window/Window.h"
 #include "GP2D/Pipeline/GenericPipeline.h"
 
 #include "glFramework.h"
@@ -15,16 +16,6 @@ namespace GP2D::Pipeline::Shader
 	void ShaderPropertyManager::SetProgram(const UINT program)
 	{
 		m_Program = program;
-	}
-
-	bool ShaderPropertyManager::TrySetUniform(const char* name, std::function<void(INT)> func)
-	{
-		INT loc = glGetUniformLocation(m_Program, name);
-		if (loc == -1)
-			return false;
-
-		func(loc);
-		return true;
 	}
 
 	bool ShaderPropertyManager::TrySetTexture(const char* textureName, const char* propertyName)
@@ -46,21 +37,22 @@ namespace GP2D::Pipeline::Shader
 		uint32_t maskA = rPair.second.BitmapExtraBitMasks.alpha_mask;
 
 		// Set uniforms corresponding to masks
-		TrySetUniform(std::string(propertyName).append("_RedMask").c_str(),
-			[&](INT loc) { glUniform4f(loc, maskR >> 16 & 0xff, maskR >> 8 & 0xff, maskR & 0xff, maskR >> 24 & 0xff); });
+		INT loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_RedMask").c_str());
+		glUniform4f(loc, maskR >> 16 & 0xff, maskR >> 8 & 0xff, maskR & 0xff, maskR >> 24 & 0xff);
 
-		TrySetUniform(std::string(propertyName).append("_GreenMask").c_str(),
-			[&](INT loc) { glUniform4f(loc, maskG >> 16 & 0xff, maskG >> 8 & 0xff, maskG & 0xff, maskG >> 24 & 0xff); });
+		loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_GreenMask").c_str());
+		glUniform4f(loc, maskG >> 16 & 0xff, maskG >> 8 & 0xff, maskG & 0xff, maskG >> 24 & 0xff);
 
-		TrySetUniform(std::string(propertyName).append("_BlueMask").c_str(),
-			[&](INT loc) { glUniform4f(loc, maskB >> 16 & 0xff, maskB >> 8 & 0xff, maskB & 0xff, maskB >> 24 & 0xff); });
+		loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_BlueMask").c_str());
+		glUniform4f(loc, maskB >> 16 & 0xff, maskB >> 8 & 0xff, maskB & 0xff, maskB >> 24 & 0xff);
 
-		TrySetUniform(std::string(propertyName).append("_AlphaMask").c_str(),
-			[&](INT loc) { glUniform4f(loc, maskA >> 16 & 0xff, maskA >> 8 & 0xff, maskA & 0xff, maskA >> 24 & 0xff); });
+		loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_AlphaMask").c_str());
+		glUniform4f(loc, maskA >> 16 & 0xff, maskA >> 8 & 0xff, maskA & 0xff, maskA >> 24 & 0xff);
 
 		// Set texture uniform to texture unit 0
-		TrySetUniform(propertyName, [](INT loc) { glUniform1i(loc, 0); });
-		
+		loc = glGetUniformLocation(m_Program, propertyName);
+		glUniform1i(loc, 0);
+
 		return true;
 	}
 

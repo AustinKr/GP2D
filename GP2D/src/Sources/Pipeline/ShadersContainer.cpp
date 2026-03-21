@@ -90,7 +90,8 @@ namespace GP2D::Pipeline
 	{
 		double time = glfwGetTime();
 
-		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](INT loc) {glUniform2f(loc, time, 0); });
+		INT loc = glGetUniformLocation(pShader->GetProgram(), "builtin_Time");
+		glUniform2f(loc, time, 0);
 
 		glGetError(); // Clear any errors
 	}

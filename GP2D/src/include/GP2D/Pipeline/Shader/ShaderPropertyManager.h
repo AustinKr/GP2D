@@ -9,6 +9,7 @@ namespace GP2D::Pipeline::Shader
 	// Note: currently doesn't store any properties- only has helper functions to set them in the shader code
 	// Note: Does NOT store UNIFORMS because it isn't needed
 	// Note: Textures are stored statically(accessed through GenericPipeline class) for efficiency
+	// TODO: In the future, this could store default values for properties
 	struct GP2D_API ShaderPropertyManager
 	{
 	private:
@@ -18,10 +19,6 @@ namespace GP2D::Pipeline::Shader
 		ShaderPropertyManager();
 
 		void SetProgram(const UINT program);
-
-		// TODO: Maybe just make this method safely get and return the location or remove entirely
-		// Calls the func and provides the location of the uniform with the given name
-		bool TrySetUniform(const char* name, std::function<void(INT)> func);
 
 		// Sets the texture and the bit field mask uniforms: [propertyName]_["Red,Green,Blue,Alpha"]Mask
 		bool TrySetTexture(const char* textureName, const char* propertyName);
