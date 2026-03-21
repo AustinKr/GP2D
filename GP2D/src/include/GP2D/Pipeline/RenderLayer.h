@@ -34,17 +34,12 @@ namespace GP2D::Pipeline
 		inline std::map<GP2D_UID, Mesh::IMesh*>::iterator begin() { return m_Meshes.begin(); }
 		inline std::map<GP2D_UID, Mesh::IMesh*>::iterator end() { return m_Meshes.end(); }
 
-		inline bool RegisterMesh(Mesh::IMesh* pMesh, GP2D_UID id)
+		inline GP2D_UID RegisterMesh(Mesh::IMesh* pMesh)
 		{
-			bool succeeded = m_Meshes.insert(std::make_pair(id, pMesh)).second;
-			if (succeeded)
-				m_NextID = id + 1;
-			return succeeded;
-		}
-		// TODO: This should return the UID
-		inline bool RegisterMesh(Mesh::IMesh* pMesh)
-		{
-			return m_Meshes.insert(std::make_pair(m_NextID++, pMesh)).second;
+			if (!m_Meshes.insert(std::make_pair(m_NextID, pMesh)).second)
+				return GP2D_NULL_UID;
+
+			return m_NextID++;
 		}
 
 		inline bool UnregisterMesh(GP2D_UID identifier)
