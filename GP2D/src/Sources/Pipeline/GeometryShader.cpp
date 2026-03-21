@@ -9,7 +9,7 @@ namespace GP2D::Pipeline::Shader
 	bool GeometryShader::ParseCode(std::string code, std::string* pVertCode, std::string* pFragCode)
 	{
 		size_t startIndex = code.find("#VERTEX") + 8; // 8 characters in tag
-		size_t endIndex= code.find("#ENDVERTEX");
+		size_t endIndex = code.find("#ENDVERTEX");
 		if (startIndex == std::string::npos || endIndex == std::string::npos)
 			return false;
 		*pVertCode = code.substr(startIndex, endIndex - startIndex);
@@ -29,10 +29,10 @@ namespace GP2D::Pipeline::Shader
 		PropertyManager = {};
 
 		// Load shaders' code
-		
+
 		const char* shaderCode = nullptr;
 		ShadersContainer::LoadShaderCodeFromFile(fullFilePath, &shaderCode);
-		
+
 		if (!ParseCode(shaderCode, &m_VertexShaderCode, &m_FragmentShaderCode))
 		{
 			fprintf(stderr, std::string("Failed to parse shader code!\n").append(GetName()).c_str());
@@ -51,7 +51,7 @@ namespace GP2D::Pipeline::Shader
 		int count)
 	{
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
-		
+
 		// Set gl buffer data
 		glBindBuffer(GL_ARRAY_BUFFER, vertexBufferName);
 		glBufferData(GL_ARRAY_BUFFER, count * sizeof(Math::Vertex2D), pVertexBuffer, GL_STATIC_DRAW);
@@ -72,7 +72,7 @@ namespace GP2D::Pipeline::Shader
 		const char* fragmentShaderCodeChar = m_FragmentShaderCode.c_str();
 		// Compile
 		returnCodeA = ((GenericPipeline*)pPipeline)->s_Shaders.CompileShaderFromCode(&mp_VertexShader, GL_VERTEX_SHADER, vertexShaderCodeChar);
-		returnCodeB = ((GenericPipeline*)pPipeline)->s_Shaders.CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER,fragmentShaderCodeChar);
+		returnCodeB = ((GenericPipeline*)pPipeline)->s_Shaders.CompileShaderFromCode(&mp_FragmentShader, GL_FRAGMENT_SHADER, fragmentShaderCodeChar);
 
 		// Create the program
 		mp_Program = glCreateProgram();
@@ -89,8 +89,8 @@ namespace GP2D::Pipeline::Shader
 
 		// Create properties manager
 		PropertyManager.SetProgram(mp_Program);
-		
-		Window::Window::TryPrintGlError(); // TODO: This may be redundant due to the window error callback
+
+		Window::Window::TryPrintGlError();
 
 		// Check for link error
 		INT param;
@@ -111,14 +111,14 @@ namespace GP2D::Pipeline::Shader
 
 		delete(this);
 	}
-	
+
 	UINT GeometryShader::GetProgram()
 	{
 		return mp_Program;
 	}
 
-	std::string GeometryShader::GetName()
+	const char* GeometryShader::GetName()
 	{
-		return "Shader:"+ m_Name;
+		return m_Name;
 	}
 }

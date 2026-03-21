@@ -2,15 +2,16 @@
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
 #include "GP2D/Pipeline/Shader/BaseShaderType.h"
-#include <vector>
+#include <unordered_map>
 
 namespace GP2D::Pipeline
 {
 	class GP2D_API ShadersContainer
 	{
+		typedef std::unordered_map<const char*, Shader::BaseShaderType*> SHADERS_CONTAINER;
+	private:
+		SHADERS_CONTAINER m_ShaderObjects;
 	public:
-		// TODO: Use a map and access by name
-		typedef std::vector<Shader::BaseShaderType*> SHADERS_CONTAINER;
 
 		ShadersContainer();
 		void Release();
@@ -18,21 +19,22 @@ namespace GP2D::Pipeline
 		SHADERS_CONTAINER::iterator GetBegin();
 		SHADERS_CONTAINER::iterator GetEnd();
 
-		// Use this to add shaders that need to be compiled
+		// Use this to add shaders that need to be compiled.
+		// Registers with the shader name.
 		void RegisterShader(Shader::BaseShaderType* pShader);
-		
+
 		// Used to compile shaders
 		int CompileShaderFromCode(UINT* ppShader, GP2D_ENUM shaderType, const char* pShaderCode);
-		
+
 		// Loads the data in a file and iterprets it as text
 		static void LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode);
 
 		template<typename TYPE>
-		inline TYPE* TryGetShader(int id)
+		inline TYPE* TryGetShader(const char* name)
 		{
-			if (id >= m_ShaderObjects.size())
+			if (!m_ShaderObjects.contains(name))
 				return nullptr;
-			Shader::BaseShaderType* pShader = m_ShaderObjects[id];
+			Shader::BaseShaderType* pShader = m_ShaderObjects.at(name);
 			return (TYPE*)pShader;
 		}
 
@@ -45,7 +47,7 @@ namespace GP2D::Pipeline
 			GP2D_ENUM type,
 			GP2D_SIZEI stride,
 			const void* pAttribute);
-		
+
 		static inline unsigned int RGBA_To_UINT(int r, int g, int b, int a)
 		{
 			// Each channel is 8 bits.
@@ -53,7 +55,5 @@ namespace GP2D::Pipeline
 				+ (a & 0xff);
 		}
 
-	private:
-		SHADERS_CONTAINER m_ShaderObjects;
 	};
 }

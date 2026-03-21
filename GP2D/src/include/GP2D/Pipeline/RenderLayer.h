@@ -2,7 +2,6 @@
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
 #include "GP2D/Pipeline/Mesh/IMesh.h"
-#include <string>
 #include <map>
 
 namespace GP2D::Pipeline
@@ -15,10 +14,10 @@ namespace GP2D::Pipeline
 		std::map<GP2D_UID, Mesh::IMesh*> m_Meshes;
 		GP2D_UID m_NextID;
 	public:
-		std::string Name;
+		const char* Name;
 
-		inline RenderLayer() : m_NextID{}, Name({}), m_Meshes({}) {}
-		inline RenderLayer(std::string name) : m_NextID{}, Name(name), m_Meshes({}) {}
+		inline RenderLayer() : m_NextID{}, Name(""), m_Meshes({}) {}
+		inline RenderLayer(const char* name) : m_NextID{}, Name(name), m_Meshes({}) {}
 
 		inline int MeshesCount()
 		{
@@ -33,6 +32,14 @@ namespace GP2D::Pipeline
 		}
 		inline std::map<GP2D_UID, Mesh::IMesh*>::iterator begin() { return m_Meshes.begin(); }
 		inline std::map<GP2D_UID, Mesh::IMesh*>::iterator end() { return m_Meshes.end(); }
+
+		inline bool RegisterMesh(Mesh::IMesh* pMesh, GP2D_UID id)
+		{
+			bool succeeded = m_Meshes.insert(std::make_pair(id, pMesh)).second;
+			if (succeeded)
+				m_NextID = id + 1;
+			return succeeded;
+		}
 
 		inline GP2D_UID RegisterMesh(Mesh::IMesh* pMesh)
 		{

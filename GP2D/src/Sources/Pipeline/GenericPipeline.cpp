@@ -18,15 +18,15 @@ namespace GP2D::Pipeline
 	ShadersContainer GenericPipeline::s_Shaders = {};
 	TexturesRegistry GenericPipeline::s_Textures = {};
 	Camera GenericPipeline::s_ActiveCamera = {};
-	
+
 	int GenericPipeline::CompileShaders()
 	{
 		int failedCount = IPipeline::GP_SUCCESS;
 		for (auto iter = s_Shaders.GetBegin(); iter != s_Shaders.GetEnd(); iter++)
 		{
-			if ((*iter)->Compile(this) == IPipeline::GP_SUCCESS)
+			if (iter->second->Compile(this) == IPipeline::GP_SUCCESS)
 				continue;
-			fprintf(stderr, ("-error failed to compile shader object: " + (*iter)->GetName() + "\n").c_str());
+			fprintf(stderr, ("-error failed to compile shader object: " + std::string(iter->first) + "\n").c_str());
 			failedCount++;
 		}
 		return failedCount;
@@ -54,7 +54,7 @@ namespace GP2D::Pipeline
 		int width, height;
 		glfwGetFramebufferSize(Window::Window::sp_Window, &width, &height);
 		s_ActiveCamera.Resize(width, height);
-		Window::WindowEvents::s_ScreenResizeEventHandler.Subscribe([](Window::WindowEvents::SCREEN_RESIZE_ARGS args) 
+		Window::WindowEvents::s_ScreenResizeEventHandler.Subscribe([](Window::WindowEvents::SCREEN_RESIZE_ARGS args)
 		{
 			s_ActiveCamera.Resize(args.first, args.second);
 		});

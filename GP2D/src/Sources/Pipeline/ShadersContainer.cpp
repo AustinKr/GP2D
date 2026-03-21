@@ -10,9 +10,9 @@ namespace GP2D::Pipeline
 	void ShadersContainer::Release()
 	{
 		// Release shaders
-		for (Shader::BaseShaderType* pShaderObject : m_ShaderObjects) // Loops through all shader objects
+		for (auto& pair : m_ShaderObjects) // Loops through all shader objects
 		{
-			pShaderObject->Release(); // Delete memory and Detach from program
+			pair.second->Release(); // Delete memory and Detach from program
 		}
 		m_ShaderObjects.clear();
 	}
@@ -28,7 +28,7 @@ namespace GP2D::Pipeline
 
 	void ShadersContainer::RegisterShader(Shader::BaseShaderType* pShader)
 	{
-		m_ShaderObjects.push_back(pShader);
+		m_ShaderObjects.insert(std::make_pair(pShader->GetName(), pShader));
 	}
 	int ShadersContainer::CompileShaderFromCode(UINT* ppShader, GP2D_ENUM shaderType, const char* pShaderCode)
 	{
@@ -89,7 +89,7 @@ namespace GP2D::Pipeline
 	void ShadersContainer::TryUpdateBuiltinUniformProperties(Shader::BaseShaderType* pShader)
 	{
 		double time = glfwGetTime();
-		
+
 		pShader->PropertyManager.TrySetUniform("builtin_Time", [&](INT loc) {glUniform2f(loc, time, 0); });
 
 		glGetError(); // Clear any errors

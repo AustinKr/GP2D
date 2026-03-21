@@ -16,7 +16,7 @@ namespace GP2D::Pipeline::Mesh
 			buffer[0].pos =
 				GP2D::Pipeline::Camera::ViewportToGL(
 					pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[0].pos * Scale + Origin));
-			buffer[1].pos = 
+			buffer[1].pos =
 				GP2D::Pipeline::Camera::ViewportToGL(
 					pPipeline2D->s_ActiveCamera.WorldToViewport(buffer[1].pos * Scale + Origin));
 			buffer[2].pos =
@@ -37,9 +37,9 @@ namespace GP2D::Pipeline::Mesh
 
 	Mesh::Mesh(bool useWorldCoordinates, void* pExtraData) :
 		Origin{},
-		Scale(1, 1), 
+		Scale(1, 1),
 		Vertices{},
-		Triangles{}, 
+		Triangles{},
 		Shaders{},
 		UseWorldCoordinates(useWorldCoordinates),
 		p_ExtraData(pExtraData)
@@ -57,19 +57,18 @@ namespace GP2D::Pipeline::Mesh
 			fprintf(stderr, "-error invalid mesh triangles\n");
 			return false;
 		}
-		if (Shaders.size() % 3 != 0)
-		{
-			fprintf(stderr, "-error invalid mesh shaders\n");
-			return false;
-		}
 
 		GenericPipeline* pPipeline2D = (GenericPipeline*)pPipeline;
-		Math::Vertex2D vertexBuffer[3] = {{}, {}, {}};
+		Math::Vertex2D vertexBuffer[3] = { {}, {}, {} };
 
-		for (int s = 0; s < Shaders.size() / 3; s++) // mesh.Shaders should be a multiple of 3
+		// Go through mesh shader groups
+		for (int shaderID = 0; shaderID < Shaders.size(); shaderID++)
 		{
-			int trianglesFirst = Shaders[s * 3], trianglesEnd = Shaders[s * 3 + 1], shader = Shaders[s * 3 + 2];
-			for (int triangle = trianglesFirst / 3; triangle < trianglesEnd / 3; triangle++) // Iterate through the triangles specified by the  Shaders  collection
+			// Information
+			int trianglesFirst = Shaders[shaderID].Head, trianglesEnd = Shaders[shaderID].End;
+			const char* shaderName = Shaders[shaderID].Shader;
+			// Iterate through the triangles specified by mesh shader groups
+			for (int triangle = trianglesFirst / 3; triangle < trianglesEnd / 3; triangle++)
 			{
 				// Set data into a continuous collection
 				// Apply scaling a transformation from world or screen to viewport to open gl coordinates where (-1, -1) is the bottom left corner of the screen and (1, 1) is the top right.
@@ -79,9 +78,9 @@ namespace GP2D::Pipeline::Mesh
 				vertexBuffer[1] = Vertices[Triangles[triangle * 3 + 1]];
 				vertexBuffer[2] = Vertices[Triangles[triangle * 3 + 2]];
 				TransformVertexCoordinates(pPipeline2D, vertexBuffer);
-				
+
 				// Get the shader
-				Shader::GeometryShader* pShader = pPipeline2D->s_Shaders.TryGetShader<Shader::GeometryShader>(shader);
+				Shader::GeometryShader* pShader = pPipeline2D->s_Shaders.TryGetShader<Shader::GeometryShader>(shaderName);
 				// Update vertex data
 				pShader->UpdateVertexData(pPipeline2D, vertexBufferName, pVertexArray, vertexBuffer, 3);
 				// Set the program

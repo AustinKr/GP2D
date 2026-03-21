@@ -1,6 +1,5 @@
 #pragma once
 #include "GP2D/Pipeline/Shader/ShaderPropertyManager.h"
-#include "GP2D/Pipeline/Window/Window.h"
 #include "GP2D/Pipeline/GenericPipeline.h"
 
 #include "glFramework.h"

@@ -7,7 +7,7 @@ namespace GP2D::GUI::Components
 	IComponent* SpriteComponent::Initialize(const GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
-		
+
 		// Mesh
 		p_Mesh = new Pipeline::Mesh::Mesh(false); // Use screen coords
 		p_Mesh->Origin = rElement.GetTransform().ScreenPosition;
@@ -24,17 +24,16 @@ namespace GP2D::GUI::Components
 			0, 1, 2,
 			2, 3, 0
 		};
-		// TODO: Use default texture shader 
 		p_Mesh->Shaders =
 		{
-			0, 6, m_ShaderID
+			{0, 6, m_ShaderName}
 		};
 		// Set extra data
-		p_Mesh->p_ExtraData = (void*)m_TextureName;
+		p_Mesh->p_ExtraData = (void*)TextureName;
 
 		// Register the mesh on the given layer
 		Pipeline::GenericPipeline::s_Hierarchy.GetLayer(m_RenderLayerID).RegisterMesh(p_Mesh);
-		
+
 		// Subscribe event
 		rElement.TransformEventHandler.Subscribe(OnTransform);
 
@@ -54,12 +53,13 @@ namespace GP2D::GUI::Components
 		return ComponentTags::COMPONENT_TAG_SPRITE;
 	}
 
-	SpriteComponent::SpriteComponent(const char* textureName, unsigned int renderLayerID, unsigned int shaderID) :
-		m_TextureName(textureName),
+	SpriteComponent::SpriteComponent(const char* textureName, const char* shaderName, unsigned int renderLayerID) :
+		TextureName(textureName),
 		m_RenderLayerID(renderLayerID),
-		m_ShaderID(shaderID),
+		m_ShaderName(shaderName),
 		p_Mesh(nullptr)
-	{/*nothing*/}
+	{/*nothing*/
+	}
 
 	void SpriteComponent::OnTransform(GP2D_UID elementUID)
 	{
