@@ -64,7 +64,7 @@ namespace GP2D::Pipeline
 		{
 			//TODO: Cameras will sort meshes based on distance
 
-			for (auto meshIter = iter->begin(); meshIter != iter->end(); meshIter++)
+			for (auto meshIter = iter->GetBegin(); meshIter != iter->GetEnd(); meshIter++)
 			{
 				if (meshIter->second->Render(this, sm_VertexBufferName, smp_VertexArray))
 					continue;

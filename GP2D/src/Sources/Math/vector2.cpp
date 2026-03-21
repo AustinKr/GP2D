@@ -12,6 +12,8 @@ namespace GP2D::Math
 		return Float2(X, Y);
 	}
 
+	// TODO: Apparently moving definitions from header to cpp causes a bug in another project
+	
 	// Float2
 	const Float2&& Float2::operator *(const Float2 v) const
 	{

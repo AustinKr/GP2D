@@ -16,60 +16,20 @@ namespace GP2D::Pipeline
 	public:
 		const char* Name;
 
-		inline RenderLayer() : m_NextID{}, Name(""), m_Meshes({}) {}
-		inline RenderLayer(const char* name) : m_NextID{}, Name(name), m_Meshes({}) {}
+		RenderLayer();
+		RenderLayer(const char* name);
 
-		inline int MeshesCount()
-		{
-			return m_Meshes.size();
-		}
+		int MeshesCount();
 
-		inline Mesh::IMesh* MeshAt(GP2D_UID identifier)
-		{
-			if (!m_Meshes.contains(identifier))
-				return nullptr;
-			return m_Meshes.at(identifier);
-		}
-		inline std::map<GP2D_UID, Mesh::IMesh*>::iterator begin() { return m_Meshes.begin(); }
-		inline std::map<GP2D_UID, Mesh::IMesh*>::iterator end() { return m_Meshes.end(); }
+		Mesh::IMesh* MeshAt(GP2D_UID identifier);
+		std::map<GP2D_UID, Mesh::IMesh*>::iterator GetBegin();
+		std::map<GP2D_UID, Mesh::IMesh*>::iterator GetEnd();
 
-		inline bool RegisterMesh(Mesh::IMesh* pMesh, GP2D_UID id)
-		{
-			bool succeeded = m_Meshes.insert(std::make_pair(id, pMesh)).second;
-			if (succeeded)
-				m_NextID = id + 1;
-			return succeeded;
-		}
+		bool RegisterMesh(Mesh::IMesh* pMesh, GP2D_UID id);
 
-		inline GP2D_UID RegisterMesh(Mesh::IMesh* pMesh)
-		{
-			if (!m_Meshes.insert(std::make_pair(m_NextID, pMesh)).second)
-				return GP2D_NULL_UID;
+		GP2D_UID RegisterMesh(Mesh::IMesh* pMesh);
 
-			return m_NextID++;
-		}
-
-		inline bool UnregisterMesh(GP2D_UID identifier)
-		{
-			if (!m_Meshes.contains(identifier))
-				return false;
-
-			m_Meshes[identifier]->Release();
-			m_Meshes.erase(identifier);
-			return true;
-		}
-		inline bool UnregisterMesh(Mesh::IMesh* pMesh)
-		{
-			for (auto& iter : m_Meshes)
-			{
-				if (iter.second != pMesh)
-					continue;
-
-				iter.second->Release();
-				m_Meshes.erase(iter.first);
-				return true;
-			}
-			return false;
-		}
+		bool UnregisterMesh(GP2D_UID identifier);
+		bool UnregisterMesh(Mesh::IMesh* pMesh);
 	};
 }

@@ -177,6 +177,7 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClCompile Include="src\Sources\Pipeline\GeometryShader.cpp" />
     <ClCompile Include="src\Sources\Pipeline\Mesh.cpp" />
     <ClCompile Include="src\Sources\Pipeline\RenderHierarchy.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\RenderLayer.cpp" />
     <ClCompile Include="src\Sources\Pipeline\ShaderPropertyManager.cpp" />
     <ClCompile Include="src\Sources\Pipeline\ShadersContainer.cpp" />
     <ClCompile Include="src\Sources\Pipeline\Texture\BitmapTexture.cpp" />

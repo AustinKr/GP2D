@@ -8,7 +8,7 @@ namespace GP2D::Pipeline
 		// Release all mesh data
 		for (auto iter = GetBegin(); iter != GetEnd(); iter++)
 		{
-			for (auto meshIter = iter->begin(); meshIter != iter->end(); meshIter++)
+			for (auto meshIter = iter->GetBegin(); meshIter != iter->GetEnd(); meshIter++)
 			{
 				meshIter->second->Release();
 			}
