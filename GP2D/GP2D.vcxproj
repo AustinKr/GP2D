@@ -166,11 +166,13 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
   <ItemGroup>
     <ClCompile Include="src\Sources\dllmain.cpp" />
     <ClCompile Include="src\Sources\GUI\ButtonComponent.cpp" />
+    <ClCompile Include="src\Sources\GUI\Coordinate.cpp" />
     <ClCompile Include="src\Sources\GUI\Element.cpp" />
     <ClCompile Include="src\Sources\GUI\Hierarchy.cpp" />
     <ClCompile Include="src\Sources\GUI\SpriteComponent.cpp" />
     <ClCompile Include="src\Sources\GUI\Transform.cpp" />
     <ClCompile Include="src\Sources\Math\vector2.cpp" />
+    <ClCompile Include="src\Sources\Pipeline\Camera.cpp" />
     <ClCompile Include="src\Sources\Pipeline\GenericPipeline.cpp" />
     <ClCompile Include="src\Sources\Pipeline\GeometryShader.cpp" />
     <ClCompile Include="src\Sources\Pipeline\Mesh.cpp" />

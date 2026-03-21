@@ -23,12 +23,7 @@ namespace GP2D::GUI
 		// The global(screen coordinate) scale of this element in pixels
 		Math::Int2 ScreenScale;
 
-		inline Transform(Coordinate position = {}, Coordinate scale = {}) :
-			Position(position), Scale(scale),
-			LocalPosition{}, LocalScale{}, ScreenPosition{}, ScreenScale{}
-		{
-			/*nothing*/
-		}
+		Transform(Coordinate position = {}, Coordinate scale = {});
 
 		// Updates this transform's position or scale members using the coordinate
 		void Update(std::optional<Transform> parent, Coordinate coordinate, bool usePosition);

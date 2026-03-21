@@ -1,9 +1,14 @@
 #include "GP2D/GUI/Transform.h"
-#include "GP2D/GUI/Hierarchy.h"
 #include "GP2D/Pipeline/GenericPipeline.h"
 
 namespace GP2D::GUI
 {
+	Transform::Transform(Coordinate position, Coordinate scale) :
+		Position(position), Scale(scale),
+		LocalPosition{}, LocalScale{}, ScreenPosition{}, ScreenScale{}
+	{
+		/*nothing*/
+	}
 	void Transform::Update(std::optional<Transform> parent, Coordinate coordinate, bool usePosition)
 	{
 		Math::Int2 parentSize =

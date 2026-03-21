@@ -2,12 +2,12 @@
 
 namespace GP2D::Math
 {
-	GP2D::Math::Float2::operator GP2D::Math::Int2() const
+	Float2::operator Int2() const
 	{
 		return Int2((int)X, (int)Y);
 	}
 
-	GP2D::Math::Int2::operator GP2D::Math::Float2() const
+	Int2::operator Float2() const
 	{
 		return Float2(X, Y);
 	}
