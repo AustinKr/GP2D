@@ -1,7 +1,7 @@
-#include "GP2D/Pipeline/TexturesRegistry.h"
+#include "GP2D/Pipeline/Texture/TexturesRegistry.h"
 #include "glFramework.h"
 
-namespace GP2D::Pipeline
+namespace GP2D::Pipeline::Texture
 {
 	bool TexturesRegistry::RegisterTexture(const char* name, Texture&& rrTexture)
 	{

@@ -3,7 +3,7 @@
 #include "GP2D/Pipeline/IPipeline.h"
 #include "GP2D/Pipeline/RenderHierarchy.h"
 #include "GP2D/Pipeline/ShadersContainer.h"
-#include "GP2D/Pipeline/TexturesRegistry.h"
+#include "GP2D/Pipeline/Texture/TexturesRegistry.h"
 #include "GP2D/Pipeline/Camera.h"
 #include "GP2D/GraphicsTypes.h"
 
@@ -35,7 +35,7 @@ namespace GP2D::Pipeline
 		// Stores and handles the shaders
 		static ShadersContainer s_Shaders;
 		// Stores all the textures
-		static TexturesRegistry s_Textures;
+		static Texture::TexturesRegistry s_Textures;
 
 		static Camera s_ActiveCamera;
 

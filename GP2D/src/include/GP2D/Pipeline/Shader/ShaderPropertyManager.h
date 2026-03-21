@@ -1,7 +1,6 @@
 #pragma once
 #include "GP2D/dllClause.h"
 #include "GP2D/GraphicsTypes.h"
-#include <functional>
 
 namespace GP2D::Pipeline::Shader
 {

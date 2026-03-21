@@ -5,8 +5,6 @@
 
 #include "glFramework.h"
 
-#include <fstream>
-
 namespace GP2D::Pipeline
 {
 	const int GenericPipeline::MAX_GL_ERRORS = 10;
@@ -16,7 +14,7 @@ namespace GP2D::Pipeline
 	GenericPipeline GenericPipeline::s_Instance = {};
 	RenderHierarchy GenericPipeline::s_Hierarchy = {};
 	ShadersContainer GenericPipeline::s_Shaders = {};
-	TexturesRegistry GenericPipeline::s_Textures = {};
+	Texture::TexturesRegistry GenericPipeline::s_Textures = {};
 	Camera GenericPipeline::s_ActiveCamera = {};
 
 	int GenericPipeline::CompileShaders()

@@ -6,9 +6,8 @@
 #include <Windows.h>
 
 #include <fstream>
-#include <minwindef.h>
 
-namespace GP2D::Pipeline
+namespace GP2D::Pipeline::Texture
 {
 	struct GP2D_API Texture
 	{

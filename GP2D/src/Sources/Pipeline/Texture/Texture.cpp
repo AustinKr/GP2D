@@ -1,8 +1,8 @@
-#include "GP2D/Pipeline/Texture.h"
+#include "GP2D/Pipeline/Texture/Texture.h"
 #include "GP2D/Pipeline/IPipeline.h"
 #include <string>
 
-namespace GP2D::Pipeline
+namespace GP2D::Pipeline::Texture
 {
 	bool Texture::ms_IsInitialized = false;
 	std::ifstream Texture::s_InputStream;

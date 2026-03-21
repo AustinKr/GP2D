@@ -1,9 +1,9 @@
 #pragma once
 #include "GP2D/GraphicsTypes.h"
-#include "GP2D/Pipeline/Texture.h"
+#include "GP2D/Pipeline/Texture/Texture.h"
 #include <unordered_map>
 
-namespace GP2D::Pipeline
+namespace GP2D::Pipeline::Texture
 {
 	// TODO: Could make a directory for Texture.h and this.h
 	struct GP2D_API TexturesRegistry

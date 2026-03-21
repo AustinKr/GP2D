@@ -23,7 +23,7 @@ namespace GP2D::Pipeline::Shader
 		// Try get texture
 		if (!GenericPipeline::s_Textures.ContainsTexture(textureName))
 			return false;
-		std::pair<UINT, Texture>& rPair = GenericPipeline::s_Textures.GetTexture(textureName);
+		std::pair<UINT, Texture::Texture>& rPair = GenericPipeline::s_Textures.GetTexture(textureName);
 		if (rPair.second.p_Colors = nullptr)
 			return false;
 
