@@ -9,7 +9,7 @@ namespace GP2D::Pipeline
 	class GP2D_API RenderHierarchy
 	{
 	public:
-		typedef std::vector<RenderLayer> LAYERS_CONTAINER; // TODO: Maybe create an ordered map with names as keys
+		typedef std::vector<RenderLayer> LAYERS_CONTAINER;
 
 		RenderHierarchy();
 		void Release();
@@ -20,6 +20,7 @@ namespace GP2D::Pipeline
 		void InsertLayer(unsigned int index, RenderLayer& rLayer);
 		void InsertLayer(unsigned int index, RenderLayer&& rLayer);
 		RenderLayer& GetLayer(unsigned int index);
+		int FindLayer(const char* name);
 		int GetLayersCount();
 	private:
 		LAYERS_CONTAINER m_Layers;

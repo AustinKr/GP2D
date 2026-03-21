@@ -37,6 +37,16 @@ namespace GP2D::Pipeline
 	{
 		return m_Layers.at(index);
 	}
+	int RenderHierarchy::FindLayer(const char* name)
+	{
+		for (int i = 0; i < m_Layers.size(); i++)
+		{
+			if (m_Layers.at(i).Name == name)
+				return i;
+		}
+
+		return -1;
+	}
 	int RenderHierarchy::GetLayersCount()
 	{
 		return m_Layers.size();
