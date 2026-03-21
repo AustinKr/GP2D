@@ -12,14 +12,14 @@ namespace GP2D::Math
 		float Y;
 
 		operator Int2() const;
+		
+		const Float2 operator *(const Float2 v) const;
+		const Float2 operator *(const float v) const;
+		const Float2 operator /(const Float2 v) const;
+		const Float2 operator /(const float v) const;
 
-		const Float2&& operator *(const Float2 v) const;
-		const Float2&& operator *(const float v) const;
-		const Float2&& operator /(const Float2 v) const;
-		const Float2&& operator /(const float v) const;
-
-		const Float2&& operator -(const Float2 v) const;
-		const Float2&& operator +(const Float2 v) const;
+		const Float2 operator -(const Float2 v) const;
+		const Float2 operator +(const Float2 v) const;
 
 		const Float2& operator *=(const Float2& v);
 		const Float2& operator /=(const Float2& v);
@@ -37,19 +37,17 @@ namespace GP2D::Math
 
 		operator Float2() const;
 
-		const Int2&& operator *(const Int2 v) const;
-		const Int2&& operator *(const int v) const;
-		const Int2&& operator /(const Int2 v) const;
-		const Int2&& operator /(const int v) const;
+		const Int2 operator *(const Int2 v) const;
+		const Int2 operator *(const int v) const;
+		const Int2 operator /(const Int2 v) const;
+		const Int2 operator /(const int v) const;
 
-		const Int2&& operator -(const Int2 v) const;
-		const Int2&& operator +(const Int2 v) const;
+		const Int2 operator -(const Int2 v) const;
+		const Int2 operator +(const Int2 v) const;
 
 		const Int2& operator *=(const Int2& v);
 		const Int2& operator /=(const Int2& v);
 		const Int2& operator -=(const Int2& v);
 		const Int2& operator +=(const Int2& v);
 	};
-
-
 }
