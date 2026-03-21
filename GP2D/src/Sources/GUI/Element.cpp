@@ -6,12 +6,12 @@
 namespace GP2D::GUI
 {
 	const int Element::MAX_PARENT_ELEMENTS = 99;
-	Pipeline::GP2D_UID Element::s_UIDNext = 1;
+	GP2D_UID Element::s_UIDNext = 1;
 
 	Element::Element(bool shouldAffectKeyState) :
 		m_Transform{},
 		m_Components{},
-		ParentUID(GP2D::Pipeline::GP2D_NULL_UID),
+		ParentUID(GP2D_NULL_UID),
 		Children{},
 		m_IsActive(true),
 		ShouldAffectKeyState(shouldAffectKeyState),
@@ -20,7 +20,7 @@ namespace GP2D::GUI
 	{
 	}
 	
-	Pipeline::GP2D_UID Element::GetIdentifier()
+	GP2D_UID Element::GetIdentifier()
 	{
 		return m_Identifier;
 	}
@@ -87,7 +87,7 @@ namespace GP2D::GUI
 	void Element::UpdateTransform()
 	{
 		m_Transform.Update(
-			ParentUID != Pipeline::GP2D_NULL_UID ? std::optional(Hierarchy::sp_ActiveInstance->GetElement(ParentUID).GetTransform())
+			ParentUID != GP2D_NULL_UID ? std::optional(Hierarchy::sp_ActiveInstance->GetElement(ParentUID).GetTransform())
 			: std::nullopt);
 
 		// Fire events for THIS ROOT element
@@ -106,7 +106,7 @@ namespace GP2D::GUI
 		}
 
 		// Set all descendents
-		std::vector<Pipeline::GP2D_UID> elements = Children;
+		std::vector<GP2D_UID> elements = Children;
 		for (int i = 0; i < elements.size(); i++)
 		{
 			// Get element

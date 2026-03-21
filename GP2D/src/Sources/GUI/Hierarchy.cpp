@@ -21,7 +21,7 @@ namespace GP2D::GUI
 	}
 	void Hierarchy::Release()
 	{
-		EraseChildren(Pipeline::GP2D_NULL_UID);
+		EraseChildren(GP2D_NULL_UID);
 
 		if (sp_ActiveInstance == this)
 			sp_ActiveInstance = nullptr;
@@ -40,20 +40,20 @@ namespace GP2D::GUI
 		*pOutEnd = m_UnparentedElements.end();
 	}
 
-	Element& Hierarchy::RegisterElement(Element&& rrElement, Pipeline::GP2D_UID parentUID)
+	Element& Hierarchy::RegisterElement(Element&& rrElement, GP2D_UID parentUID)
 	{
 		// Insert the element into the root elements collection
-		Pipeline::GP2D_UID identifier = rrElement.GetIdentifier();
+		GP2D_UID identifier = rrElement.GetIdentifier();
 		m_UnparentedElements.insert(std::make_pair(identifier, std::move(rrElement)));
 
 		// Parent it
-		if (parentUID != Pipeline::GP2D_NULL_UID)
+		if (parentUID != GP2D_NULL_UID)
 			ParentElement(parentUID, identifier);
 		
 		return GetElement(identifier);
 	}
 
-	void Hierarchy::UnregisterElement(const Pipeline::GP2D_UID id)
+	void Hierarchy::UnregisterElement(const GP2D_UID id)
 	{
 		Element& rElement = GetElement(id);
 		Element& rParent = GetElement(rElement.ParentUID);
@@ -69,7 +69,7 @@ namespace GP2D::GUI
 
 		rElement.Release();
 	}
-	Element& Hierarchy::GetElement(const Pipeline::GP2D_UID id)
+	Element& Hierarchy::GetElement(const GP2D_UID id)
 	{
 		if (m_ParentedElements.contains(id))
 			return m_ParentedElements.at(id);
@@ -79,10 +79,10 @@ namespace GP2D::GUI
 		throw std::exception("out of range");
 	}
 
-	void Hierarchy::ParentElement(const Pipeline::GP2D_UID parent, const Pipeline::GP2D_UID child) 
+	void Hierarchy::ParentElement(const GP2D_UID parent, const GP2D_UID child) 
 	{
 		// Try to unparent
-		if (parent == Pipeline::GP2D_NULL_UID)
+		if (parent == GP2D_NULL_UID)
 		{
 			if (m_UnparentedElements.contains(child))
 				return; // alerady been unparented
@@ -110,7 +110,7 @@ namespace GP2D::GUI
 		Element& rChild = GetElement(child); // (techniquely we already would know which collection it is in but this is more readable)
 
 		// Try remove reference from old parent
-		if (rChild.ParentUID != Pipeline::GP2D_NULL_UID)
+		if (rChild.ParentUID != GP2D_NULL_UID)
 		{
 			Element& rOldParent = GetElement(rChild.ParentUID);
 
@@ -124,13 +124,13 @@ namespace GP2D::GUI
 		rChild.ParentUID = parent;
 	}
 
-	void Hierarchy::EraseChildren(const Pipeline::GP2D_UID rootElementID)
+	void Hierarchy::EraseChildren(const GP2D_UID rootElementID)
 	{
 		// Try erase all children
-		if (rootElementID == Pipeline::GP2D_NULL_UID)
+		if (rootElementID == GP2D_NULL_UID)
 		{
 			// Unregister all elements
-			IterateUnordered([&](const Pipeline::GP2D_UID identifier) {
+			IterateUnordered([&](const GP2D_UID identifier) {
 
 				Element& rElement = GetElement(identifier);
 				rElement.Release();
@@ -178,7 +178,7 @@ namespace GP2D::GUI
 
 		// Iterate through all elements
 		bool returnValue = true;
-		IterateUnordered([&](const Pipeline::GP2D_UID identifier)
+		IterateUnordered([&](const GP2D_UID identifier)
 		{
 			Element& rElement = GetElement(identifier);
 
@@ -201,7 +201,7 @@ namespace GP2D::GUI
 		return returnValue;
 	}
 
-	void Hierarchy::IterateUnordered(std::function<bool(const Pipeline::GP2D_UID)> func)
+	void Hierarchy::IterateUnordered(std::function<bool(const GP2D_UID)> func)
 	{
 		// Go through unparented
 		for (const auto& pair : m_UnparentedElements)
@@ -220,7 +220,7 @@ namespace GP2D::GUI
 	void Hierarchy::IterateElementChildren(std::optional<Element> rootElement, std::function<bool(Element&)> func)
 	{
 		// Iterate
-		std::vector<Pipeline::GP2D_UID> elements;
+		std::vector<GP2D_UID> elements;
 		if (rootElement.has_value())	// Use given root element
 			elements = rootElement.value().Children;
 		else							// go through unparented elements first

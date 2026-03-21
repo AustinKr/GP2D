@@ -1,5 +1,5 @@
 #pragma once
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/dllClause.h"
 #include <map>
 #include <functional>

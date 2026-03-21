@@ -6,7 +6,6 @@
 #include <Windows.h>
 
 #include <fstream>
-#include <string>
 #include <minwindef.h>
 
 namespace GP2D::Pipeline

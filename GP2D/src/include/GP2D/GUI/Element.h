@@ -14,7 +14,7 @@ namespace GP2D::GUI
 	{
 	private:
 		static const int MAX_PARENT_ELEMENTS;
-		static Pipeline::GP2D_UID s_UIDNext;
+		static GP2D_UID s_UIDNext;
 
 		// This stores the position and scale and is always kept updated because every SetTransform operation will update it.
 		Transform m_Transform;
@@ -25,14 +25,14 @@ namespace GP2D::GUI
 		bool m_IsActive;
 
 		// The UID used to register this element
-		Pipeline::GP2D_UID m_Identifier;
+		GP2D_UID m_Identifier;
 	public:
-		Pipeline::GraphicsEventHandler<Pipeline::GP2D_UID> TransformEventHandler;
+		Pipeline::GraphicsEventHandler<GP2D_UID> TransformEventHandler;
 
 		// Reference to the parent
-		Pipeline::GP2D_UID ParentUID;
+		GP2D_UID ParentUID;
 		// References to the children
-		std::vector<Pipeline::GP2D_UID> Children;
+		std::vector<GP2D_UID> Children;
 		// Whether this should block a key press when the mouse overlaps this element's bounds
 		bool ShouldAffectKeyState;
 
@@ -40,7 +40,7 @@ namespace GP2D::GUI
 		Element(bool shouldAffectKeyState = true);
 
 		// Returns a copy of the identifier
-		Pipeline::GP2D_UID GetIdentifier();
+		GP2D_UID GetIdentifier();
 
 		void Release();
 

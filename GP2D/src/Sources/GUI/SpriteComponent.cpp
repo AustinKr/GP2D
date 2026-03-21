@@ -4,7 +4,7 @@
 
 namespace GP2D::GUI::Components
 {
-	IComponent* SpriteComponent::Initialize(const Pipeline::GP2D_UID elementUID)
+	IComponent* SpriteComponent::Initialize(const GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		
@@ -61,7 +61,7 @@ namespace GP2D::GUI::Components
 		p_Mesh(nullptr)
 	{/*nothing*/}
 
-	void SpriteComponent::OnTransform(Pipeline::GP2D_UID elementUID)
+	void SpriteComponent::OnTransform(GP2D_UID elementUID)
 	{
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 		SpriteComponent* sprite = (SpriteComponent*)rElement.GetComponent(ComponentTags::COMPONENT_TAG_SPRITE);

@@ -9,7 +9,7 @@ Declares basic types
 typedef struct GLFWwindow GLFWwindow;
 
 // other types
-namespace GP2D::Pipeline
+namespace GP2D
 {
 	typedef short			SHORT;
 	typedef unsigned short	USHORT;

@@ -1,5 +1,5 @@
 #pragma once
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/GUI/Coordinate.h"
 #include "GP2D/Math/vector2.h"
 #include <optional>

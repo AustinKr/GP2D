@@ -203,7 +203,7 @@ copy /y "$(SolutionDir)x64\Release\$(ProjectName).lib" "$(SolutionDir)Build\libr
     <ClInclude Include="src\include\GP2D\Pipeline\CameraFlags.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\GenericPipeline.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\GraphicsEventHandler.h" />
-    <ClInclude Include="src\include\GP2D\Pipeline\GraphicsTypes.h" />
+    <ClInclude Include="src\include\GP2D\GraphicsTypes.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\IPipeline.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Mesh\IMesh.h" />
     <ClInclude Include="src\include\GP2D\Pipeline\Mesh\Mesh.h" />

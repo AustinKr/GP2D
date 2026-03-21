@@ -11,7 +11,7 @@ namespace GP2D::GUI::Components
 		const char* m_TextureName; // TODO: Rename
 
 		// Creates mesh
-		virtual IComponent* Initialize(const Pipeline::GP2D_UID elementUID) override;
+		virtual IComponent* Initialize(const GP2D_UID elementUID) override;
 		virtual void Release() override;
 		virtual void SetActive(bool isActive) override;
 		virtual ComponentTags GetTag() override;
@@ -23,6 +23,6 @@ namespace GP2D::GUI::Components
 		const unsigned int m_ShaderID;
 
 		// Updates mesh when transformations occur
-		static void OnTransform(Pipeline::GP2D_UID elementUID);
+		static void OnTransform(GP2D_UID elementUID);
 	};
 }

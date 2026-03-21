@@ -13,13 +13,13 @@ namespace GP2D::GUI::Components::Button
 		ButtonComponent();
 
 		// Subscribes to MouseButtonEventHandler in MasterWindow
-		virtual IComponent* Initialize(const Pipeline::GP2D_UID elementUID) override;
+		virtual IComponent* Initialize(const GP2D_UID elementUID) override;
 		virtual void Release() override;
 		virtual void SetActive(bool) override;
 		virtual ComponentTags GetTag() override;
 
 	private:
-		Pipeline::GP2D_UID m_ElementUID;
+		GP2D_UID m_ElementUID;
 
 		void OnMouseButton(Pipeline::Window::WindowEvents::MOUSE_BUTTON_ARGS args);
 	};

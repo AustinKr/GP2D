@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/Math/Vertex2D.h"
 #include "GP2D/Pipeline/IPipeline.h"
 #include "GP2D/Pipeline/Shader/ShaderPropertyManager.h"

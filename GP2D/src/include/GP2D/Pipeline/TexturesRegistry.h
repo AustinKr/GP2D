@@ -1,5 +1,5 @@
 #pragma once
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/Pipeline/Texture.h"
 #include <unordered_map>
 

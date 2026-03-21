@@ -5,7 +5,7 @@
 #include "GP2D/Pipeline/ShadersContainer.h"
 #include "GP2D/Pipeline/TexturesRegistry.h"
 #include "GP2D/Pipeline/Camera.h"
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 
 namespace GP2D::Pipeline
 {

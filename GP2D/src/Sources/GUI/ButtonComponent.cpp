@@ -12,7 +12,7 @@ namespace GP2D::GUI::Components::Button
 	{
 	}
 
-	IComponent* ButtonComponent::Initialize(const Pipeline::GP2D_UID elementUID)
+	IComponent* ButtonComponent::Initialize(const GP2D_UID elementUID)
 	{
 		m_ElementUID = elementUID;
 

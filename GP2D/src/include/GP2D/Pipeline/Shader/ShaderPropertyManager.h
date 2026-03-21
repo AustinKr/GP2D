@@ -1,6 +1,6 @@
 #pragma once
 #include "GP2D/dllClause.h"
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 #include "GP2D/Pipeline/Texture.h"
 #include "GP2D/Pipeline/Shader/ShaderPropertyTypes.h"
 #include <unordered_map>

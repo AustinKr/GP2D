@@ -1,7 +1,7 @@
 #pragma once
 #include "GP2D/GUI/Components/Button/ButtonEventDelegate.h"
 #include "GP2D/Pipeline/Window/Window.h"
-#include "GP2D/Pipeline/GraphicsTypes.h"
+#include "GP2D/GraphicsTypes.h"
 #include <unordered_map>
 
 namespace GP2D::GUI::Components::Button
@@ -11,9 +11,9 @@ namespace GP2D::GUI::Components::Button
 	struct ButtonEventHandler
 	{
 	private:
-		std::unordered_map<Pipeline::GP2D_UID, ButtonEventDelegate<Arguments>> m_Events;
+		std::unordered_map<GP2D_UID, ButtonEventDelegate<Arguments>> m_Events;
 
-		Pipeline::GP2D_UID m_Next;
+		GP2D_UID m_Next;
 
 	public:
 
@@ -26,12 +26,12 @@ namespace GP2D::GUI::Components::Button
 		{
 			return m_Events.size();
 		}
-		inline Pipeline::GP2D_UID Subscribe(ButtonEventDelegate<Arguments> event)
+		inline GP2D_UID Subscribe(ButtonEventDelegate<Arguments> event)
 		{
 			m_Events.insert(std::make_pair(m_Next, event));
 			return m_Next++;
 		}
-		inline void UnSubscribe(Pipeline::GP2D_UID uid)
+		inline void UnSubscribe(GP2D_UID uid)
 		{
 			if (m_Events.contains(uid))
 				m_Events.erase(uid);
@@ -47,11 +47,11 @@ namespace GP2D::GUI::Components::Button
 					return;*/
 
 				if (flags & BUTTON_EVENT_MOUSE_1)
-					key = Pipeline::GP2D_MOUSE_BUTTON_1;
+					key = GP2D_MOUSE_BUTTON_1;
 				else if (flags & BUTTON_EVENT_MOUSE_2)
-					key = Pipeline::GP2D_MOUSE_BUTTON_2;
+					key = GP2D_MOUSE_BUTTON_2;
 				else if (flags & BUTTON_EVENT_MOUSE_3)
-					key = Pipeline::GP2D_MOUSE_BUTTON_3;
+					key = GP2D_MOUSE_BUTTON_3;
 				else
 				{
 					fprintf(stderr, "Button Event flags missing mouse button bit!");
@@ -59,9 +59,9 @@ namespace GP2D::GUI::Components::Button
 					return;
 				}
 
-				if (flags & BUTTON_EVENT_MOUSE_DOWN && Pipeline::Window::Window::GetKeyState(key) != Pipeline::GP2D_PRESS)
+				if (flags & BUTTON_EVENT_MOUSE_DOWN && Pipeline::Window::Window::GetKeyState(key) != GP2D_PRESS)
 					return;
-				else if (flags & BUTTON_EVENT_MOUSE_UP && Pipeline::Window::Window::GetKeyState(key) != Pipeline::GP2D_RELEASE)
+				else if (flags & BUTTON_EVENT_MOUSE_UP && Pipeline::Window::Window::GetKeyState(key) != GP2D_RELEASE)
 					return;
 				i.second.Invoke(args);
 			}
