@@ -6,6 +6,7 @@
 
 namespace GP2D::Pipeline::Window
 {
+	// Note that these are called from the main thread which means that if you have a separate thread using the context, gl functions wont work.
 	struct GP2D_API WindowEvents
 	{
 		typedef std::pair<int, char* > ERROR_ARGS;

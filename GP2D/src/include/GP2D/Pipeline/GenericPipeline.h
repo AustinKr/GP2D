@@ -40,6 +40,7 @@ namespace GP2D::Pipeline
 		static Camera s_ActiveCamera;
 
 		// Note: add shaders before calling this function because they are only compiled after this point
+		// Compiles shaders and subscribes camera to be resized
 		virtual void Initialize() override;
 
 		// Go through all the meshes in each render layer and draw the vertex data through their shaders.

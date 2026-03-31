@@ -32,12 +32,13 @@ namespace GP2D::Pipeline::Window
 
 		static void TryPrintGlError(const char* pPretext = nullptr);
 
-		// Initializes glfw, glew, sets hints, creates the window, and sets glfw callbacks
+		// Initializes glfw, sets hints, creates the window, initializes glew, sets glfw callbacks.
 		// Set all necessary parameters prior to calling this function
 		static GLFWwindow* Initialize();
-		static void Destroy();
-
+		// Polls events and processes tasks from other threads. This puts the calling thread to sleep.
 		static void ProcessEvents();
+		// Destroys the window
+		static void Destroy();
 
 		/// <returns>GLFW_RELEASE or GLFW_PRESS and includes mouse buttons</returns>
 		static int GetKeyState(int glfwKey);

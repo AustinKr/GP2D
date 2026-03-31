@@ -61,8 +61,6 @@ namespace GP2D::Pipeline::Window
 	}
 	void Window::FrameBufferSize_Callback(GLFWwindow* pWindow, int width, int height)
 	{
-		glViewport(0, 0, width, height); // Update the viewport to the same size as the buffer so the window coordinates are correctly computed
-
 		// Invoke events
 		WindowEvents::s_ScreenResizeEventHandler.Invoke({width, height});
 	}
@@ -156,20 +154,24 @@ namespace GP2D::Pipeline::Window
 			fprintf(stderr, "Error: %s\n", glewGetErrorString(err));
 			return nullptr;
 		}
-		
+
 		SetCallbacks();
+
 		return sp_Window;
+	}
+
+	void Window::ProcessEvents()
+	{
+		while (!glfwWindowShouldClose(sp_Window))
+		{
+			glfwWaitEvents();
+			// TODO: Handle tasks from other threads
+		}
 	}
 	void Window::Destroy()
 	{
 		glfwDestroyWindow(sp_Window);
 		sp_Window = nullptr;
-	}
-
-	void Window::ProcessEvents()
-	{
-		glfwSwapBuffers(sp_Window);
-		glfwPollEvents();
 	}
 
 	int Window::GetKeyState(int glfwKey)
