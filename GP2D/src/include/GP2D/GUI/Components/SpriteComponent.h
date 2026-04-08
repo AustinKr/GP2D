@@ -8,7 +8,6 @@ namespace GP2D::GUI::Components
 	{
 	public:
 		Pipeline::Mesh::Mesh* p_Mesh;
-		const char* TextureName;
 
 		// Creates mesh
 		virtual IComponent* Initialize(const GP2D_UID elementUID) override;
@@ -16,9 +15,10 @@ namespace GP2D::GUI::Components
 		virtual void SetActive(bool isActive) override;
 		virtual ComponentTags GetTag() override;
 
-		// Given the name of a registered texture, and the id of the shader for the mesh to use
-		SpriteComponent(const char* textureName, const char* shaderName, unsigned int renderLayerID);
+		// Given the mesh extra data(properties passed to the shader), and the id of the shader for the mesh to use
+		SpriteComponent(void* pExtraData, const char* shaderName, unsigned int renderLayerID);
 	private:
+		void* p_ExtraData;
 		const unsigned int m_RenderLayerID;
 		const const char* m_ShaderName;
 

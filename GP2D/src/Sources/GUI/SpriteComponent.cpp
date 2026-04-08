@@ -29,7 +29,7 @@ namespace GP2D::GUI::Components
 			{0, 6, m_ShaderName}
 		};
 		// Set extra data
-		p_Mesh->p_ExtraData = (void*)TextureName;
+		p_Mesh->p_ExtraData = p_ExtraData;
 
 		// Register the mesh on the given layer
 		Pipeline::GenericPipeline::s_Hierarchy.GetLayer(m_RenderLayerID).RegisterMesh(p_Mesh);
@@ -53,8 +53,8 @@ namespace GP2D::GUI::Components
 		return ComponentTags::COMPONENT_TAG_SPRITE;
 	}
 
-	SpriteComponent::SpriteComponent(const char* textureName, const char* shaderName, unsigned int renderLayerID) :
-		TextureName(textureName),
+	SpriteComponent::SpriteComponent(void* pExtraData, const char* shaderName, unsigned int renderLayerID) :
+		p_ExtraData(pExtraData),
 		m_RenderLayerID(renderLayerID),
 		m_ShaderName(shaderName),
 		p_Mesh(nullptr)

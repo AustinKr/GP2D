@@ -42,7 +42,8 @@ namespace GP2D::Pipeline::Mesh
 		Triangles{},
 		Shaders{},
 		UseWorldCoordinates(useWorldCoordinates),
-		p_ExtraData(pExtraData)
+		p_ExtraData(pExtraData),
+		ReleaseExtraDataCallback()
 	{
 		IsActive = true;
 	}
@@ -87,7 +88,8 @@ namespace GP2D::Pipeline::Mesh
 				glUseProgram(pShader->GetProgram());
 				// Set shader uniform properties
 				ShadersContainer::TryUpdateBuiltinUniformProperties(pShader);
-				pShader->UpdatePropertiesCallback(pShader, p_ExtraData);
+				if (pShader->UpdatePropertiesCallback != nullptr)
+					pShader->UpdatePropertiesCallback(pShader, p_ExtraData);
 
 				// Draw triangles
 				glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -100,6 +102,8 @@ namespace GP2D::Pipeline::Mesh
 
 	void Mesh::Release()
 	{
+		if (ReleaseExtraDataCallback != nullptr)
+			ReleaseExtraDataCallback(p_ExtraData);
 		delete(this);
 	}
 }

@@ -9,6 +9,7 @@
 #include "GP2D/Pipeline/Mesh/MeshShaderGroup.h"
 
 #include <vector>
+#include <functional>
 
 namespace GP2D::Pipeline::Mesh
 {
@@ -38,6 +39,8 @@ namespace GP2D::Pipeline::Mesh
 
 		// Extra data that can be passed along to the shader
 		void* p_ExtraData;
+		// Set this to release the extra data if needed
+		std::function<void(void*)> ReleaseExtraDataCallback;
 
 		Mesh(bool useWorldCoordinates = true, void* pExtraData = nullptr);
 
