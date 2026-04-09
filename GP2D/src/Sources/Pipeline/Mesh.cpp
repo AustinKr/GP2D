@@ -43,7 +43,7 @@ namespace GP2D::Pipeline::Mesh
 		Shaders{},
 		UseWorldCoordinates(useWorldCoordinates),
 		p_ExtraData(pExtraData),
-		ShouldReleaseData(shouldReleaseData)
+		m_ShouldReleaseData(shouldReleaseData)
 	{
 		IsActive = true;
 	}
@@ -102,7 +102,7 @@ namespace GP2D::Pipeline::Mesh
 
 	void Mesh::Release()
 	{
-		if (ShouldReleaseData && p_ExtraData != nullptr)
+		if (m_ShouldReleaseData && p_ExtraData != nullptr)
 			delete(p_ExtraData);
 		delete(this);
 	}

@@ -40,7 +40,7 @@ namespace GP2D::Pipeline::Mesh
 		// Extra data that can be passed along to the shader
 		void* p_ExtraData;
 		// Whether to try to call delete(p_ExtraData)
-		bool ShouldReleaseData;
+		bool m_ShouldReleaseData;
 
 		Mesh(bool useWorldCoordinates = true, void* pExtraData = nullptr, bool shouldReleaseData = false);
 

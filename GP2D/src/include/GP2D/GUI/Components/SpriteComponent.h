@@ -19,7 +19,7 @@ namespace GP2D::GUI::Components
 		SpriteComponent(void* pExtraData, const char* shaderName, unsigned int renderLayerID, bool shouldReleaseData = false);
 	private:
 		void* p_ExtraData;
-		bool ShouldReleaseData;
+		bool m_ShouldReleaseData;
 		const unsigned int m_RenderLayerID;
 		const const char* m_ShaderName;
 

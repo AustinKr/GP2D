@@ -33,6 +33,8 @@ namespace GP2D::Pipeline
 
 		Camera();
 
+		Math::Float2 GetMouseWorld();
+
 		// Resizes the camera scale based on the new screen size and camera flags
 		void Resize(int newWidth, int newHeight);
 		Math::Int2 GetScreenSize();

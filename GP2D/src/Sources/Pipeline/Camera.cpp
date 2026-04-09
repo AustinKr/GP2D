@@ -1,11 +1,26 @@
 #pragma once
 #include "GP2D/Pipeline/Camera.h"
+#include "GP2D/Pipeline/Window/Window.h"
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
 
 namespace GP2D::Pipeline
 {
 	Camera::Camera() : Origin({ 0,0 }), ScaleFactor(1), m_ScaleRatio({ 1,1 }), m_ScreenSize({ 0,0 }), ScaleFlag(CAMERA_SCALE_HEIGHT)
 	{
 		/*nothing*/
+	}
+
+	Math::Float2 Camera::GetMouseWorld()
+	{
+		// Get cursor position
+		double cursorX, cursorY;
+		glfwGetCursorPos(Window::Window::sp_Window, &cursorX, &cursorY);
+		cursorY = GetScreenSize().Y - cursorY; // Invert so that now it's from the bottom left of the screen
+
+		// Do conversions
+		return ViewportToWorld(
+				ScreenToViewport({ int(cursorX), int(cursorY) }));
 	}
 
 	// Resizes the camera scale based on the new screen size and camera flags

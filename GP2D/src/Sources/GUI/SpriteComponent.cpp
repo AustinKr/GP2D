@@ -9,7 +9,7 @@ namespace GP2D::GUI::Components
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 
 		// Mesh
-		p_Mesh = new Pipeline::Mesh::Mesh(false, p_ExtraData, ShouldReleaseData); // Use screen coords
+		p_Mesh = new Pipeline::Mesh::Mesh(false, p_ExtraData, m_ShouldReleaseData); // Use screen coords
 		p_Mesh->Origin = rElement.GetTransform().ScreenPosition;
 		p_Mesh->Scale = rElement.GetTransform().ScreenScale;
 		p_Mesh->Vertices =
@@ -56,7 +56,7 @@ namespace GP2D::GUI::Components
 		m_RenderLayerID(renderLayerID),
 		m_ShaderName(shaderName),
 		p_Mesh(nullptr),
-		ShouldReleaseData(shouldReleaseData)
+		m_ShouldReleaseData(shouldReleaseData)
 	{/*nothing*/
 	}
 
