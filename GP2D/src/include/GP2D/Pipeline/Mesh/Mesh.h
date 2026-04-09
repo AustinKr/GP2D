@@ -39,10 +39,10 @@ namespace GP2D::Pipeline::Mesh
 
 		// Extra data that can be passed along to the shader
 		void* p_ExtraData;
-		// Set this to release the extra data if needed
-		std::function<void(void*)> ReleaseExtraDataCallback;
+		// Whether to try to call delete(p_ExtraData)
+		bool ShouldReleaseData;
 
-		Mesh(bool useWorldCoordinates = true, void* pExtraData = nullptr);
+		Mesh(bool useWorldCoordinates = true, void* pExtraData = nullptr, bool shouldReleaseData = false);
 
 		virtual bool Render(IPipeline* pPipeline, UINT vertexBufferName, UINT pVertexArray) override;
 		virtual void Release() override;

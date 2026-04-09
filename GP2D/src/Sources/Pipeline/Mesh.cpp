@@ -35,7 +35,7 @@ namespace GP2D::Pipeline::Mesh
 				pPipeline2D->s_ActiveCamera.ScreenToViewport(buffer[2].pos * Scale + Origin));
 	}
 
-	Mesh::Mesh(bool useWorldCoordinates, void* pExtraData) :
+	Mesh::Mesh(bool useWorldCoordinates, void* pExtraData, bool shouldReleaseData) :
 		Origin{},
 		Scale(1, 1),
 		Vertices{},
@@ -43,7 +43,7 @@ namespace GP2D::Pipeline::Mesh
 		Shaders{},
 		UseWorldCoordinates(useWorldCoordinates),
 		p_ExtraData(pExtraData),
-		ReleaseExtraDataCallback()
+		ShouldReleaseData(shouldReleaseData)
 	{
 		IsActive = true;
 	}
@@ -102,8 +102,8 @@ namespace GP2D::Pipeline::Mesh
 
 	void Mesh::Release()
 	{
-		if (ReleaseExtraDataCallback != nullptr)
-			ReleaseExtraDataCallback(p_ExtraData);
+		if (ShouldReleaseData && p_ExtraData != nullptr)
+			delete(p_ExtraData);
 		delete(this);
 	}
 }

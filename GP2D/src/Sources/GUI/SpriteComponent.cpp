@@ -9,7 +9,7 @@ namespace GP2D::GUI::Components
 		Element& rElement = Hierarchy::sp_ActiveInstance->GetElement(elementUID);
 
 		// Mesh
-		p_Mesh = new Pipeline::Mesh::Mesh(false); // Use screen coords
+		p_Mesh = new Pipeline::Mesh::Mesh(false, p_ExtraData, ShouldReleaseData); // Use screen coords
 		p_Mesh->Origin = rElement.GetTransform().ScreenPosition;
 		p_Mesh->Scale = rElement.GetTransform().ScreenScale;
 		p_Mesh->Vertices =
@@ -28,8 +28,6 @@ namespace GP2D::GUI::Components
 		{
 			{0, 6, m_ShaderName}
 		};
-		// Set extra data
-		p_Mesh->p_ExtraData = p_ExtraData;
 
 		// Register the mesh on the given layer
 		Pipeline::GenericPipeline::s_Hierarchy.GetLayer(m_RenderLayerID).RegisterMesh(p_Mesh);
@@ -53,11 +51,12 @@ namespace GP2D::GUI::Components
 		return ComponentTags::COMPONENT_TAG_SPRITE;
 	}
 
-	SpriteComponent::SpriteComponent(void* pExtraData, const char* shaderName, unsigned int renderLayerID) :
+	SpriteComponent::SpriteComponent(void* pExtraData, const char* shaderName, unsigned int renderLayerID, bool shouldReleaseData) :
 		p_ExtraData(pExtraData),
 		m_RenderLayerID(renderLayerID),
 		m_ShaderName(shaderName),
-		p_Mesh(nullptr)
+		p_Mesh(nullptr),
+		ShouldReleaseData(shouldReleaseData)
 	{/*nothing*/
 	}
 
