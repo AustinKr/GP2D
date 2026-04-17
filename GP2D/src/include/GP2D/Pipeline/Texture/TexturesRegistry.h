@@ -2,6 +2,7 @@
 #include "GP2D/GraphicsTypes.h"
 #include "GP2D/Pipeline/Texture/BitmapTexture.h"
 #include <unordered_map>
+#include <string>
 
 namespace GP2D::Pipeline::Texture
 {
@@ -9,13 +10,13 @@ namespace GP2D::Pipeline::Texture
 	{
 	private:
 		// stores a pair with the buffer name and the texture
-		std::unordered_map<const char*, std::pair<UINT, BitmapTexture>> m_TexturesRegistry;
+		std::unordered_map<std::string, std::pair<UINT, BitmapTexture>> m_TexturesRegistry;
 
 	public:
 		// Generates a texture buffer and initializes it with the given texture pixels
-		bool RegisterTexture(const char* name, BitmapTexture&& rrTexture);
+		bool RegisterTexture(std::string name, BitmapTexture&& rrTexture);
 		std::pair<UINT, BitmapTexture>& GetTexture(const char* name);
-		bool ContainsTexture(const char* name);
+		bool ContainsTexture(std::string name);
 
 		void Release();
 	};
