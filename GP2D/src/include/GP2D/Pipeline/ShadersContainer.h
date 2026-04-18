@@ -30,7 +30,7 @@ namespace GP2D::Pipeline
 		static void LoadShaderCodeFromFile(const char* pFullFilePath, const char** ppOutShaderCode);
 
 		template<typename TYPE>
-		inline TYPE* TryGetShader(const char* name)
+		inline TYPE* TryGetShader(std::string name)
 		{
 			if (!m_ShaderObjects.contains(name))
 				return nullptr;
