@@ -5,6 +5,7 @@
 #include "GP2D/Pipeline/IPipeline.h"
 #include "GP2D/Pipeline/Shader/ShaderPropertyManager.h"
 #include <functional>
+#include <string>
 
 namespace GP2D::Pipeline::Shader
 {
@@ -36,6 +37,6 @@ namespace GP2D::Pipeline::Shader
 		virtual void Release() = 0;
 
 		virtual UINT GetProgram() = 0;
-		virtual const char* GetName() = 0;
+		virtual std::string GetName() = 0;
 	};
 }

@@ -16,7 +16,7 @@ namespace GP2D::Pipeline::Shader
 		UINT mp_VertexShader;
 		UINT mp_FragmentShader;
 
-		const char* m_Name;
+		std::string m_Name;
 		std::string m_VertexShaderCode;
 		std::string m_FragmentShaderCode;
 
@@ -28,7 +28,7 @@ namespace GP2D::Pipeline::Shader
 		bool ParseCode(std::string code, std::string* pVertCode, std::string* pFragCode);
 	public:
 
-		GeometryShader(const char* name, const char* fullFilePath);
+		GeometryShader(std::string name, const char* fullFilePath);
 		virtual void UpdateVertexData(
 			IPipeline* pPipeline,
 			UINT vertexBufferName,
@@ -41,6 +41,6 @@ namespace GP2D::Pipeline::Shader
 		virtual void Release() override;
 
 		virtual UINT GetProgram() override;
-		virtual const char* GetName() override;
+		virtual std::string GetName() override;
 	};
 }

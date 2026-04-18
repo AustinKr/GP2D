@@ -8,7 +8,7 @@ namespace GP2D::Pipeline
 {
 	class GP2D_API ShadersContainer
 	{
-		typedef std::unordered_map<const char*, Shader::BaseShaderType*> SHADERS_CONTAINER;
+		typedef std::unordered_map<std::string, Shader::BaseShaderType*> SHADERS_CONTAINER;
 	private:
 		SHADERS_CONTAINER m_ShaderObjects;
 	public:

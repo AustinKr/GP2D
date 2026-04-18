@@ -24,7 +24,7 @@ namespace GP2D::Pipeline::Shader
 		return true;
 	}
 
-	GeometryShader::GeometryShader(const char* name, const char* fullFilePath) : m_Name(name), mp_VertexShader(0), mp_FragmentShader(0), mp_Program(NULL)
+	GeometryShader::GeometryShader(std::string name, const char* fullFilePath) : m_Name(name), mp_VertexShader(0), mp_FragmentShader(0), mp_Program(NULL)
 	{
 		PropertyManager = {};
 
@@ -117,7 +117,7 @@ namespace GP2D::Pipeline::Shader
 		return mp_Program;
 	}
 
-	const char* GeometryShader::GetName()
+	std::string GeometryShader::GetName()
 	{
 		return m_Name;
 	}
