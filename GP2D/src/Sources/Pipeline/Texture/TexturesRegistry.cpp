@@ -18,7 +18,7 @@ namespace GP2D::Pipeline::Texture
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		// Set data
 		INT internalFormat = GL_RGBA8, format = GL_RGBA, type = GL_UNSIGNED_BYTE;
-		switch (rrTexture.BitmapInfoHeader.biBitCount)
+		switch (rrTexture.BitCount)
 		{
 			/*case 8:
 				internalFormat = GL_R;

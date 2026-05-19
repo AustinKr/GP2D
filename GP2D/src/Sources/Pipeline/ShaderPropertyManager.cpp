@@ -35,7 +35,7 @@ namespace GP2D::Pipeline::Shader
 		uint32_t maskG = rPair.second.BitmapExtraBitMasks.green_mask;
 		uint32_t maskB = rPair.second.BitmapExtraBitMasks.blue_mask;
 		uint32_t maskA = rPair.second.BitmapExtraBitMasks.alpha_mask;
-
+		// TODO: MAke shaders interpret masks as rgba for clarity
 		// Set uniforms corresponding to masks
 		INT loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_RedMask").c_str());
 		glUniform4f(loc, maskR >> 16 & 0xff, maskR >> 8 & 0xff, maskR & 0xff, maskR >> 24 & 0xff);

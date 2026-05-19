@@ -44,6 +44,19 @@ void CreateTextures()
 	GP2D::Pipeline::GenericPipeline::s_Textures.RegisterTexture(
 		"ui_default_background",
 		GP2D::Pipeline::Texture::BitmapTexture::LoadBMPTextureFromFile(SOLUTION_DIR"TestClientApp\\Resources\\default_background.bmp"));
+
+	GP2D::Math::Int2 size = { 10, 15 };
+	unsigned int* pData = new unsigned int[size.X * size.Y];
+	for (int i = 0; i < size.X; i++)
+	{
+		for (int j = 0; j < size.Y; j++)
+		{
+			pData[i + j * size.X] = 0xff0000ff; // rgba
+		}
+	}
+
+	GP2D::Pipeline::GenericPipeline::s_Textures.RegisterTexture(
+		"generated_image_test", Texture::BitmapTexture(reinterpret_cast<unsigned char*>(pData), sizeof(unsigned int) * 8, size));
 }
 
 void RegisterShaders()
@@ -123,7 +136,7 @@ void CreateScene()
 
 	//Create another mesh
 	pMesh = new Mesh::Mesh(true, (void*)"test_image");
-	pMesh->Origin = { -0.1f, -.2f };
+	pMesh->Origin = { -0.5f, -.2f };
 	pMesh->Scale = { 0.5f, 0.5f };
 	pMesh->Vertices = {
 		{{0, 0}, {0, 0}},
@@ -138,6 +151,23 @@ void CreateScene()
 		{ 0, 6, "TextureShader" }
 	};
 	GenericPipeline::s_Hierarchy.GetLayer(GenericPipeline::s_Hierarchy.FindLayer("Background")).RegisterMesh(pMesh); // TESTPROJECT_RENDER_LAYER_BACKGROUND
+	//Create yet another mesh
+	pMesh = new Mesh::Mesh(true, (void*)"generated_image_test");
+	pMesh->Origin = { -0.7f, -.6f };
+	pMesh->Scale = { 0.5f, 0.5f };
+	pMesh->Vertices = {
+		{{0, 0}, {0, 0}},
+		{{1, 0}, {1, 0}},
+		{{1, 1}, {1, 1}},
+		{{0, 1}, {0, 1}} };
+	pMesh->Triangles = {
+		0, 1, 2,
+		0, 2, 3
+	};
+	pMesh->Shaders = {
+		{ 0, 6, "TextureShader" }
+	};
+	GenericPipeline::s_Hierarchy.GetLayer(GenericPipeline::s_Hierarchy.FindLayer("Background")).RegisterMesh(pMesh);
 
 	// Create gui
 	unsigned int guiLayerID = GenericPipeline::s_Hierarchy.FindLayer("GUI"); //TESTPROJECT_RENDER_LAYER_GUI

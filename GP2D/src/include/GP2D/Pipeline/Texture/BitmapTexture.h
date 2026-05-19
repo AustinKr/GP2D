@@ -20,7 +20,9 @@ namespace GP2D::Pipeline::Texture
 			uint16_t Reserved2;
 			uint32_t Offset; // Starting address of the byte where the bitmap image data can be found
 		};
-		// Interpreted as ABGR
+
+		// TODO: MAke shaders interpret masks as rgba for clarity
+		// Each mask is interpreted in the shader in the form of ARGB
 		struct BMPExtraBitMasks
 		{
 			uint32_t red_mask;         // Bit mask for the red channel
@@ -34,27 +36,36 @@ namespace GP2D::Pipeline::Texture
 		static bool ms_IsInitialized;
 	public:
 		static std::ifstream s_InputStream;
+		static const BMPExtraBitMasks RGBA_MASKS;
+		// .bmp files should use this and be interpreted as ABGR (e.g. for a current pixel of 0xff00ffff -> means A0 B0 G15 R15)
+		static const BMPExtraBitMasks ABGR_MASKS;
 
+		// Width and height
 		Math::Int2 Size;
 		// Each 4 or 3 bytes is one full color (rgba or rgb but use color mask)
 		unsigned char* p_Colors;
-		unsigned int ColorsSize; // Size in bytes of array
+		// Bits per pixel. Only supports 24 or 32 bpp
+		unsigned int BitCount;
 
 		BMPFileHeader BitmapFileHeader;
 		BITMAPINFOHEADER BitmapInfoHeader;
 		BMPExtraBitMasks BitmapExtraBitMasks;
 
 		// Creates null texture
-		inline BitmapTexture() : p_Colors(nullptr), ColorsSize(0), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
-		{
-			/*nothing*/
-		}
-		// Holds texture information
-		inline BitmapTexture(unsigned char* pData, int byteCount) : p_Colors(pData), ColorsSize(byteCount), Size{}, BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
-		{
-			/*nothing*/
-		}
+		inline BitmapTexture() : 
+			p_Colors(nullptr), BitCount(0), Size{},
+			BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks{}
+		{ /*nothing*/ }
 
+		/// <summary>
+		/// Holds necessary texture information for the given data
+		/// </summary>
+		/// <param name="bitCount">24(RGB) or 32(RGBA) bits per pixel</param>
+		BitmapTexture(unsigned char* pData, int bitCount, Math::Int2 size, BMPExtraBitMasks masks = RGBA_MASKS) :
+			p_Colors(pData), BitCount(bitCount), Size(size),
+			BitmapFileHeader{}, BitmapInfoHeader{}, BitmapExtraBitMasks(masks)
+		{ /*nothing*/ }
+		
 		void Release();
 
 		// only reads 24 or 32 bpp rgb or rgba bitmaps
