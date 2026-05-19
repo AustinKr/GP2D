@@ -21,14 +21,13 @@ namespace GP2D::Pipeline::Texture
 			uint32_t Offset; // Starting address of the byte where the bitmap image data can be found
 		};
 
-		// TODO: MAke shaders interpret masks as rgba for clarity
-		// Each mask is interpreted in the shader in the form of ARGB
+		// Each mask is interpreted in the shader in the form of RGBA (e.g. takes in ABGR or BGRA or GBAR or something else random and always outputs as RGBA)
 		struct BMPExtraBitMasks
 		{
-			uint32_t red_mask;         // Bit mask for the red channel
-			uint32_t green_mask;       // Bit mask for the green channel
-			uint32_t blue_mask;        // Bit mask for the blue channel
-			uint32_t alpha_mask;       // Bit mask for the alpha channel
+			uint32_t red_mask;
+			uint32_t green_mask;
+			uint32_t blue_mask;
+			uint32_t alpha_mask;
 		};
 #pragma pack(pop)
 

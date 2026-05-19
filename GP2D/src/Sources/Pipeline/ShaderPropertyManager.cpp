@@ -35,19 +35,19 @@ namespace GP2D::Pipeline::Shader
 		uint32_t maskG = rPair.second.BitmapExtraBitMasks.green_mask;
 		uint32_t maskB = rPair.second.BitmapExtraBitMasks.blue_mask;
 		uint32_t maskA = rPair.second.BitmapExtraBitMasks.alpha_mask;
-		// TODO: MAke shaders interpret masks as rgba for clarity
+		
 		// Set uniforms corresponding to masks
 		INT loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_RedMask").c_str());
-		glUniform4f(loc, maskR >> 16 & 0xff, maskR >> 8 & 0xff, maskR & 0xff, maskR >> 24 & 0xff);
+		glUniform4f(loc, maskR >> 24 & 0xff, maskR >> 16 & 0xff, maskR >> 8 & 0xff, maskR & 0xff);
 
 		loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_GreenMask").c_str());
-		glUniform4f(loc, maskG >> 16 & 0xff, maskG >> 8 & 0xff, maskG & 0xff, maskG >> 24 & 0xff);
+		glUniform4f(loc, maskG >> 24 & 0xff, maskG >> 16 & 0xff, maskG >> 8 & 0xff, maskG & 0xff);
 
 		loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_BlueMask").c_str());
-		glUniform4f(loc, maskB >> 16 & 0xff, maskB >> 8 & 0xff, maskB & 0xff, maskB >> 24 & 0xff);
+		glUniform4f(loc, maskB >> 24 & 0xff, maskB >> 16 & 0xff, maskB >> 8 & 0xff, maskB & 0xff);
 
 		loc = glGetUniformLocation(m_Program, std::string(propertyName).append("_AlphaMask").c_str());
-		glUniform4f(loc, maskA >> 16 & 0xff, maskA >> 8 & 0xff, maskA & 0xff, maskA >> 24 & 0xff);
+		glUniform4f(loc, maskA >> 24 & 0xff, maskA >> 16 & 0xff, maskA >> 8 & 0xff, maskA & 0xff);
 
 		// Set texture uniform to texture unit 0
 		loc = glGetUniformLocation(m_Program, propertyName);

@@ -8,17 +8,17 @@ namespace GP2D::Pipeline::Texture
 	std::ifstream BitmapTexture::s_InputStream;
 	const BitmapTexture::BMPExtraBitMasks BitmapTexture::RGBA_MASKS = 
 	{
+		0xff000000,
 		0x00ff0000,
 		0x0000ff00,
 		0x000000ff,
-		0xff000000,
 	};
 	const BitmapTexture::BMPExtraBitMasks BitmapTexture::ABGR_MASKS =
 	{
-		0x000000ff,
 		0x0000ff00,
 		0x00ff0000,
 		0xff000000,
+		0x000000ff,
 	};
 
 	void BitmapTexture::Release()
