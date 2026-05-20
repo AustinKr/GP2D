@@ -65,9 +65,9 @@ namespace GP2D::Pipeline::Texture
 			case BI_BITFIELDS:
 			{
 				BITMAPINFO info = (BITMAPINFO)texture.BitmapInfoHeader;
-				texture.BitmapExtraBitMasks.red_mask = info.bmiColors[0].rgbRed;// >> 8; 4?
-				texture.BitmapExtraBitMasks.green_mask = info.bmiColors[0].rgbGreen;// >> 8;
-				texture.BitmapExtraBitMasks.blue_mask = info.bmiColors[0].rgbBlue;// >> 8;
+				texture.BitmapExtraBitMasks.red_mask = info.bmiColors[0].rgbRed;
+				texture.BitmapExtraBitMasks.green_mask = info.bmiColors[0].rgbGreen;
+				texture.BitmapExtraBitMasks.blue_mask = info.bmiColors[0].rgbBlue;
 				break;
 			}
 			}

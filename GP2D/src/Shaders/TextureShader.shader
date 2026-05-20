@@ -28,10 +28,10 @@
         // TODO: Use -height to determine whether to flip texture based on differing orgin points
         
         vec4 color = texture(MyTexture, uv.xy);
-        fragment = 
+        fragment =
             (color.r * MyTexture_RedMask
             + color.g * MyTexture_GreenMask 
             + color.b * MyTexture_BlueMask 
-            + color.a * MyTexture_AlphaMask)/ 256.0f * vec4(ShadeColor);
+            + color.a * MyTexture_AlphaMask) / 256.0f * vec4(ShadeColor);
     }
 #ENDFRAGMENT

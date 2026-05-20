@@ -51,7 +51,7 @@ void CreateTextures()
 	{
 		for (int j = 0; j < size.Y; j++)
 		{
-			pData[i + j * size.X] = 0xff0000ff; // rgba
+			pData[i + j * size.X] = 0xff00ff00; // green in RGBA using little-endian(LSB)
 		}
 	}
 
